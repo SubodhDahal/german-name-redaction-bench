@@ -7,7 +7,7 @@ This repository compares open PII and NER models on that single question. It is 
 be read: one small file per model adapter, one scoring module, pinned model revisions and
 dependencies, and tests for every piece of scoring logic.
 
-> Status: work in progress. No results are published yet.
+> Status: first full run done (December 2026). Results are regenerated locally and not committed; see "Known caveats".
 
 ## What is compared
 
@@ -34,6 +34,27 @@ See [ANNOTATION.md](ANNOTATION.md) for the full rules. In short, the headline nu
 **leak-free mention recall**: the share of person names that are fully masked. It is
 reported alongside overlap precision, F2, strict F1, over-redaction and speed, each with
 bootstrap confidence intervals.
+
+## Known caveats
+
+Read these before quoting any number.
+
+- **Decoding.** The three token classifiers (OpenAI Privacy Filter, OpenMed, Piiranha)
+  are decoded with a plain per-token argmax. OpenAI also ships an optional Viterbi decoder
+  with calibrated biases, which is not used here, so these models may be slightly
+  understated.
+- **Generic `person` label.** GLiNER models queried with `person` also tag pronouns
+  (`er`, `sie`, `ich`) and generic person nouns (`Menschen`, `Mutter`). On GermEval
+  this is most of their false positives. It leaks nothing, but it over-redacts. Labels
+  were fixed before the run and were not tuned on test data.
+- **Contamination.** OpenMed v2 was trained on ai4privacy, and Piiranha uses its exact
+  label scheme. Their ai4privacy numbers are flagged in the report and should not be
+  compared with the other models.
+- **Piiranha on natural German text.** It finds almost no names outside ai4privacy-style
+  text. This was checked against the reference `transformers` pipeline, so it is model
+  behaviour, not an adapter bug.
+- **Challenge set.** It was drafted with an LLM and is pending human review
+  (`data/challenge/README.md`).
 
 ## Datasets
 
