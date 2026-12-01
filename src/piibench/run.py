@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import os
 import platform
 import random
 import subprocess
@@ -37,26 +38,50 @@ def sample(docs: list[Document], limit: int | None, seed: int = 0) -> list[Docum
 
 
 def resolve_device(device: str) -> str:
-    """Resolve "auto" or "cuda" to the CUDA GPU with the most memory ("cuda:N"), else CPU.
+    """Choose the device and make it the *only* GPU PyTorch can see.
 
-    On machines with several GPUs, "cuda" alone means whichever GPU the driver lists
-    first, which may be the slowest one.
+    "auto" or "cuda" picks the NVIDIA GPU with the most memory; "cuda:N" picks GPU N as
+    numbered by nvidia-smi. Hiding the other GPUs matters: on a machine with an old
+    second GPU, cuDNN refuses to initialise at all if any visible GPU is unsupported.
+    Must run before torch initialises CUDA.
     """
-    if device not in ("auto", "cuda"):
-        return device
+    if device == "cpu":
+        return "cpu"
+    if "CUDA_VISIBLE_DEVICES" not in os.environ:
+        index = device.split(":")[1] if ":" in device else _largest_gpu()
+        if index is None:
+            if device != "auto":
+                raise RuntimeError(f"--device {device} requested but nvidia-smi found no GPU")
+            return "cpu"
+        os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"  # same numbering as nvidia-smi
+        os.environ["CUDA_VISIBLE_DEVICES"] = index
     try:
         import torch
     except ImportError:
         return "cpu"
-    if not torch.cuda.is_available():
-        if device == "cuda":
-            raise RuntimeError("--device cuda requested but no CUDA GPU is available")
-        return "cpu"
-    best = max(
-        range(torch.cuda.device_count()),
-        key=lambda i: torch.cuda.get_device_properties(i).total_memory,
-    )
-    return f"cuda:{best}"
+    if torch.cuda.is_available():
+        return "cuda:0"
+    if device != "auto":
+        raise RuntimeError(
+            "CUDA is not available to PyTorch (on NixOS: export "
+            "LD_LIBRARY_PATH=/run/opengl-driver/lib)"
+        )
+    return "cpu"
+
+
+def _largest_gpu() -> str | None:
+    """nvidia-smi index of the GPU with the most memory, or None."""
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=index,memory.total", "--format=csv,noheader,nounits"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    gpus = [line.split(",") for line in out.strip().splitlines()]
+    return max(gpus, key=lambda g: int(g[1]))[0].strip() if gpus else None
 
 
 def hardware_name(device: str) -> str:

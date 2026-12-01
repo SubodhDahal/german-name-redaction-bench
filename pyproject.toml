@@ -13,7 +13,8 @@ dependencies = [
 [project.optional-dependencies]
 # Each model family lives behind its own extra, so you only install what you run.
 hf = ["torch>=2.5", "transformers>=5.0", "accelerate>=1.0"]
-gliner = ["torch>=2.5", "gliner>=0.2.20"]
+# protobuf: needed to convert the mdeberta tokenizer that gliner_multi_pii-v1 loads.
+gliner = ["torch>=2.5", "gliner>=0.2.20", "protobuf>=5"]
 gliner2 = ["torch>=2.5", "gliner2[local]>=2.2"]
 flair = ["torch>=2.5", "flair>=0.15"]
 spacy = [

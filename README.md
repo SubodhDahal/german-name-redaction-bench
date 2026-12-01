@@ -63,10 +63,14 @@ uv run pytest                           # scoring, chunking, decoding, loaders, 
 Always pass the same `--extra` to `uv run`: without it, uv re-syncs the environment and
 removes the model libraries.
 
-`--device auto` (the default) picks the CUDA GPU with the most memory, so on a machine
-with several GPUs the benchmark does not silently run on the smallest one. The GPU name
-is recorded in every `results/predictions/*/*.meta.json`. Use `--device cuda:N` to choose
-one explicitly.
+`--device auto` (the default) picks the GPU with the most memory and hides all others
+from PyTorch, so on a machine with several GPUs the benchmark does not silently run on
+the smallest one (and an old second GPU cannot break cuDNN). The GPU name is recorded in
+every `results/predictions/*/*.meta.json`. Use `--device cuda:N` (nvidia-smi numbering)
+to choose one explicitly.
+
+On NixOS, PyTorch wheels cannot find the NVIDIA driver by themselves; export
+`LD_LIBRARY_PATH=/run/opengl-driver/lib` first, or the benchmark falls back to CPU.
 
 `--limit N` runs on a fixed random subset of N documents (the same subset for every
 model), for quick checks.
