@@ -43,16 +43,33 @@ included. Third-party data is downloaded from its original source.
 ## Usage
 
 ```bash
-uv sync --extra all              # or pick extras: hf, gliner, gliner2, spacy
-uv run piibench fetch            # download third-party datasets into data/external/
-uv run piibench run --models all --datasets challenge,syntriq,germeval
+uv sync --extra all                     # models: hf, gliner, gliner2, spacy (CUDA if available)
+uv run --extra all piibench fetch       # download third-party datasets into data/external/
+uv run --extra all piibench run --datasets challenge,syntriq,germeval
+uv run --extra all piibench run --datasets ai4privacy --limit 2000   # optional, non-commercial
 
-# Flair needs transformers<5, which conflicts with the `hf` extra, so it gets its own run.
-# Predictions are written per model, so the report picks both runs up.
+# Flair needs transformers<5, which conflicts with the `hf` extra, so it gets its own
+# environment. Predictions are saved per model, so the report picks up both runs.
 uv run --extra flair piibench run --models flair-ner-german-large --datasets challenge,syntriq,germeval
-uv run piibench report           # Markdown tables + charts in results/
-uv run pytest                    # tests for scoring, chunking, label mapping, loaders
+
+# Speed is measured separately from quality, on GPU and on CPU.
+uv run --extra all piibench speed --device auto
+uv run --extra all piibench speed --device cpu
+
+uv run --extra all piibench report      # results/report.md, results/summary.json, results/charts/
+uv run pytest                           # scoring, chunking, decoding, loaders, report
 ```
+
+Always pass the same `--extra` to `uv run`: without it, uv re-syncs the environment and
+removes the model libraries.
+
+`--device auto` (the default) picks the CUDA GPU with the most memory, so on a machine
+with several GPUs the benchmark does not silently run on the smallest one. The GPU name
+is recorded in every `results/predictions/*/*.meta.json`. Use `--device cuda:N` to choose
+one explicitly.
+
+`--limit N` runs on a fixed random subset of N documents (the same subset for every
+model), for quick checks.
 
 ## Layout
 
@@ -66,6 +83,7 @@ src/piibench/chunking.py  shared splitting of long documents
 src/piibench/datasets/    one loader per dataset
 src/piibench/models/      one adapter per model family
 src/piibench/run.py       runs models over datasets, writes raw predictions
+src/piibench/stats.py     bootstrap confidence intervals, threshold sweep, speed
 src/piibench/report.py    turns predictions into tables and charts
 tests/                    hand-checked cases for all of the above
 ```

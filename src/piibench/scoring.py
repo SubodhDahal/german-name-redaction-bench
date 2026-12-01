@@ -157,6 +157,7 @@ def metrics(c: Counts) -> dict[str, float]:
         "fp_chars_per_1k": 1000 * _ratio(c.fp_chars, c.text_chars),
         "gold_mentions": c.gold_mentions,
         "pred_spans": c.pred_spans,
+        "fp_spans": c.pred_spans - c.pred_spans_overlapping_gold,
     }
 
 

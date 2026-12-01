@@ -1,0 +1,92 @@
+"""Command line: piibench fetch | run | speed | report."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+
+from piibench.datasets import DATASETS, fetch
+from piibench.models import build, load_configs
+from piibench.run import RESULTS, hardware_name, resolve_device, run_model, sample
+from piibench.stats import speed
+
+
+def _names(value: str, available: list[str]) -> list[str]:
+    names = available if value == "all" else value.split(",")
+    unknown = set(names) - set(available)
+    if unknown:
+        raise SystemExit(
+            f"unknown: {', '.join(sorted(unknown))}; available: {', '.join(available)}"
+        )
+    return names
+
+
+def _models(value: str) -> list[str]:
+    configs = load_configs()
+    if value == "all":
+        # Every model that can share this environment; Flair needs its own (see README).
+        return [n for n, c in configs.items() if c.extra != "flair"]
+    return _names(value, list(configs))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="piibench", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("fetch", help="download third-party datasets (pinned, hash-checked)")
+    p.add_argument("--datasets", default="all")
+
+    p = sub.add_parser("run", help="run models and save raw predictions")
+    p.add_argument("--models", default="all")
+    p.add_argument("--datasets", default="challenge,syntriq,germeval")
+    p.add_argument(
+        "--device", default="auto", help="auto (largest GPU, else CPU), cpu, cuda or cuda:N"
+    )
+    p.add_argument("--limit", type=int, help="fixed random subset of N documents per dataset")
+
+    p = sub.add_parser("speed", help="measure throughput on one dataset")
+    p.add_argument("--models", default="all")
+    p.add_argument("--dataset", default="syntriq")
+    p.add_argument("--device", default="auto")
+    p.add_argument("--limit", type=int, default=200)
+
+    sub.add_parser("report", help="score predictions and write results/report.md")
+
+    args = parser.parse_args()
+    if args.command == "fetch":
+        fetch(_names(args.datasets, [n for n, d in DATASETS.items() if d.sources]))
+    elif args.command == "run":
+        datasets = _names(args.datasets, list(DATASETS))
+        device = resolve_device(args.device)
+        configs = load_configs()
+        for name in _models(args.models):
+            run_model(configs[name], datasets, device, args.limit)
+    elif args.command == "speed":
+        measure_speed(args)
+    elif args.command == "report":
+        from piibench import report
+
+        report.write(report.collect())
+
+
+def measure_speed(args: argparse.Namespace) -> None:
+    device = resolve_device(args.device)
+    docs = sample(DATASETS[args.dataset].load(), args.limit)
+    configs = load_configs()
+    hardware = hardware_name(device)
+    for name in _models(args.models):
+        predict = build(configs[name], device)
+        for d in docs[:5]:  # warm-up
+            predict(d.text)
+        seconds = []
+        for d in docs:
+            start = time.perf_counter()
+            predict(d.text)
+            seconds.append(time.perf_counter() - start)
+        result = {"model": name, "device": device, "hardware": hardware, "dataset": args.dataset,
+                  "documents": len(docs)} | speed(seconds, [len(d.text) for d in docs])  # fmt: skip
+        out = RESULTS / "speed" / f"{name}-{device}.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result, indent=2) + "\n")
+        print(f"{name} on {device}: {result['chars_per_second']:,.0f} chars/s")
