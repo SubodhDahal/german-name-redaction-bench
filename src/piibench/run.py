@@ -89,6 +89,16 @@ def hardware_name(device: str) -> str:
         import torch
 
         return torch.cuda.get_device_name(torch.device(device))
+    return cpu_name()
+
+
+def cpu_name() -> str:
+    """CPU model name, e.g. "AMD Ryzen 7 5800X". platform.processor() is often empty on Linux."""
+    cpuinfo = Path("/proc/cpuinfo")
+    if cpuinfo.exists():
+        for line in cpuinfo.read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
     return platform.processor() or platform.machine()
 
 
@@ -96,7 +106,7 @@ def environment(device: str) -> dict:
     env = {
         "python": platform.python_version(),
         "platform": platform.platform(),
-        "cpu": platform.processor() or platform.machine(),
+        "cpu": cpu_name(),
         "device": device,
         "hardware": hardware_name(device),
         "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
