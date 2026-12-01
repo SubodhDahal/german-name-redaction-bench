@@ -1,0 +1,43 @@
+# Which model labels count as a person name (`PER`). Everything else is discarded before
+# scoring. This file is the single place where label harmonisation happens.
+#
+# person_labels  labels mapped to PER. BIO/BIOES prefixes (B-, I-, E-, S-) are stripped
+#                before matching.
+# query_labels   zero-shot (GLiNER) models only: the labels the model is asked to find.
+#                We ask for a realistic redaction label set, not only names, so a model
+#                can label "Müller GmbH" as an organisation or "Goethestraße" as an address
+#                instead of being pushed to call everything a person.
+#
+# Titles are never mapped to PER (ANNOTATION.md): OpenMed's PREFIX and ai4privacy's
+# TITLE are deliberately left out.
+
+[openai-privacy-filter]
+person_labels = ["private_person"]
+
+[openmed-multilingual-v2]
+person_labels = ["FIRSTNAME", "MIDDLENAME", "LASTNAME"]
+
+[piiranha-v1]
+person_labels = ["GIVENNAME", "SURNAME"]
+
+[fastino-gliner2-pii-multi]
+# Name labels from the model card's "Person / names" group.
+person_labels = ["person", "full_name", "first_name", "last_name"]
+query_labels = ["person", "full_name", "first_name", "last_name",
+                "organization", "street_address", "city", "email", "phone_number"]
+
+[nvidia-gliner-pii]
+# The card lists no label set; these follow the Nemotron-PII taxonomy it was trained on.
+person_labels = ["first_name", "last_name"]
+query_labels = ["first_name", "last_name",
+                "company_name", "street_address", "city", "email", "phone_number"]
+
+[gliner-multi-pii-v1]
+person_labels = ["person"]
+query_labels = ["person", "organization", "address", "email", "phone number"]
+
+[flair-ner-german-large]
+person_labels = ["PER"]
+
+[spacy-de-core-news-lg]
+person_labels = ["PER"]

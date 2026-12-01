@@ -1,0 +1,83 @@
+# Every model in the benchmark. Revisions are Hugging Face commit hashes, so results stay
+# reproducible even if a model repo is updated.
+#
+# adapter            which file in src/piibench/models/ runs the model
+# max_chars          window size for the shared chunker (0 = whole document at once,
+#                    for models with a long context)
+# default_threshold  operating point for the main results table. Token classifiers
+#                    already decide per token (argmax), so their default is 0.0; the
+#                    threshold sweep still filters on their span scores.
+# extra              the uv extra that installs its dependencies
+
+[openai-privacy-filter]
+adapter = "hf_token_classification"
+hf_id = "openai/privacy-filter"
+revision = "7ffa9a043d54d1be65afb281eddf0ffbe629385b"
+licence = "Apache-2.0"
+max_chars = 0
+default_threshold = 0.0
+extra = "hf"
+
+[openmed-multilingual-v2]
+adapter = "hf_token_classification"
+hf_id = "OpenMed/privacy-filter-multilingual-v2"
+revision = "0d0c0430fa386435ace1d9f842f0f966903a9ac8"
+licence = "Apache-2.0"
+max_chars = 0
+default_threshold = 0.0
+extra = "hf"
+
+[piiranha-v1]
+adapter = "hf_token_classification"
+hf_id = "iiiorg/piiranha-v1-detect-personal-information"
+revision = "255acde67a2f34cf452eb42e365b24d2957352fc"
+licence = "CC-BY-NC-ND-4.0"
+max_chars = 600       # trained on 256-token inputs; the adapter checks the token count
+max_tokens = 256
+default_threshold = 0.0
+extra = "hf"
+
+[fastino-gliner2-pii-multi]
+adapter = "gliner_v2"
+hf_id = "fastino/gliner2-privacy-filter-PII-multi"
+revision = "1cb4166094dc58fa8d836429f060d6c95f62b495"
+licence = "Apache-2.0"
+max_chars = 1000
+default_threshold = 0.5   # value used in the model card
+extra = "gliner2"
+
+[nvidia-gliner-pii]
+adapter = "gliner_v1"
+hf_id = "nvidia/gliner-PII"
+revision = "bd23e8ef4425fd04e34c5204ab49ffaa706eae79"
+licence = "NVIDIA Open Model License"
+max_chars = 1000
+default_threshold = 0.5   # value used in the model card
+extra = "gliner"
+
+[gliner-multi-pii-v1]
+adapter = "gliner_v1"
+hf_id = "urchade/gliner_multi_pii-v1"
+revision = "1fcf13e85f4eef5394e1fcd406cf2ca9ea82351d"
+licence = "Apache-2.0"
+max_chars = 1000
+default_threshold = 0.5
+extra = "gliner"
+
+[flair-ner-german-large]
+adapter = "flair_tagger"
+hf_id = "flair/ner-german-large"
+revision = "4b459fadcf6237ca0b9ecc8a1c4a852aa781a3c6"
+licence = "MIT (Flair); model card states no licence"
+max_chars = 1000
+default_threshold = 0.0
+extra = "flair"
+
+[spacy-de-core-news-lg]
+adapter = "spacy_ner"
+hf_id = "de_core_news_lg"   # spaCy package; version pinned in pyproject.toml (3.8.0)
+revision = "3.8.0"
+licence = "MIT"
+max_chars = 0
+default_threshold = 0.0
+extra = "spacy"
