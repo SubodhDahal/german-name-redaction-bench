@@ -1,0 +1,50 @@
+"""German name challenge set written for this benchmark (data/challenge/).
+
+Each line of the JSONL file is {"id", "slice", "text"} where person names in "text" are
+wrapped in [[double brackets]]. Markup instead of offsets keeps the file reviewable by a
+human: what you read is exactly what is scored.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from piibench.spans import Document, Span
+
+DEFAULT_PATH = Path(__file__).parents[3] / "data" / "challenge" / "challenge_de.jsonl"
+_MARK = re.compile(r"\[\[(.+?)\]\]")
+
+
+def parse_markup(marked: str) -> tuple[str, list[Span]]:
+    """Turn "Hallo [[Jana]]!" into ("Hallo Jana!", [Span(6, 10)])."""
+    text_parts: list[str] = []
+    spans: list[Span] = []
+    pos = 0  # position in the output text
+    last = 0  # position in the marked input
+    for m in _MARK.finditer(marked):
+        before = marked[last : m.start()]
+        text_parts.append(before)
+        pos += len(before)
+        name = m.group(1)
+        spans.append(Span(pos, pos + len(name)))
+        text_parts.append(name)
+        pos += len(name)
+        last = m.end()
+    text_parts.append(marked[last:])
+    text = "".join(text_parts)
+    if "[[" in text or "]]" in text:
+        raise ValueError(f"unbalanced markup: {marked!r}")
+    return text, spans
+
+
+def load(path: Path = DEFAULT_PATH) -> list[Document]:
+    docs = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        text, gold = parse_markup(row["text"])
+        docs.append(Document(id=row["id"], text=text, gold=tuple(gold), tags=(row["slice"],)))
+    return docs
