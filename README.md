@@ -49,8 +49,11 @@ uv run --extra all piibench run --datasets challenge,syntriq,germeval
 uv run --extra all piibench run --datasets ai4privacy --limit 2000   # optional, non-commercial
 
 # Flair needs transformers<5, which conflicts with the `hf` extra, so it gets its own
-# environment. Predictions are saved per model, so the report picks up both runs.
+# environment (.venv-flair). Predictions are saved per model, so the report picks up both.
+export UV_PROJECT_ENVIRONMENT=.venv-flair
 uv run --extra flair piibench run --models flair-ner-german-large --datasets challenge,syntriq,germeval
+uv run --extra flair piibench speed --models flair-ner-german-large --device auto
+unset UV_PROJECT_ENVIRONMENT
 
 # Speed is measured separately from quality, on GPU and on CPU.
 uv run --extra all piibench speed --device auto
