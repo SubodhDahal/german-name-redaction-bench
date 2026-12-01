@@ -14,7 +14,7 @@ from pathlib import Path
 from piibench.spans import Document, Span
 
 DEFAULT_PATH = Path(__file__).parents[3] / "data" / "challenge" / "challenge_de.jsonl"
-_MARK = re.compile(r"\[\[(.+?)\]\]")
+_MARK = re.compile(r"\[\[(.+?)\]\]", re.DOTALL)  # DOTALL: OCR names can span a line break
 
 
 def parse_markup(marked: str) -> tuple[str, list[Span]]:

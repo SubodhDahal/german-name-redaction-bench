@@ -63,3 +63,11 @@ def test_real_dataset_gold_spans_are_clean(name):
     for doc in docs:
         for n in names(doc):
             assert n and n == n.strip(), (doc.id, n)
+
+
+def test_challenge_markup_across_line_break():
+    from piibench.datasets.challenge import parse_markup
+
+    text, [span] = parse_markup("Frau [[Anna Mül-\nler]],")
+    assert text == "Frau Anna Mül-\nler,"
+    assert text[span.start : span.end] == "Anna Mül-\nler"

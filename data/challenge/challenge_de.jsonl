@@ -1,0 +1,173 @@
+{"id": "full_name-01", "slice": "full_name", "text": "Sehr geehrte Frau [[Katrin Hoffmann]],\nvielen Dank für Ihre Anfrage vom 12. März."}
+{"id": "full_name-02", "slice": "full_name", "text": "Guten Tag [[Jonas Weber]], Ihre Bestellung Nr. 448812 wurde heute versendet."}
+{"id": "full_name-03", "slice": "full_name", "text": "Ticket #20931: Kunde [[Stefan Krüger]] meldet, dass die Rechnung doppelt abgebucht wurde."}
+{"id": "full_name-04", "slice": "full_name", "text": "Bitte leiten Sie die Unterlagen an [[Sabine Neumann]] aus der Buchhaltung weiter."}
+{"id": "full_name-05", "slice": "full_name", "text": "Die Kündigung von [[Michael Schulz]] ist am 30.06. bei uns eingegangen."}
+{"id": "full_name-06", "slice": "full_name", "text": "Ansprechpartnerin für Ihr Projekt ist ab sofort [[Julia Schwarzer]]."}
+{"id": "full_name-07", "slice": "full_name", "text": "Hallo zusammen, [[Tobias Lehmann]] übernimmt ab Montag die Urlaubsvertretung."}
+{"id": "full_name-08", "slice": "full_name", "text": "Der Vertrag wurde von [[Petra Zimmermann]] und [[Frank Hartmann]] unterschrieben."}
+{"id": "full_name-09", "slice": "full_name", "text": "Rückrufbitte: [[Andreas Lorenz]], Tel. 0221 4478123, wegen Lieferverzug."}
+{"id": "full_name-10", "slice": "full_name", "text": "Ich, [[Claudia Werner]], bestätige hiermit den Erhalt der Ware."}
+{"id": "full_name-11", "slice": "full_name", "text": "Kontoinhaber: [[Markus Kraus]]\nIBAN: DE12 5001 0517 0648 4898 90"}
+{"id": "full_name-12", "slice": "full_name", "text": "Liebe [[Nina Brandt]], anbei wie besprochen das Angebot."}
+{"id": "first_name_only-01", "slice": "first_name_only", "text": "Hallo [[Jana]], kannst du mir die Präsentation bis morgen schicken?"}
+{"id": "first_name_only-02", "slice": "first_name_only", "text": "Hi [[Lukas]],\nder Termin passt mir. VG"}
+{"id": "first_name_only-03", "slice": "first_name_only", "text": "Danke [[Mehmet]], das hat geholfen!"}
+{"id": "first_name_only-04", "slice": "first_name_only", "text": "Wie [[Sophie]] schon sagte, ist das Budget ausgeschöpft."}
+{"id": "first_name_only-05", "slice": "first_name_only", "text": "Kurze Info: [[Felix]] ist heute krank, [[Lea]] übernimmt seine Anrufe."}
+{"id": "first_name_only-06", "slice": "first_name_only", "text": "Liebe [[Anja]], lieber [[Ralf]], herzlichen Glückwunsch zum Jubiläum!"}
+{"id": "first_name_only-07", "slice": "first_name_only", "text": "Moin [[Kai]], hast du die Rechnung schon freigegeben?"}
+{"id": "first_name_only-08", "slice": "first_name_only", "text": "Ich habe mit [[Svenja]] telefoniert, sie meldet sich nächste Woche."}
+{"id": "first_name_only-09", "slice": "first_name_only", "text": "Grüße an [[Uwe]] aus dem Lager!"}
+{"id": "first_name_only-10", "slice": "first_name_only", "text": "Servus [[Florian]], passt dir Donnerstag um 10?"}
+{"id": "surname_only-01", "slice": "surname_only", "text": "Sehr geehrter Herr [[Schmidt]],\nbezugnehmend auf Ihr Schreiben vom 3. Mai bestätigen wir den Termin."}
+{"id": "surname_only-02", "slice": "surname_only", "text": "Frau [[Yilmaz]] hat heute angerufen und bittet um Rückruf."}
+{"id": "surname_only-03", "slice": "surname_only", "text": "Laut Herrn [[Kowalski]] ist die Lieferung unvollständig."}
+{"id": "surname_only-04", "slice": "surname_only", "text": "Bitte stimmen Sie den Termin mit Frau [[Albrecht]] ab."}
+{"id": "surname_only-05", "slice": "surname_only", "text": "Herr [[Nguyen]] war mit der Reparatur nicht zufrieden."}
+{"id": "surname_only-06", "slice": "surname_only", "text": "Wir haben Frau [[Hofmann]] eine Gutschrift über 49,90 € ausgestellt."}
+{"id": "surname_only-07", "slice": "surname_only", "text": "Sehr geehrte Damen und Herren, sehr geehrter Herr [[Vogt]],"}
+{"id": "surname_only-08", "slice": "surname_only", "text": "Ihr Berater, Herr [[Seidel]], ist ab dem 15. wieder erreichbar."}
+{"id": "surname_only-09", "slice": "surname_only", "text": "Die Unterschrift von Frau [[Ziegler]] fehlt noch auf Seite 2."}
+{"id": "surname_only-10", "slice": "surname_only", "text": "Kollege [[Brandt]] kümmert sich darum."}
+{"id": "common_noun_surname-01", "slice": "common_noun_surname", "text": "Herr [[Koch]] hat die Reklamation an die Küche weitergeleitet."}
+{"id": "common_noun_surname-02", "slice": "common_noun_surname", "text": "Frau [[Wolf]] bittet um eine neue Rechnung ohne Mehrwertsteuer."}
+{"id": "common_noun_surname-03", "slice": "common_noun_surname", "text": "Der Antrag von Herrn [[Bauer]] liegt noch beim Sachbearbeiter."}
+{"id": "common_noun_surname-04", "slice": "common_noun_surname", "text": "Bitte rufen Sie Frau [[Sommer]] bis Freitag zurück."}
+{"id": "common_noun_surname-05", "slice": "common_noun_surname", "text": "[[Fischer]] meinte, die Lieferung kommt erst im Winter."}
+{"id": "common_noun_surname-06", "slice": "common_noun_surname", "text": "Herr [[Richter]] ist kein Richter, sondern unser Steuerberater."}
+{"id": "common_noun_surname-07", "slice": "common_noun_surname", "text": "Frau [[König]] aus dem Vertrieb leitet das Meeting."}
+{"id": "common_noun_surname-08", "slice": "common_noun_surname", "text": "Wir warten noch auf die Freigabe von Herrn [[Fuchs]]."}
+{"id": "common_noun_surname-09", "slice": "common_noun_surname", "text": "Sehr geehrte Frau [[Vogel]],\nIhre Kündigung haben wir erhalten."}
+{"id": "common_noun_surname-10", "slice": "common_noun_surname", "text": "Herr [[Schneider]] und Frau [[Braun]] nehmen am Workshop teil."}
+{"id": "common_noun_surname-11", "slice": "common_noun_surname", "text": "Mit Herrn [[Hahn]] ist alles geklärt, der Hahn in der Küche tropft aber noch."}
+{"id": "common_noun_surname-12", "slice": "common_noun_surname", "text": "Laut Frau [[Lange]] dauert die Prüfung nicht mehr lange."}
+{"id": "common_noun_surname-13", "slice": "common_noun_surname", "text": "Frau [[Engel]] hat den Vorgang übernommen."}
+{"id": "common_noun_surname-14", "slice": "common_noun_surname", "text": "Herr [[Kaiser]] kommt um 14 Uhr zur Besprechung."}
+{"id": "common_noun_negative-01", "slice": "common_noun_negative", "text": "Der Koch hat heute frei, deshalb bleibt die Kantine geschlossen."}
+{"id": "common_noun_negative-02", "slice": "common_noun_negative", "text": "Im Sommer ist unser Kundenservice nur bis 16 Uhr erreichbar."}
+{"id": "common_noun_negative-03", "slice": "common_noun_negative", "text": "Ein Fuchs hat das Kabel im Außenlager angefressen."}
+{"id": "common_noun_negative-04", "slice": "common_noun_negative", "text": "Der Richter hat die Klage abgewiesen."}
+{"id": "common_noun_negative-05", "slice": "common_noun_negative", "text": "Der Bauer liefert die Kartoffeln jeden Dienstag."}
+{"id": "common_noun_negative-06", "slice": "common_noun_negative", "text": "Bitte den Hahn nach Gebrauch fest zudrehen."}
+{"id": "common_noun_negative-07", "slice": "common_noun_negative", "text": "Der Schneider kürzt die Hosen bis Donnerstag."}
+{"id": "common_noun_negative-08", "slice": "common_noun_negative", "text": "Ein Vogel ist gegen das Fenster im Besprechungsraum geflogen."}
+{"id": "common_noun_negative-09", "slice": "common_noun_negative", "text": "Das Paket ist im Winter ohne Wärmeschutz verschickt worden."}
+{"id": "common_noun_negative-10", "slice": "common_noun_negative", "text": "Die Lieferung war schwarz verpackt und braun etikettiert."}
+{"id": "common_noun_negative-11", "slice": "common_noun_negative", "text": "Der Kunde ist König, aber nicht bei Rücksendungen nach 90 Tagen."}
+{"id": "common_noun_negative-12", "slice": "common_noun_negative", "text": "Die Prüfung hat lange gedauert, der Wolf im Logo wird überarbeitet."}
+{"id": "common_noun_negative-13", "slice": "common_noun_negative", "text": "Der Fischer hat den Fang direkt an das Restaurant verkauft."}
+{"id": "title-01", "slice": "title", "text": "Termin bei Frau Dr. [[Anna Müller]] am 14.05. um 9:30 Uhr."}
+{"id": "title-02", "slice": "title", "text": "Sehr geehrter Herr Prof. Dr. [[Klaus Bergmann]],"}
+{"id": "title-03", "slice": "title", "text": "Befund von Dr. med. [[Stefanie Lorenz]] liegt bei."}
+{"id": "title-04", "slice": "title", "text": "Gutachter: Dipl.-Ing. [[Rainer Busch]]"}
+{"id": "title-05", "slice": "title", "text": "Herrn Mag. [[Thomas Gruber]], Wien"}
+{"id": "title-06", "slice": "title", "text": "Frau Prof. [[Sauer]] hat das Gutachten unterschrieben."}
+{"id": "title-07", "slice": "title", "text": "Unterzeichnet: Dr. [[H. Peters]]"}
+{"id": "title-08", "slice": "title", "text": "Sehr geehrte Frau Rechtsanwältin [[Jung]],"}
+{"id": "title-09", "slice": "title", "text": "Gespräch mit Herrn Dr. [[Özdemir]] vereinbart."}
+{"id": "title-10", "slice": "title", "text": "z. Hd. Frau Dr. rer. nat. [[Ingrid Wendt]]"}
+{"id": "hyphen_particle-01", "slice": "hyphen_particle", "text": "Sehr geehrte Frau [[Müller-Lüdenscheidt]],"}
+{"id": "hyphen_particle-02", "slice": "hyphen_particle", "text": "[[Hans-Peter von der Heide]] hat die Rechnung beglichen."}
+{"id": "hyphen_particle-03", "slice": "hyphen_particle", "text": "Bitte an [[Anna-Lena Schmitz-Becker]] weiterleiten."}
+{"id": "hyphen_particle-04", "slice": "hyphen_particle", "text": "Herr [[von Bülow]] wünscht einen Rückruf."}
+{"id": "hyphen_particle-05", "slice": "hyphen_particle", "text": "Freifrau [[Marie von Steinfurt]] hat den Termin abgesagt."}
+{"id": "hyphen_particle-06", "slice": "hyphen_particle", "text": "Gesprächspartner: [[Jan van der Berg]] (Niederlassung Venlo)"}
+{"id": "hyphen_particle-07", "slice": "hyphen_particle", "text": "[[Karl-Heinz]] aus dem Einkauf hat freigegeben."}
+{"id": "hyphen_particle-08", "slice": "hyphen_particle", "text": "Die Mieterin [[Eva Maria de la Cruz]] zieht zum 01.08. aus."}
+{"id": "hyphen_particle-09", "slice": "hyphen_particle", "text": "Herr [[Meyer-Wolf]] hat das Paket angenommen."}
+{"id": "hyphen_particle-10", "slice": "hyphen_particle", "text": "Kontakt: [[Lisa-Marie O'Connor]], Tel. 089 2310045"}
+{"id": "umlaut_spelling-01", "slice": "umlaut_spelling", "text": "Sehr geehrter Herr [[Mueller]], Ihre Anfrage ist eingegangen."}
+{"id": "umlaut_spelling-02", "slice": "umlaut_spelling", "text": "Frau [[Stroebel]] bittet um Rueckruf."}
+{"id": "umlaut_spelling-03", "slice": "umlaut_spelling", "text": "Bitte ueberweisen Sie den Betrag an [[Joerg Strauss]]."}
+{"id": "umlaut_spelling-04", "slice": "umlaut_spelling", "text": "Herr [[Goetz]] war heute nicht im Buero."}
+{"id": "umlaut_spelling-05", "slice": "umlaut_spelling", "text": "Kundin: [[Baerbel Schroeder]]"}
+{"id": "umlaut_spelling-06", "slice": "umlaut_spelling", "text": "Herr [[Groß]] und Frau [[Weiß]] haben zugestimmt."}
+{"id": "umlaut_spelling-07", "slice": "umlaut_spelling", "text": "Rechnung an [[Jürgen Strauß]], Bahnhofstr. 3"}
+{"id": "umlaut_spelling-08", "slice": "umlaut_spelling", "text": "Freundliche Grüsse\n[[Rösli Bänziger]]"}
+{"id": "umlaut_spelling-09", "slice": "umlaut_spelling", "text": "Die Bestellung von [[Björn Öztürk]] ist storniert."}
+{"id": "umlaut_spelling-10", "slice": "umlaut_spelling", "text": "Herr [[Kühne]] hat die Mahnung erhalten."}
+{"id": "genitive-01", "slice": "genitive", "text": "[[Müllers]] Antrag wurde genehmigt."}
+{"id": "genitive-02", "slice": "genitive", "text": "Laut [[Annas]] Notiz fehlt noch die Unterschrift."}
+{"id": "genitive-03", "slice": "genitive", "text": "Herrn [[Schmidts]] Vorschlag wird nächste Woche besprochen."}
+{"id": "genitive-04", "slice": "genitive", "text": "[[Peter Wagners]] Vertrag läuft Ende Juni aus."}
+{"id": "genitive-05", "slice": "genitive", "text": "Frau [[Kellers]] Rückmeldung steht noch aus."}
+{"id": "genitive-06", "slice": "genitive", "text": "[[Sabines]] Urlaubsantrag liegt beim Chef."}
+{"id": "genitive-07", "slice": "genitive", "text": "Die Adresse von [[Leons]] Mutter ist veraltet."}
+{"id": "genitive-08", "slice": "genitive", "text": "[[Ahmeds]] Fahrrad steht noch im Hof."}
+{"id": "initials-01", "slice": "initials", "text": "Gez. [[A. Schmidt]]"}
+{"id": "initials-02", "slice": "initials", "text": "Die Rückmeldung von [[Jana K.]] liegt vor."}
+{"id": "initials-03", "slice": "initials", "text": "Bearbeiter: [[M. Yildiz]], Abt. 4"}
+{"id": "initials-04", "slice": "initials", "text": "i. A. [[T. Becker]]"}
+{"id": "initials-05", "slice": "initials", "text": "Laut [[P. J. Hartmann]] ist alles erledigt."}
+{"id": "initials-06", "slice": "initials", "text": "Kunde [[R. Nowak]] bittet um Stornierung."}
+{"id": "initials-07", "slice": "initials", "text": "[[H.-J. Wiese]] hat die Freigabe erteilt."}
+{"id": "signoff_header-01", "slice": "signoff_header", "text": "Mit freundlichen Grüßen\n\n[[Maria Meyer]]\nTeamleitung Kundenservice"}
+{"id": "signoff_header-02", "slice": "signoff_header", "text": "Beste Grüße\n[[Daniel]]"}
+{"id": "signoff_header-03", "slice": "signoff_header", "text": "Von: [[Jana Schulz]] <jana.schulz@beispielfirma.de>\nAn: [[Tim Becker]] <t.becker@beispielfirma.de>\nBetreff: Angebot"}
+{"id": "signoff_header-04", "slice": "signoff_header", "text": "LG [[Katha]]"}
+{"id": "signoff_header-05", "slice": "signoff_header", "text": "Viele Grüße aus Köln\n[[Sven Hagen]] | Vertrieb | +49 221 998877"}
+{"id": "signoff_header-06", "slice": "signoff_header", "text": "-----Ursprüngliche Nachricht-----\nVon: [[Ole Jansen]]\nGesendet: Montag, 2. März 2026 09:12"}
+{"id": "signoff_header-07", "slice": "signoff_header", "text": "Mit freundlichen Grüßen\ni. A. [[Birgit Roth]]"}
+{"id": "signoff_header-08", "slice": "signoff_header", "text": "Hochachtungsvoll\nDr. [[Werner Frank]]"}
+{"id": "signoff_header-09", "slice": "signoff_header", "text": "Cheers,\n[[Paulina]]"}
+{"id": "signoff_header-10", "slice": "signoff_header", "text": "Am 03.03.2026 schrieb [[Lars Petersen]]:\n> Bitte um Rückmeldung."}
+{"id": "lowercase_ocr_form-01", "slice": "lowercase_ocr_form", "text": "hallo [[jana]], kannst du mich zurückrufen? lg [[tom]]"}
+{"id": "lowercase_ocr_form-02", "slice": "lowercase_ocr_form", "text": "kunde [[peter schmitz]] sagt die app stürzt ab"}
+{"id": "lowercase_ocr_form-03", "slice": "lowercase_ocr_form", "text": "Sehr geehrte Frau [[Anna Mül-\nler]],\nwir bestätigen den Eingang."}
+{"id": "lowercase_ocr_form-04", "slice": "lowercase_ocr_form", "text": "FRAU [[SABINE KLEIN]], HAUPTSTR. 5, 50667 KÖLN"}
+{"id": "lowercase_ocr_form-05", "slice": "lowercase_ocr_form", "text": "Herrn [[Rob ert Fischer]]\nLindenweg 8"}
+{"id": "lowercase_ocr_form-06", "slice": "lowercase_ocr_form", "text": "Sehr geehrter Herr [[Schrnidt]],"}
+{"id": "lowercase_ocr_form-07", "slice": "lowercase_ocr_form", "text": "ich hab mit frau [[weber]] telefoniert, passt alles"}
+{"id": "lowercase_ocr_form-08", "slice": "lowercase_ocr_form", "text": "Name: [[MÜLLER]], [[Thomas]]"}
+{"id": "lowercase_ocr_form-09", "slice": "lowercase_ocr_form", "text": "Vorname: [[Lea]]\nNachname: [[Becker]]\nGeburtsdatum: 01.02.1990"}
+{"id": "lowercase_ocr_form-10", "slice": "lowercase_ocr_form", "text": "herr [[wolf]] hat angerufen wegen der rechnung"}
+{"id": "international-01", "slice": "international", "text": "Frau [[Ayşe Demir]] hat ihre neue Adresse mitgeteilt."}
+{"id": "international-02", "slice": "international", "text": "Herr [[Grzegorz Wiśniewski]] bittet um eine Ratenzahlung."}
+{"id": "international-03", "slice": "international", "text": "Ansprechpartner ist [[Mohammed Al-Hassan]]."}
+{"id": "international-04", "slice": "international", "text": "[[Nguyễn Thị Lan]] hat die Bestellung storniert."}
+{"id": "international-05", "slice": "international", "text": "Sehr geehrter Herr [[Dimitrios Papadopoulos]],"}
+{"id": "international-06", "slice": "international", "text": "Frau [[Olena Kovalenko]] kommt am Mittwoch zur Einweisung."}
+{"id": "international-07", "slice": "international", "text": "Die Rechnung ist auf [[Giuseppe Esposito]] ausgestellt."}
+{"id": "international-08", "slice": "international", "text": "Sehr geehrte Frau [[Fatma Şahin]],"}
+{"id": "international-09", "slice": "international", "text": "Unser Techniker [[Arjun Sharma]] meldet sich vor dem Termin."}
+{"id": "international-10", "slice": "international", "text": "Mieter: [[Emre Çelik]] und [[Zeynep Çelik]]"}
+{"id": "international-11", "slice": "international", "text": "Bitte an [[João Pereira]] weiterleiten."}
+{"id": "international-12", "slice": "international", "text": "Frau [[Ewa Lewandowska]] hat den Vertrag verlängert."}
+{"id": "email_org_negative-01", "slice": "email_org_negative", "text": "Bitte schreiben Sie an jana.schulz@beispielfirma.de."}
+{"id": "email_org_negative-02", "slice": "email_org_negative", "text": "Die Müller GmbH hat die Rechnung noch nicht bezahlt."}
+{"id": "email_org_negative-03", "slice": "email_org_negative", "text": "Wir bestellen Brötchen bei der Bäckerei Schmidt."}
+{"id": "email_org_negative-04", "slice": "email_org_negative", "text": "Ihr Vertrag bei Hoffmann & Partner Steuerberatung läuft aus."}
+{"id": "email_org_negative-05", "slice": "email_org_negative", "text": "Kontakt: info@schneider-elektro.de"}
+{"id": "email_org_negative-06", "slice": "email_org_negative", "text": "Die Siemens AG hat das Angebot angenommen."}
+{"id": "email_org_negative-07", "slice": "email_org_negative", "text": "Senden Sie die Datei an m.weber@kanzlei-weber.de, Frau [[Weber]] ist informiert."}
+{"id": "email_org_negative-08", "slice": "email_org_negative", "text": "Der Auftrag ging an Fischer Logistik in Bremen."}
+{"id": "email_org_negative-09", "slice": "email_org_negative", "text": "Die Porsche-Werkstatt hat angerufen."}
+{"id": "email_org_negative-10", "slice": "email_org_negative", "text": "Die Wagner Immobilien KG kündigt den Mietvertrag."}
+{"id": "street_place_negative-01", "slice": "street_place_negative", "text": "Unsere neue Adresse: Goethestraße 12, 80336 München."}
+{"id": "street_place_negative-02", "slice": "street_place_negative", "text": "Treffpunkt ist der Kaiser-Wilhelm-Platz vor dem Rathaus."}
+{"id": "street_place_negative-03", "slice": "street_place_negative", "text": "Die Filiale in der Krausestraße schließt am Samstag früher."}
+{"id": "street_place_negative-04", "slice": "street_place_negative", "text": "Lieferung an Bismarckallee 4, 14193 Berlin."}
+{"id": "street_place_negative-05", "slice": "street_place_negative", "text": "Das Konzert findet in der Beethovenhalle statt."}
+{"id": "street_place_negative-06", "slice": "street_place_negative", "text": "Wir fahren über die Konrad-Adenauer-Brücke."}
+{"id": "street_place_negative-07", "slice": "street_place_negative", "text": "Abflug vom Flughafen Franz Josef Strauß um 7:40 Uhr."}
+{"id": "street_place_negative-08", "slice": "street_place_negative", "text": "Die Schule an der Albert-Schweitzer-Straße bleibt geschlossen."}
+{"id": "street_place_negative-09", "slice": "street_place_negative", "text": "Paket abholen in der Postfiliale Am Müllerberg 3."}
+{"id": "street_place_negative-10", "slice": "street_place_negative", "text": "Frau [[Krause]] wohnt in der Krausestraße 7."}
+{"id": "ambiguous_first_name-01", "slice": "ambiguous_first_name", "text": "[[Ernst]] hat die Unterlagen geprüft."}
+{"id": "ambiguous_first_name-02", "slice": "ambiguous_first_name", "text": "Wir müssen den Ernst der Lage verstehen."}
+{"id": "ambiguous_first_name-03", "slice": "ambiguous_first_name", "text": "[[Frank]] meldet sich morgen bei Ihnen."}
+{"id": "ambiguous_first_name-04", "slice": "ambiguous_first_name", "text": "Ich sage es frank und frei: Das Angebot ist zu teuer."}
+{"id": "ambiguous_first_name-05", "slice": "ambiguous_first_name", "text": "Die Rechnung über 500 Mark von 1999 ist verjährt."}
+{"id": "ambiguous_first_name-06", "slice": "ambiguous_first_name", "text": "[[Mark]] schickt heute die neue Version."}
+{"id": "ambiguous_first_name-07", "slice": "ambiguous_first_name", "text": "[[Rosa]] aus der Personalabteilung hat zugesagt."}
+{"id": "ambiguous_first_name-08", "slice": "ambiguous_first_name", "text": "Die Einladung ist rosa gedruckt."}
+{"id": "ambiguous_first_name-09", "slice": "ambiguous_first_name", "text": "Frau [[Heide Lorenz]] wandert gern in der Lüneburger Heide."}
+{"id": "ambiguous_first_name-10", "slice": "ambiguous_first_name", "text": "[[Kai]] wartet am Kai auf die Fähre."}
+{"id": "ambiguous_first_name-11", "slice": "ambiguous_first_name", "text": "[[Jan]] ist ab Jan. im Urlaub."}
+{"id": "multiple_names-01", "slice": "multiple_names", "text": "Teilnehmer: [[Anna Becker]], [[Tim Fuchs]], [[Mia Krämer]] und [[Jonas Ernst]]."}
+{"id": "multiple_names-02", "slice": "multiple_names", "text": "CC: [[Lea Hoffmann]]; [[Paul Graf]]; [[Eda Aydın]]"}
+{"id": "multiple_names-03", "slice": "multiple_names", "text": "Anwesend waren Frau [[Kraft]], Herr [[Stein]] und Herr [[Busch]]."}
+{"id": "multiple_names-04", "slice": "multiple_names", "text": "Unterzeichnet von [[Sarah Wolf]] und [[Ben Koch]] am 2. April."}
+{"id": "multiple_names-05", "slice": "multiple_names", "text": "[[Lina]], [[Max]] und [[Emma]] haben den Kurs bestanden."}
+{"id": "multiple_names-06", "slice": "multiple_names", "text": "Verteiler: [[M. Schäfer]], [[K. Lang]], [[R. Böhm]]"}
