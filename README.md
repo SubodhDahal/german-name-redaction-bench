@@ -43,15 +43,18 @@ research of my own to check it.
 | NVIDIA GLiNER-PII | `nvidia/gliner-PII` | NVIDIA Open Model License | English PII, reference point |
 | Piiranha v1 | `iiiorg/piiranha-v1-detect-personal-information` | CC BY-NC-ND 4.0 | Multilingual PII, incl. German |
 | GLiNER multi PII v1 | `urchade/gliner_multi_pii-v1` | Apache-2.0 | Strongest public result on the Syntriq leaderboard |
-| Flair NER German large | `flair/ner-german-large` | MIT | Classic German NER baseline |
+| Flair NER German large | `flair/ner-german-large` | None stated; non-commercial (see note) | Classic German NER baseline |
 | spaCy `de_core_news_lg` | spaCy model | MIT | Classic German NER baseline |
-| Flair NER English large | `flair/ner-english-large` | MIT | English NER baseline (`challenge-en`) |
+| Flair NER English large | `flair/ner-english-large` | None stated; non-commercial (see note) | English NER baseline (`challenge-en`) |
 | spaCy `en_core_web_lg` | spaCy model | MIT | English NER baseline (`challenge-en`) |
 
 Exact revisions are pinned in `config/models.toml`.
 
 **Licence note.** Piiranha (CC BY-NC-ND) and the ai4privacy dataset are restricted to
-non-commercial use. They are included here because this is non-commercial research. If
+non-commercial use. The Flair library is MIT, but the two Flair model cards state no
+licence, and Flair lists both models in its
+[Flair 1.0 collection](https://huggingface.co/collections/flair/flair-10-all-classic-models-6ab4f54320e275364f404780),
+labelled "Noncommercial use only". They are included here because this is non-commercial research. If
 your use is commercial, leave them out with `--models` / `--datasets`.
 
 ## What is measured
