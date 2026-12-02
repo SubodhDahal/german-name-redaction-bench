@@ -65,8 +65,11 @@ reported alongside per-person recall, overlap precision, F2, F5, strict F1, over
 and speed, with bootstrap confidence intervals and a paired bootstrap test against the
 best model on each dataset.
 
-Two **union ensembles** (mask a span if either model flags it) are scored from the
-members' saved predictions; see `config/ensembles.toml`.
+Three **union ensembles** (mask a span if either model flags it) are scored from the
+members' saved predictions; see `config/ensembles.toml`. Flair + GLiNER multi was chosen
+on the GermEval dev split by the fewest leaked names (13 against 14 for GLiNER2 + Flair,
+in effect a tie; it also masks far less harmless text). The other two were picked after
+seeing test results, so their numbers are a little optimistic.
 
 ## Known caveats
 
@@ -87,7 +90,8 @@ Read these before quoting any number.
   false positives, at a cost in recall; see `results/labels/report.md`.
 - **Contamination.** OpenMed v2 was trained on ai4privacy, and Piiranha uses its exact
   label scheme. Their ai4privacy numbers are flagged in the report and should not be
-  compared with the other models.
+  compared with the other models. Flair's German model card lists only CoNLL-03 as
+  training data, with no mention of GermEval.
 - **Piiranha on natural German text.** It finds almost no names outside ai4privacy-style
   text. This was checked against the reference `transformers` pipeline, so it is model
   behaviour, not an adapter bug.
