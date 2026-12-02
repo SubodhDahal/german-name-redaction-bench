@@ -131,7 +131,13 @@ def environment(device: str) -> dict:
     return env
 
 
-def run_model(cfg: ModelConfig, datasets: list[str], device: str, limit: int | None) -> None:
+def run_model(
+    cfg: ModelConfig,
+    datasets: list[str],
+    device: str,
+    limit: int | None,
+    out_root: Path = PREDICTIONS,
+) -> None:
     print(f"loading {cfg.name} on {device} ({hardware_name(device)})")
     predict = build(cfg, device)
     predict("Sehr geehrte Frau Anna Müller, vielen Dank.")  # warm-up, not timed
@@ -140,7 +146,7 @@ def run_model(cfg: ModelConfig, datasets: list[str], device: str, limit: int | N
     for ds_name in datasets:
         ds = DATASETS[ds_name]
         docs = sample(ds.load(), limit)
-        out_dir = PREDICTIONS / cfg.name
+        out_dir = out_root / cfg.name
         out_dir.mkdir(parents=True, exist_ok=True)
         with (out_dir / f"{ds_name}.jsonl").open("w", encoding="utf-8") as f:
             for i, doc in enumerate(docs, 1):
@@ -152,7 +158,11 @@ def run_model(cfg: ModelConfig, datasets: list[str], device: str, limit: int | N
                 if i % 500 == 0:
                     print(f"  {ds_name}: {i}/{len(docs)}")
         meta = {
-            "model": dataclasses.asdict(cfg) | {"person_labels": sorted(cfg.person_labels)},
+            "model": dataclasses.asdict(cfg)
+            | {
+                "person_labels": sorted(cfg.person_labels),
+                "label_descriptions": dict(cfg.label_descriptions),
+            },
             "dataset": ds_name,
             "documents": len(docs),
             "limit": limit,

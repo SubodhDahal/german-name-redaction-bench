@@ -13,6 +13,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import patheffects
 
 from piibench.models import load_configs
 
@@ -59,26 +60,64 @@ def recall_with_ci(models: dict, dataset: str, path: Path) -> None:
 
 def threshold_curves(models: dict, dataset: str, path: Path) -> None:
     """Precision vs leak-free recall across thresholds; dot = default threshold."""
-    colours = _colours(models)
+    colours = _colours({n: r for n, r in models.items() if "members" not in r})
     fig, ax = plt.subplots(figsize=(7, 6))
+    unions = []
     for name, r in models.items():
+        m = r["metrics"]
+        if "members" in r:
+            # A union has no threshold of its own: one point, in ink, labelled directly
+            # (below), so it never takes a categorical colour from a single model.
+            x, y = 100 * m["overlap_precision"], 100 * m["leak_free_recall"]
+            ax.plot(x, y, "D", color=INK, markersize=7, markeredgecolor="white", mew=2, zorder=5)
+            unions.append((name, x, y))
+            continue
         pts = [p for p in r["curve"] if not math.isnan(p["overlap_precision"])]
         xs = [100 * p["overlap_precision"] for p in pts]
         ys = [100 * p["leak_free_recall"] for p in pts]
         ax.plot(xs, ys, color=colours[name], linewidth=2, label=name)
-        m = r["metrics"]
         ax.plot(100 * m["overlap_precision"], 100 * m["leak_free_recall"], "o",
                 color=colours[name], markersize=8, markeredgecolor="white", mew=2)  # fmt: skip
     ax.set_xlabel("Overlap precision (%)", color=INK_2)
     ax.set_ylabel("Leak-free recall (%)", color=INK_2)
-    ax.set_title(f"Threshold trade-off: {dataset} (dot = default threshold)",
+    ax.set_title(f"Threshold trade-off: {dataset} (dot = default threshold, ◆ = union)",
                  loc="left", color=INK, fontsize=11)  # fmt: skip
     ax.legend(frameon=False, fontsize=8, labelcolor=INK_2, ncol=3,
               loc="upper center", bbox_to_anchor=(0.5, -0.12))  # fmt: skip
     _style(ax)
     fig.tight_layout()
+    _label_points(fig, ax, unions)
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+
+# Label positions tried in order (offset in points, horizontal alignment).
+_LABEL_SPOTS = [((8, 0), "left"), ((8, 11), "left"), ((8, -11), "left"), ((-8, 0), "right"),
+                ((-8, 11), "right"), ((-8, -11), "right"), ((8, 22), "left"), ((8, -22), "left")]  # fmt: skip
+
+
+def _label_points(fig, ax, points: list[tuple[str, float, float]]) -> None:
+    """Direct labels that overlap neither each other nor any of the labelled points."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    to_px = ax.transData.transform
+    markers = [to_px((x, y)) for _, x, y in points]
+    placed = []
+    for name, x, y in sorted(points, key=lambda p: (-p[2], p[1])):
+        for offset, ha in _LABEL_SPOTS:
+            label = ax.annotate(name, (x, y), xytext=offset, textcoords="offset points",
+                                ha=ha, va="center", fontsize=8, color=INK, zorder=6)  # fmt: skip
+            box = label.get_window_extent(renderer).expanded(1.05, 1.2)
+            hits_marker = any(box.contains(mx, my) for mx, my in markers)
+            if not hits_marker and not any(box.overlaps(b) for b in placed):
+                break
+            label.remove()
+        else:  # no free spot: keep the first one
+            label = ax.annotate(name, (x, y), xytext=(8, 0), textcoords="offset points",
+                                va="center", fontsize=8, color=INK, zorder=6)  # fmt: skip
+            box = label.get_window_extent(renderer)
+        label.set_path_effects([patheffects.withStroke(linewidth=3, foreground="white")])
+        placed.append(box)
 
 
 def slice_heatmap(models: dict, dataset: str, path: Path, negative: set[str]) -> None:
@@ -95,6 +134,9 @@ def slice_heatmap(models: dict, dataset: str, path: Path, negative: set[str]) ->
         for j, v in enumerate(row):
             ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8,
                     color="white" if v >= 60 else INK)  # fmt: skip
+    unions = [j for j, n in enumerate(names) if "members" in models[n]]
+    if unions:  # a white gap separates the unions from the single models
+        ax.axvline(unions[0] - 0.5, color="white", linewidth=4)
     ax.set_xticks(range(len(names)), names, rotation=35, ha="right", fontsize=8, color=INK)
     ax.set_yticks(range(len(slices)), slices, fontsize=8, color=INK)
     ax.set_title(f"{dataset}: leak-free recall (%) per hard case", loc="left",

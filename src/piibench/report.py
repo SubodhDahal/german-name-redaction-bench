@@ -23,6 +23,8 @@ SPEED = RESULTS / "speed"
 ENSEMBLES = CONFIG / "ensembles.toml"
 # Datasets whose documents are tagged with a hard-case slice, reported per slice.
 SLICED = {"challenge", "challenge-en"}
+# Datasets used only to choose settings (`piibench labels`), never reported as results.
+SELECTION_ONLY = {"germeval-dev"}
 # Challenge slices that contain (almost) no names: report false positives, not recall.
 NEGATIVE_SLICES = {
     "common_noun_negative",
@@ -171,7 +173,8 @@ def collect() -> dict:
     summary: dict = {"datasets": {}, "paired": {}, "speed": []}
     by_dataset: dict[str, list[Path]] = defaultdict(list)
     for path in sorted(PREDICTIONS.glob("*/*.jsonl")):
-        by_dataset[path.stem].append(path)
+        if path.stem not in SELECTION_ONLY:
+            by_dataset[path.stem].append(path)
     for dataset, paths in by_dataset.items():
         docs = {d.id: d for d in DATASETS[dataset].load()}
         runs = _runs(paths, dataset)

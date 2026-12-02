@@ -15,3 +15,7 @@ note = "The two strongest single models, which mostly miss different names. Flai
 [union-gliner2-nvidia]
 members = ["fastino-gliner2-pii-multi", "nvidia-gliner-pii"]
 note = "Both members install with the `all` extra, so this union runs in one environment."
+
+[union-flair-de-gliner-multi]
+members = ["flair-ner-german-large", "gliner-multi-pii-v1"]
+note = "Fewest leaked names of all pairwise unions on the GermEval dev split (`piibench labels`), chosen there before its test results were seen. Flair needs transformers<5, so the members run in two environments."

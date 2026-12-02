@@ -1,4 +1,7 @@
-"""GermEval 2014 NER, test split (CC-BY 4.0).
+"""GermEval 2014 NER, test and dev splits (CC-BY 4.0).
+
+The test split is a benchmark dataset. The dev split is used only to choose settings
+(the GLiNER label wording, `piibench labels`), never to report results.
 
 The file is tab-separated: token index, token, outer label, inner label. Sentences are
 separated by blank lines and preceded by a "#" source line. We use only outer-layer
@@ -17,6 +20,7 @@ from pathlib import Path
 from piibench.spans import Document, Span
 
 FILE = "germeval/NER-de-test.tsv"
+DEV_FILE = "germeval/NER-de-dev.tsv"
 
 
 def _sentences(path: Path):
@@ -57,5 +61,5 @@ def to_document(id: str, tokens: list[tuple[str, str]]) -> Document:
     return Document(id=id, text=" ".join(text_parts), gold=tuple(gold))
 
 
-def load(root: Path) -> list[Document]:
-    return [to_document(f"germeval-{i}", s) for i, s in enumerate(_sentences(root / FILE))]
+def load(root: Path, file: str = FILE, prefix: str = "germeval") -> list[Document]:
+    return [to_document(f"{prefix}-{i}", s) for i, s in enumerate(_sentences(root / file))]

@@ -53,6 +53,12 @@ def main() -> None:
 
     sub.add_parser("report", help="score predictions and write results/report.md")
 
+    p = sub.add_parser("labels", help="try GLiNER label wordings on the GermEval dev split")
+    p.add_argument("--models", default="fastino-gliner2-pii-multi,gliner-multi-pii-v1")
+    p.add_argument("--dataset", default="germeval-dev")
+    p.add_argument("--device", default="auto")
+    p.add_argument("--score-only", action="store_true", help="rescore saved dev predictions")
+
     args = parser.parse_args()
     if args.command == "fetch":
         fetch(_names(args.datasets, [n for n, d in DATASETS.items() if d.sources]))
@@ -68,6 +74,27 @@ def main() -> None:
         from piibench import report
 
         report.write(report.collect())
+    elif args.command == "labels":
+        choose_labels(args)
+
+
+def choose_labels(args: argparse.Namespace) -> None:
+    from piibench import labels
+
+    configs = load_configs()
+    models = {name: configs[name] for name in _models(args.models)}
+    if not args.score_only:
+        device = resolve_device(args.device)
+        for name, variants in labels.load_variants().items():
+            if name not in models:
+                continue
+            for variant, settings in variants.items():
+                cfg = labels.variant_config(models[name], variant, settings)
+                run_model(cfg, [args.dataset], device, None, labels.OUT / "predictions")
+    labels.OUT.mkdir(parents=True, exist_ok=True)
+    text = labels.report(models, args.dataset) + "\n" + labels.union_check(configs, args.dataset)
+    (labels.OUT / "report.md").write_text(text + "\n")
+    print(text)
 
 
 def measure_speed(args: argparse.Namespace) -> None:

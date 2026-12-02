@@ -59,6 +59,17 @@ DATASETS: dict[str, Dataset] = {
             ),
         ),
     ),
+    "germeval-dev": Dataset(
+        load=lambda: germeval.load(EXTERNAL, germeval.DEV_FILE, "germeval-dev"),
+        sources=(
+            Source(
+                germeval.DEV_FILE,
+                # Official dev file, linked from https://sites.google.com/site/germeval2014ner/data
+                "https://drive.google.com/uc?export=download&id=1ZfRcQThdtAR5PPRjIDtrVP7BtXSCUBbm",
+                "2ffe8405acc6bb6111b62a88623aa1e1f2e6db16b77fc005c54163541807aa05",
+            ),
+        ),
+    ),
     "ai4privacy": Dataset(
         load=lambda: ai4privacy.load(EXTERNAL),
         sources=(

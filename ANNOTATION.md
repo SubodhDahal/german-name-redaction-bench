@@ -94,3 +94,19 @@ comparison.
 it, each at its own default threshold. Unions are scored from the members' saved
 predictions, so they never see test data the members did not. Their speed is derived
 from the members' speed runs, assuming the members run one after the other.
+
+## Choosing settings without touching test data
+
+Every model runs at the threshold its model card suggests, with the labels in
+`config/label_map.toml`. Two choices were checked afterwards, on the **GermEval dev
+split** (`germeval-dev`, 2,200 sentences, 711 names), which is never reported as a result:
+
+1. **GLiNER label wording** (`piibench labels`, variants in `config/label_variants.toml`).
+   The rule was fixed before the first run: keep variants whose dev leak-free recall is at
+   most 0.5 points below the current label set's, then pick the highest overlap
+   precision. If no variant beats the current precision, the labels stay as they are.
+   Only a winning variant would run on the test sets.
+2. **Which models to combine.** `config/ensembles.toml` was written after seeing test
+   results, so every pairwise union of the four strongest models is also scored on dev
+   (`results/labels/report.md`). The recommended union should be the one with the fewest
+   leaked names there.

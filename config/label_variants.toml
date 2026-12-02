@@ -1,0 +1,78 @@
+# Label wordings tried for the zero-shot GLiNER models (`piibench labels`).
+#
+# Why: with the label `person`, GLiNER models also tag pronouns ("er", "sie") and generic
+# person nouns ("Mutter"), which is most of their false positives on GermEval. A different
+# wording or a label description may stop that without losing names.
+#
+# How the winner is chosen (fixed before the first run, see ANNOTATION.md):
+#   1. Every variant runs on the GermEval *dev* split only, at the model's default threshold.
+#   2. Keep variants whose leak-free recall is at most 0.5 points below the `current`
+#      variant's (the label set in label_map.toml).
+#   3. Of those, pick the highest overlap precision. If that is `current`, nothing changes.
+# Only the winner is then run on the test datasets, as a separate model entry.
+#
+# Each variant overrides `query_labels` and `person_labels` from label_map.toml.
+# `descriptions` (GLiNER2 only) maps every query label to a description.
+
+# ---------------------------------------------------------------- Fastino GLiNER2
+
+[fastino-gliner2-pii-multi.current]
+person_labels = ["person", "full_name", "first_name", "last_name"]
+query_labels = ["person", "full_name", "first_name", "last_name",
+                "organization", "street_address", "city", "email", "phone_number"]
+
+[fastino-gliner2-pii-multi.no-person]
+# The model card's other name labels, without the generic `person`.
+person_labels = ["full_name", "first_name", "last_name"]
+query_labels = ["full_name", "first_name", "last_name",
+                "organization", "street_address", "city", "email", "phone_number"]
+
+[fastino-gliner2-pii-multi.described]
+person_labels = ["person", "full_name", "first_name", "last_name"]
+query_labels = ["person", "full_name", "first_name", "last_name",
+                "organization", "street_address", "city", "email", "phone_number"]
+
+[fastino-gliner2-pii-multi.described.descriptions]
+person = "The name of a specific human being. Not a pronoun and not a word for a group or role such as mother, people or customer."
+full_name = "First name and surname of a specific human being."
+first_name = "Given name of a specific human being."
+last_name = "Family name of a specific human being."
+organization = "Name of a company, authority, association or other organisation."
+street_address = "Street name with house number."
+city = "Name of a city, town or village."
+email = "E-mail address."
+phone_number = "Telephone or fax number."
+
+[fastino-gliner2-pii-multi.no-person-described]
+person_labels = ["full_name", "first_name", "last_name"]
+query_labels = ["full_name", "first_name", "last_name",
+                "organization", "street_address", "city", "email", "phone_number"]
+
+[fastino-gliner2-pii-multi.no-person-described.descriptions]
+full_name = "First name and surname of a specific human being."
+first_name = "Given name of a specific human being. Not a pronoun."
+last_name = "Family name of a specific human being. Not a common noun or a role."
+organization = "Name of a company, authority, association or other organisation."
+street_address = "Street name with house number."
+city = "Name of a city, town or village."
+email = "E-mail address."
+phone_number = "Telephone or fax number."
+
+# ---------------------------------------------------------------- GLiNER multi PII v1
+# GLiNER v1 has no label descriptions, so only the label text changes.
+
+[gliner-multi-pii-v1.current]
+person_labels = ["person"]
+query_labels = ["person", "organization", "address", "email", "phone number"]
+
+[gliner-multi-pii-v1.person-name]
+person_labels = ["person name"]
+query_labels = ["person name", "organization", "address", "email", "phone number"]
+
+[gliner-multi-pii-v1.full-name]
+person_labels = ["full name"]
+query_labels = ["full name", "organization", "address", "email", "phone number"]
+
+[gliner-multi-pii-v1.name-of-a-person]
+person_labels = ["name of a specific person"]
+query_labels = ["name of a specific person", "organization", "address", "email", "phone number"]

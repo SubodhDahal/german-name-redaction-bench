@@ -38,6 +38,8 @@ class ModelConfig:
     person_labels: frozenset[str]
     query_labels: tuple[str, ...] = ()
     max_tokens: int = 0
+    # GLiNER2 only: (label, description) pairs, passed to the model with the labels.
+    label_descriptions: tuple[tuple[str, str], ...] = ()
 
 
 def load_configs() -> dict[str, ModelConfig]:
@@ -50,6 +52,7 @@ def load_configs() -> dict[str, ModelConfig]:
             name=name,
             person_labels=frozenset(labels[name]["person_labels"]),
             query_labels=tuple(labels[name].get("query_labels", ())),
+            label_descriptions=tuple(labels[name].get("descriptions", {}).items()),
             **m,
         )
         for name, m in models.items()

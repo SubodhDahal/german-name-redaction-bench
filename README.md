@@ -55,8 +55,10 @@ Read these before quoting any number.
   understated.
 - **Generic `person` label.** GLiNER models queried with `person` also tag pronouns
   (`er`, `sie`, `ich`) and generic person nouns (`Menschen`, `Mutter`). On GermEval
-  this is most of their false positives. It leaks nothing, but it over-redacts. Labels
-  were fixed before the run and were not tuned on test data.
+  this is most of their false positives. It leaks nothing, but it over-redacts. Other
+  wordings were tried on the GermEval dev split only (`piibench labels`); none met the
+  rule fixed in advance, so the original labels stay. Label descriptions do cut GLiNER2's
+  false positives, at a cost in recall; see `results/labels/report.md`.
 - **Contamination.** OpenMed v2 was trained on ai4privacy, and Piiranha uses its exact
   label scheme. Their ai4privacy numbers are flagged in the report and should not be
   compared with the other models.
@@ -95,6 +97,14 @@ uv run --extra all piibench speed --device auto
 uv run --extra all piibench speed --device cpu
 
 uv run --extra all piibench report      # results/report.md, results/summary.json, results/charts/
+
+# Settings checks on the GermEval dev split (never part of the report): GLiNER label
+# wording, and unions of the strongest models. Needs dev runs of the union candidates,
+# Flair included (see ANNOTATION.md, "Choosing settings without touching test data").
+uv run --extra all piibench fetch --datasets germeval-dev
+uv run --extra all piibench run --models fastino-gliner2-pii-multi,nvidia-gliner-pii,gliner-multi-pii-v1 --datasets germeval-dev
+UV_PROJECT_ENVIRONMENT=.venv-flair uv run --extra flair piibench run --models flair-ner-german-large --datasets germeval-dev
+uv run --extra all piibench labels      # results/labels/report.md
 uv run pytest                           # scoring, chunking, decoding, loaders, report
 ```
 
@@ -119,6 +129,7 @@ model), for quick checks.
 config/models.toml        model ids, pinned revisions, adapters, thresholds, licences
 config/label_map.toml     which model labels count as a person name
 config/ensembles.toml     unions of models, scored from saved predictions
+config/label_variants.toml GLiNER label wordings tried on the GermEval dev split
 data/challenge/           German and English name challenge sets (this repo, Apache-2.0)
 src/piibench/spans.py     the two data types everything else uses
 src/piibench/scoring.py   all metrics (read this first)
@@ -128,6 +139,7 @@ src/piibench/models/      one adapter per model family
 src/piibench/run.py       runs models over datasets, writes raw predictions
 src/piibench/stats.py     bootstrap confidence intervals, threshold sweep, speed
 src/piibench/report.py    turns predictions into tables and charts
+src/piibench/labels.py    label-wording and union checks on the GermEval dev split
 tests/                    hand-checked cases for all of the above
 ```
 

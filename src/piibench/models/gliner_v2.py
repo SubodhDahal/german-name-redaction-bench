@@ -1,7 +1,8 @@
 """Adapter for GLiNER2 zero-shot models. Used for: fastino/gliner2-privacy-filter-PII-multi.
 
 The model is asked for all `query_labels` (config/label_map.toml) and we keep the spans
-whose label is a person label.
+whose label is a person label. If the config has label descriptions, they are passed
+along as `{label: description}`.
 """
 
 from __future__ import annotations
@@ -21,9 +22,12 @@ class Model:
         self.model.eval()
 
     def __call__(self, text: str) -> list[Span]:
+        descriptions = dict(self.cfg.label_descriptions)
+        if descriptions and set(descriptions) != set(self.cfg.query_labels):
+            raise ValueError(f"{self.cfg.name}: describe every query label or none")
         result = self.model.extract_entities(
             text,
-            list(self.cfg.query_labels),
+            descriptions or list(self.cfg.query_labels),
             threshold=SCORE_FLOOR,
             include_confidence=True,
             include_spans=True,
