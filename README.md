@@ -11,6 +11,16 @@ This repository compares open PII and NER models on that single question. It is 
 be read: one small file per model adapter, one scoring module, pinned model revisions and
 dependencies, and tests for every piece of scoring logic.
 
+- **PII** (personally identifiable information) is anything that identifies a person: a
+  name, an e-mail address, a phone number, an IBAN. PII models are trained to find these
+  in text so they can be masked.
+- **NER** (named entity recognition) is the general task of tagging names of people,
+  organisations and places in text. NER models are not built for privacy, but their
+  person label lets them redact names too. GLiNER models are NER models that are prompted
+  with label names; here they are prompted with PII labels.
+
+Only person names are scored, so both kinds of model compete on the same task.
+
 > Status: first full run done (December 2026). Results are regenerated locally and not committed; see "Known caveats".
 
 ## What is compared
