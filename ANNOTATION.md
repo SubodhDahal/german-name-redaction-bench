@@ -15,6 +15,9 @@ can check it against the code in `src/piibench/scoring.py` and the challenge set
 | Titles, salutations | **excluded** | Frau Dr. **Anna Müller**, Herrn **Becker** |
 | Hyphenated / multi-part | whole name incl. particles | **Hans-Peter von der Heide**, **Lea Müller-Lüdenscheidt** |
 | Genitive / possessive | name incl. suffix | **Müllers** Antrag |
+| English possessive `'s` | **excluded** (a clitic, not part of the name) | **Jürgen**'s laptop, **Hans**' approval |
+| English honorifics | **excluded**, like German titles | Ms. **Becker**, Mr **Schmidt** |
+| Chat mention | the name, without `@` | @**Jana Schulz** |
 | Initials attached to a name | included | **A. Schmidt**, **Jana K.** |
 | Name inside an e-mail address | **not** `PER` (it is an e-mail) | jana.schulz@firma.de |
 | Street named after a person | **not** `PER` (it is an address) | Krausestraße 4, Goethestraße |
@@ -45,8 +48,8 @@ model counts as one prediction).
    as precision, matching the cost asymmetry of redaction.
 5. **Strict precision / recall / F1** (exact boundaries), for comparability with the NER
    literature. Before comparing, leading titles and salutations (see `TITLE_WORDS` in
-   `scoring.py`) and surrounding punctuation are stripped from predictions, for the
-   same reason as in rule 3.
+   `scoring.py`, German and English), a trailing English possessive `'s` and surrounding
+   punctuation (incl. `@`) are stripped from predictions, for the same reason as in rule 3.
 6. **False-positive characters per 1,000 characters** of input: how much harmless text
    gets destroyed.
 

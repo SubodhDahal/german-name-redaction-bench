@@ -28,6 +28,7 @@ TITLE_WORDS = {
     "med.",
     "dipl",
     "dipl.",
+    "dipl.-ing.",
     "ing",
     "ing.",
     "mag",
@@ -36,8 +37,20 @@ TITLE_WORDS = {
     "rer.",
     "nat",
     "nat.",
+    # English honorifics (challenge-en)
+    "mr",
+    "mr.",
+    "mrs",
+    "mrs.",
+    "ms",
+    "ms.",
+    "mx",
+    "mx.",
+    "miss",
 }
-_EDGE_PUNCT = " \t\n\r.,;:!?\"'()[]{}<>*«»„“”‚‘’"
+# English possessive clitic: "Jürgen's" has the gold name "Jürgen" (ANNOTATION.md).
+_POSSESSIVE = re.compile(r"['’]s$")
+_EDGE_PUNCT = " \t\n\r.,;:!?\"'()[]{}<>*«»„“”‚‘’@"
 
 
 def normalise(spans: list[Span], text: str, threshold: float) -> list[Span]:
@@ -56,6 +69,9 @@ def strip_titles(span: Span, text: str) -> Span | None:
             start += 1
         while end > start and text[end - 1] in _EDGE_PUNCT:
             end -= 1
+        if possessive := _POSSESSIVE.search(text[start:end]):
+            end = start + possessive.start()
+            continue
         word = re.match(r"\S+", text[start:end])
         if word is None or word.group(0).lower() not in TITLE_WORDS:
             break

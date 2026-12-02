@@ -100,6 +100,14 @@ def test_counts_are_additive_across_documents():
         ("Jana K.", "Jana K."),
         ("Anna Müller.", "Anna Müller"),
         ("Frau", None),
+        ("Dipl.-Ing. Rainer Busch", "Rainer Busch"),
+        ("Ms. Becker", "Becker"),
+        ("Mr Schmidt", "Schmidt"),
+        ("Jürgen's", "Jürgen"),
+        ("Ahmed’s", "Ahmed"),
+        ("Mr. Kraus'", "Kraus"),
+        ("@Jana Schulz", "Jana Schulz"),
+        ("Hans", "Hans"),
     ],
 )
 def test_strip_titles(fragment, expected):
