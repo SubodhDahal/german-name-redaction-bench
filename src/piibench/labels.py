@@ -1,8 +1,8 @@
 """Choose the GLiNER label wording on the GermEval dev split (`piibench labels`).
 
 Variants are defined in config/label_variants.toml, together with the selection rule,
-which was fixed before the first run. Predictions go to results/labels/, away from the
-benchmark predictions, so the report never mixes dev runs into test results.
+which was fixed before the first run. Variant runs go to their own Prediction store
+(results/labels/predictions/), so the report never mixes dev runs into test results.
 """
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ from pathlib import Path
 from piibench import stats
 from piibench.datasets import DATASETS
 from piibench.models import CONFIG, ModelConfig
-from piibench.run import RESULTS
+from piibench.predictions import LABEL_RUNS, PREDICTIONS, RESULTS, PredictionStore
 from piibench.scoring import metrics
 
 VARIANTS = CONFIG / "label_variants.toml"
-OUT = RESULTS / "labels"
+OUT = RESULTS / "labels"  # report.md and summary.json
 BASELINE = "current"
 # Models whose pairwise unions are checked on the dev split (`union_check`).
 UNION_CANDIDATES = (
@@ -57,22 +57,28 @@ def choose(results: dict[str, dict[str, float]]) -> str:
     return best
 
 
-def score(model: str, variants: list[str], dataset: str, threshold: float) -> dict[str, dict]:
-    from piibench.report import load_predictions
-
+def score(
+    model: str,
+    variants: list[str],
+    dataset: str,
+    threshold: float,
+    store: PredictionStore = LABEL_RUNS,
+) -> dict[str, dict]:
     docs = {d.id: d for d in DATASETS[dataset].load()}
     out = {}
     for variant in variants:
-        path = OUT / "predictions" / f"{model}@{variant}" / f"{dataset}.jsonl"
-        if not path.exists():
+        run = store.get(f"{model}@{variant}", dataset)
+        if run is None or not run.complete:
             continue
-        preds = load_predictions(path)
+        preds = run.preds
         counts = stats.per_document_counts([docs[i] for i in preds], preds, threshold)
         out[variant] = metrics(stats.total(counts))
     return out
 
 
-def report(models: dict[str, ModelConfig], dataset: str) -> str:
+def report(
+    models: dict[str, ModelConfig], dataset: str, store: PredictionStore = LABEL_RUNS
+) -> str:
     variants = load_variants()
     lines = [
         "# GLiNER label wording, chosen on the GermEval dev split",
@@ -85,7 +91,9 @@ def report(models: dict[str, ModelConfig], dataset: str) -> str:
     for model, model_variants in variants.items():
         if model not in models:
             continue
-        results = score(model, list(model_variants), dataset, models[model].default_threshold)
+        results = score(
+            model, list(model_variants), dataset, models[model].default_threshold, store
+        )
         if BASELINE not in results:
             continue
         winner = choose(results)
@@ -108,30 +116,31 @@ def report(models: dict[str, ModelConfig], dataset: str) -> str:
     return "\n".join(lines)
 
 
-def union_check(models: dict[str, ModelConfig], dataset: str) -> str:
+def union_check(
+    models: dict[str, ModelConfig], dataset: str, store: PredictionStore = PREDICTIONS
+) -> str:
     """Score every pairwise union of UNION_CANDIDATES on the dev split.
 
     The unions in config/ensembles.toml were picked after seeing test results. This checks
     them on data no choice was made on: the pair with the fewest leaked names on dev should
-    be the recommended one. Uses the models' dev runs in results/predictions/.
+    be the recommended one. Uses the models' dev runs in the benchmark store.
     """
     from itertools import combinations
 
-    from piibench.report import PREDICTIONS, load_predictions, union_predictions
+    from piibench.report import union_predictions
 
     docs = {d.id: d for d in DATASETS[dataset].load()}
     runs, skipped = {}, []
     for name in UNION_CANDIDATES:
-        path = PREDICTIONS / name / f"{dataset}.jsonl"
-        if name not in models or not path.exists():
+        run = store.get(name, dataset)
+        if name not in models or run is None:
             continue
-        preds = load_predictions(path)
-        # A run that crashed has no meta file and fewer documents; scoring it would
+        # Every model must cover the whole split: a crashed run or a --limit run would
         # silently shrink the comparison to the documents it did finish.
-        if not path.with_suffix(".meta.json").exists() or set(preds) != set(docs):
-            skipped.append(f"{name} ({len(preds)}/{len(docs)} documents)")
+        if not run.complete or set(run.preds) != set(docs):
+            skipped.append(f"{name} ({len(run.preds)}/{len(docs)} documents)")
             continue
-        runs[name] = (preds, models[name].default_threshold)
+        runs[name] = (run.preds, models[name].default_threshold)
     rows = []
     for size in (1, 2):
         for combo in combinations(runs, size):

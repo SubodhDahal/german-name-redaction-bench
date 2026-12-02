@@ -18,6 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 from piibench.datasets import challenge
+from piibench.predictions import PREDICTIONS, PredictionStore
 from piibench.scoring import TITLE_WORDS
 
 REVIEW_DIR = challenge.DEFAULT_PATH.parent / "review"
@@ -98,20 +99,16 @@ def rule_checks(row: dict) -> list[str]:
     return list(dict.fromkeys(hints))
 
 
-def leak_hints(dataset: str) -> dict[str, str]:
-    """{text id: 'Name: leaked by k/n'} from the saved single-model predictions."""
-    from piibench.report import PREDICTIONS, load_predictions
+def leak_hints(dataset: str, store: PredictionStore = PREDICTIONS) -> dict[str, str]:
+    """{text id: 'Name: leaked by k/n'} from the complete single-model runs."""
     from piibench.scoring import mention_outcomes
 
     docs = {
         d.id: d for d in challenge.load(SETS["German" if dataset == "challenge" else "English"])
     }
-    runs = []
-    for path in sorted(PREDICTIONS.glob(f"*/{dataset}.jsonl")):
-        meta = path.with_suffix(".meta.json")
-        if meta.exists():
-            threshold = json.loads(meta.read_text())["model"]["default_threshold"]
-            runs.append((load_predictions(path), threshold))
+    runs = [
+        (run.preds, run.default_threshold) for run in store.runs(dataset).values() if run.complete
+    ]
     out = {}
     for doc_id, d in docs.items():
         leaked = Counter()
@@ -130,7 +127,7 @@ def leak_hints(dataset: str) -> dict[str, str]:
 # ---------------------------------------------------------------- export
 
 
-def export(force: bool = False, seed: int = 0) -> list[Path]:
+def export(force: bool = False, seed: int = 0, store: PredictionStore = PREDICTIONS) -> list[Path]:
     from openpyxl import Workbook
 
     for path in (FIRST, SECOND):
@@ -139,7 +136,7 @@ def export(force: bool = False, seed: int = 0) -> list[Path]:
     REVIEW_DIR.mkdir(parents=True, exist_ok=True)
     descriptions = slice_descriptions()
     data = {name: read_rows(path) for name, path in SETS.items()}
-    hints = {"German": leak_hints("challenge"), "English": leak_hints("challenge-en")}
+    hints = {"German": leak_hints("challenge", store), "English": leak_hints("challenge-en", store)}
 
     first = Workbook()
     _instructions(first.active, second=False)

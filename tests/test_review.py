@@ -1,12 +1,14 @@
 """Review sheets for the challenge sets: export, apply, agreement."""
 
 import json
+from pathlib import Path
 
 import pytest
 
 openpyxl = pytest.importorskip("openpyxl")
 
-from piibench import report, review
+from piibench import review
+from piibench.predictions import PredictionStore
 
 DE = [
     {"id": "a-01", "slice": "full_name", "text": "Termin mit Frau [[Dr. Anna Müller]] am 14.05."},
@@ -14,6 +16,8 @@ DE = [
     {"id": "a-03", "slice": "common_noun_negative", "text": "Der Koch hat heute frei."},
 ]
 EN = [{"id": "e-01", "slice": "possessive", "text": "[[Jürgen's]] laptop is broken."}]
+# export() reads leak hints from saved runs; these tests have none.
+NO_RUNS = PredictionStore(Path("/nonexistent"))
 
 
 @pytest.fixture
@@ -28,7 +32,6 @@ def sets(tmp_path, monkeypatch):
     monkeypatch.setattr(review, "FIRST", tmp_path / "review" / "first.xlsx")
     monkeypatch.setattr(review, "SECOND", tmp_path / "review" / "second.xlsx")
     monkeypatch.setattr(review, "SECOND_PER_SET", 1)
-    monkeypatch.setattr(report, "PREDICTIONS", tmp_path / "no-predictions")
     return paths
 
 
@@ -59,13 +62,13 @@ def test_rule_checks_tell_email_from_chat_mention():
 
 
 def test_export_refuses_to_overwrite(sets):
-    review.export()
+    review.export(store=NO_RUNS)
     with pytest.raises(FileExistsError):
-        review.export()
+        review.export(store=NO_RUNS)
 
 
 def test_apply_writes_fixes_and_drops(sets):
-    review.export()
+    review.export(store=NO_RUNS)
     _fill(review.FIRST, {
         ("German", "a-01"): ("FIX", "Termin mit Frau Dr. [[Anna Müller]] am 14.05."),
         ("German", "a-02"): ("OK", None),
@@ -81,7 +84,7 @@ def test_apply_writes_fixes_and_drops(sets):
 
 
 def test_apply_changes_nothing_if_any_row_is_invalid(sets):
-    review.export()
+    review.export(store=NO_RUNS)
     before = sets["German"].read_text()
     _fill(review.FIRST, {
         ("German", "a-01"): ("FIX", "Termin mit Frau Dr. [[Anna Müller am 14.05."),  # bad markup
@@ -96,7 +99,7 @@ def test_apply_changes_nothing_if_any_row_is_invalid(sets):
 
 
 def test_apply_requires_every_verdict_unless_partial(sets):
-    review.export()
+    review.export(store=NO_RUNS)
     _fill(review.FIRST, {("German", "a-02"): ("OK", None)})
     with pytest.raises(ValueError, match="no verdict"):
         review.apply()
@@ -104,7 +107,7 @@ def test_apply_requires_every_verdict_unless_partial(sets):
 
 
 def test_agreement_counts_verdicts_and_names(sets):
-    review.export()
+    review.export(store=NO_RUNS)
     picked = {
         sheet: [
             r[0].value for r in openpyxl.load_workbook(review.SECOND)[sheet].iter_rows(min_row=2)

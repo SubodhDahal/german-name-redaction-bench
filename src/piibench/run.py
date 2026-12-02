@@ -4,30 +4,26 @@ Scoring is deliberately *not* done here. Predictions are stored with every span 
 the model's score floor, so `piibench report` can rescore at any threshold without
 re-running a model, and anyone can audit what a model actually returned.
 
-Output, per model and dataset:
-    results/predictions/<model>/<dataset>.jsonl      {"id", "spans": [[start, end, score]], "seconds"}
-    results/predictions/<model>/<dataset>.meta.json  model config, hardware, versions, hashes
+Runs are written through the Prediction store (predictions.py), which owns the file
+format, under results/predictions/ by default.
 """
 
 from __future__ import annotations
 
-import dataclasses
-import json
 import os
 import platform
 import random
 import subprocess
 import time
+from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from importlib import metadata
 from pathlib import Path
 
-from piibench.datasets import DATASETS, EXTERNAL, sha256
+from piibench.datasets import DATASETS
 from piibench.models import ModelConfig, build
-from piibench.spans import Document
-
-RESULTS = Path(__file__).parents[2] / "results"
-PREDICTIONS = RESULTS / "predictions"
+from piibench.predictions import PREDICTIONS, PredictionStore, Row
+from piibench.spans import Document, Span
 
 
 def sample(docs: list[Document], limit: int | None, seed: int = 0) -> list[Document]:
@@ -136,7 +132,7 @@ def run_model(
     datasets: list[str],
     device: str,
     limit: int | None,
-    out_root: Path = PREDICTIONS,
+    store: PredictionStore = PREDICTIONS,
 ) -> None:
     print(f"loading {cfg.name} on {device} ({hardware_name(device)})")
     predict = build(cfg, device)
@@ -146,28 +142,16 @@ def run_model(
     for ds_name in datasets:
         ds = DATASETS[ds_name]
         docs = sample(ds.load(), limit)
-        out_dir = out_root / cfg.name
-        out_dir.mkdir(parents=True, exist_ok=True)
-        with (out_dir / f"{ds_name}.jsonl").open("w", encoding="utf-8") as f:
-            for i, doc in enumerate(docs, 1):
-                start = time.perf_counter()
-                spans = predict(doc.text)
-                seconds = time.perf_counter() - start
-                row = {"id": doc.id, "spans": [[s.start, s.end, round(s.score, 4)] for s in spans]}
-                f.write(json.dumps(row | {"seconds": round(seconds, 5)}) + "\n")
-                if i % 500 == 0:
-                    print(f"  {ds_name}: {i}/{len(docs)}")
-        meta = {
-            "model": dataclasses.asdict(cfg)
-            | {
-                "person_labels": sorted(cfg.person_labels),
-                "label_descriptions": dict(cfg.label_descriptions),
-            },
-            "dataset": ds_name,
-            "documents": len(docs),
-            "limit": limit,
-            "dataset_sha256": {s.path: sha256(EXTERNAL / s.path) for s in ds.sources},
-            "environment": env,
-        }
-        (out_dir / f"{ds_name}.meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+        store.save(cfg, ds_name, ds, limit, env, _predict_all(predict, docs, ds_name))
         print(f"  {ds_name}: {len(docs)} documents done")
+
+
+def _predict_all(
+    predict: Callable[[str], list[Span]], docs: list[Document], ds_name: str
+) -> Iterator[Row]:
+    for i, doc in enumerate(docs, 1):
+        start = time.perf_counter()
+        spans = predict(doc.text)
+        yield doc.id, spans, time.perf_counter() - start
+        if i % 500 == 0:
+            print(f"  {ds_name}: {i}/{len(docs)}")

@@ -50,30 +50,27 @@ def test_choose_applies_the_rule(results, expected):
     assert labels.choose(results) == expected
 
 
-def test_union_check_skips_incomplete_runs(tmp_path, monkeypatch):
+def test_union_check_skips_incomplete_runs(tmp_path):
     """A crashed run (no meta file, fewer documents) must not shrink the comparison."""
     import json
 
-    from piibench import report
-    from piibench.datasets import challenge
+    from piibench.datasets import DATASETS, challenge
+    from piibench.predictions import PredictionStore
 
-    monkeypatch.setattr(report, "PREDICTIONS", tmp_path)
+    store = PredictionStore(tmp_path)
+    configs = load_configs()
     docs = challenge.load()
-    for model, n, meta in [
-        ("fastino-gliner2-pii-multi", len(docs), True),
-        ("flair-ner-german-large", len(docs), True),
-        ("nvidia-gliner-pii", 10, False),  # crashed after 10 documents
-    ]:
-        out = tmp_path / model
-        out.mkdir()
-        with (out / "challenge.jsonl").open("w") as f:
-            for d in docs[:n]:
-                spans = [[s.start, s.end, 1.0] for s in d.gold]
-                f.write(json.dumps({"id": d.id, "spans": spans}) + "\n")
-        if meta:
-            (out / "challenge.meta.json").write_text("{}")
+    for model in ("fastino-gliner2-pii-multi", "flair-ner-german-large"):
+        rows = [(d.id, list(d.gold), 0.01) for d in docs]
+        store.save(configs[model], "challenge", DATASETS["challenge"], None, {}, rows)
+    out = tmp_path / "nvidia-gliner-pii"  # crashed after 10 documents, before the store existed
+    out.mkdir()
+    with (out / "challenge.jsonl").open("w") as f:
+        for d in docs[:10]:
+            f.write(json.dumps({"id": d.id, "spans": [[s.start, s.end, 1.0] for s in d.gold]}))
+            f.write("\n")
 
-    text = labels.union_check(load_configs(), "challenge")
+    text = labels.union_check(configs, "challenge", store)
     assert "Skipped, incomplete run: nvidia-gliner-pii (10/173 documents)" in text
     assert "| fastino-gliner2-pii-multi + flair-ner-german-large | 0 |" in text
     assert "nvidia-gliner-pii |" not in text

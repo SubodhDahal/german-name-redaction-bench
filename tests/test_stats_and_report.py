@@ -1,11 +1,12 @@
-import json
 import math
 
 import pytest
 from helpers import doc, pred
 
 from piibench import report, stats
-from piibench.datasets import challenge
+from piibench.datasets import DATASETS, challenge
+from piibench.models import ModelConfig
+from piibench.predictions import PredictionStore
 from piibench.spans import Span
 
 
@@ -40,20 +41,12 @@ def test_sweep_is_monotone_in_recall():
 
 def test_report_end_to_end_with_oracle_model(tmp_path, monkeypatch):
     """A model that returns exactly the gold spans must score 100% everywhere."""
-    monkeypatch.setattr(report, "PREDICTIONS", tmp_path / "predictions")
     monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     monkeypatch.setattr(report, "RESULTS", tmp_path)
-    out = tmp_path / "predictions" / "oracle"
-    out.mkdir(parents=True)
-    docs = challenge.load()
-    with (out / "challenge.jsonl").open("w") as f:
-        for d in docs:
-            spans = [[s.start, s.end, 1.0] for s in d.gold]
-            f.write(json.dumps({"id": d.id, "spans": spans, "seconds": 0.01}) + "\n")
-    meta = {"model": {"default_threshold": 0.5, "licence": "test"}, "environment": {}}
-    (out / "challenge.meta.json").write_text(json.dumps(meta))
+    store = PredictionStore(tmp_path / "predictions")
+    _write_run(store, "oracle", "challenge", challenge.load(), lambda d: d.gold)
 
-    summary = report.collect()
+    summary = report.collect(store)
     m = summary["datasets"]["challenge"]["oracle"]["metrics"]
     assert m["leak_free_recall"] == 1.0
     assert m["overlap_precision"] == 1.0
@@ -68,19 +61,12 @@ def test_report_end_to_end_with_oracle_model(tmp_path, monkeypatch):
 
 def test_report_slices_english_challenge_set(tmp_path, monkeypatch):
     """challenge-en is reported per slice, like the German challenge set."""
-    monkeypatch.setattr(report, "PREDICTIONS", tmp_path / "predictions")
     monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
-    out = tmp_path / "predictions" / "oracle"
-    out.mkdir(parents=True)
+    store = PredictionStore(tmp_path / "predictions")
     docs = challenge.load(challenge.EN_PATH)
-    with (out / "challenge-en.jsonl").open("w") as f:
-        for d in docs:
-            spans = [[s.start, s.end, 1.0] for s in d.gold]
-            f.write(json.dumps({"id": d.id, "spans": spans, "seconds": 0.01}) + "\n")
-    meta = {"model": {"default_threshold": 0.5, "licence": "test"}, "environment": {}}
-    (out / "challenge-en.meta.json").write_text(json.dumps(meta))
+    _write_run(store, "oracle", "challenge-en", docs, lambda d: d.gold)
 
-    result = report.collect()["datasets"]["challenge-en"]["oracle"]
+    result = report.collect(store)["datasets"]["challenge-en"]["oracle"]
     assert result["metrics"]["strict_f1"] == 1.0
     assert result["slices"]["possessive"]["leak_free_recall"] == 1.0
     assert result["slices"]["english_word_negative"]["fp_spans"] == 0
@@ -138,36 +124,32 @@ def test_ensemble_speed_adds_time_per_character():
     assert out[0]["chars_per_second"] == pytest.approx(75.0)
 
 
-def _write_run(root, model, dataset, docs, spans_for, threshold=0.5):
-    out = root / model
-    out.mkdir(parents=True, exist_ok=True)
-    with (out / f"{dataset}.jsonl").open("w") as f:
-        for d in docs:
-            f.write(json.dumps({"id": d.id, "spans": spans_for(d), "seconds": 0.01}) + "\n")
-    meta = {"model": {"default_threshold": threshold, "licence": "test"}, "environment": {}}
-    (out / f"{dataset}.meta.json").write_text(json.dumps(meta))
+def _write_run(store, model, dataset, docs, spans_for, threshold=0.5):
+    """Save a run of a made-up model that predicts `spans_for(doc)` (Spans, score 1.0)."""
+    cfg = ModelConfig(
+        name=model, adapter="test", hf_id="test", revision="0", licence="test", max_chars=0,
+        default_threshold=threshold, extra="", person_labels=frozenset({"PER"}),
+    )  # fmt: skip
+    rows = [(d.id, list(spans_for(d)), 0.01) for d in docs]
+    store.save(cfg, dataset, DATASETS[dataset], None, {}, rows)
 
 
 def test_report_scores_union_and_paired_comparison(tmp_path, monkeypatch):
     """Two models that each miss different names: the union misses none."""
-    monkeypatch.setattr(report, "PREDICTIONS", tmp_path / "predictions")
     monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
+    store = PredictionStore(tmp_path / "predictions")
     ensembles = tmp_path / "ensembles.toml"
     ensembles.write_text('[both]\nmembers = ["left", "right"]\n')
     monkeypatch.setattr(report, "ENSEMBLES", ensembles)
     docs = [d for d in challenge.load() if d.gold]
 
     def gold(d, keep):
-        return [[s.start, s.end, 1.0] for k, s in enumerate(d.gold) if keep(k)]
+        return [s for k, s in enumerate(d.gold) if keep(k)]
 
-    _write_run(
-        tmp_path / "predictions", "left", "challenge", docs, lambda d: gold(d, lambda k: k == 0)
-    )
-    _write_run(
-        tmp_path / "predictions", "right", "challenge", docs, lambda d: gold(d, lambda k: k > 0)
-    )
+    _write_run(store, "left", "challenge", docs, lambda d: gold(d, lambda k: k == 0))
+    _write_run(store, "right", "challenge", docs, lambda d: gold(d, lambda k: k > 0))
 
-    summary = report.collect()
+    summary = report.collect(store)
     results = summary["datasets"]["challenge"]
     assert results["both"]["metrics"]["leak_free_recall"] == 1.0
     assert results["both"]["members"] == ["left", "right"]
@@ -178,3 +160,25 @@ def test_report_scores_union_and_paired_comparison(tmp_path, monkeypatch):
     md = report.markdown(summary)
     assert "| both (union) | **100.0**" in md
     assert "### Paired comparison with left" in md
+
+
+def test_report_skips_and_lists_incomplete_runs(tmp_path, monkeypatch):
+    """A crashed run is neither scored on the documents it finished nor fatal."""
+    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
+    store = PredictionStore(tmp_path / "predictions")
+    docs = challenge.load()
+    _write_run(store, "oracle", "challenge", docs, lambda d: d.gold)
+    _write_run(store, "rerun", "challenge", docs, lambda d: d.gold)
+    jsonl = tmp_path / "predictions" / "rerun" / "challenge.jsonl"  # crashed rerun: old meta
+    jsonl.write_text("".join(jsonl.read_text().splitlines(keepends=True)[:10]))
+    crashed = tmp_path / "predictions" / "crashed"  # crashed first run: no meta at all
+    crashed.mkdir()
+    (crashed / "challenge.jsonl").write_text('{"id": "x", "spans": [], "seconds": 0.1}\n')
+
+    summary = report.collect(store)
+    assert list(summary["datasets"]["challenge"]) == ["oracle"]
+    md = report.markdown(summary)
+    assert (
+        "Skipped, incomplete run: crashed (1 documents, no meta file), "
+        f"rerun (10/{len(docs)} documents)." in md
+    )

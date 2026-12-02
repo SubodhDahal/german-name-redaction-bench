@@ -1,0 +1,16 @@
+# Domain glossary
+
+Terms used in the code, docs and architecture discussions. Scoring terms (leak-free
+recall, protected mention, overlap precision, …) are defined in ANNOTATION.md.
+
+**Run**
+: One model's saved predictions on one dataset, plus the settings it ran with (default
+  threshold, licence, environment, number of documents). A run is *complete* only if
+  it finished every document it set out to predict; an incomplete run is never scored
+  as if it were complete.
+
+**Prediction store**
+: Where runs are saved and loaded (`src/piibench/predictions.py`). It alone knows the
+  on-disk format (`<root>/<model>/<dataset>.jsonl` + `.meta.json`) and decides whether
+  a run is complete. Benchmark runs live under `results/predictions/`; the dev-split
+  runs of the label selection live under `results/labels/predictions/`.

@@ -8,7 +8,8 @@ import time
 
 from piibench.datasets import DATASETS, fetch
 from piibench.models import build, load_configs
-from piibench.run import RESULTS, hardware_name, resolve_device, run_model, sample
+from piibench.predictions import RESULTS
+from piibench.run import hardware_name, resolve_device, run_model, sample
 from piibench.stats import speed
 
 
@@ -112,7 +113,7 @@ def choose_labels(args: argparse.Namespace) -> None:
                 continue
             for variant, settings in variants.items():
                 cfg = labels.variant_config(models[name], variant, settings)
-                run_model(cfg, [args.dataset], device, None, labels.OUT / "predictions")
+                run_model(cfg, [args.dataset], device, None, labels.LABEL_RUNS)
     labels.OUT.mkdir(parents=True, exist_ok=True)
     text = labels.report(models, args.dataset) + "\n" + labels.union_check(configs, args.dataset)
     (labels.OUT / "report.md").write_text(text + "\n")
