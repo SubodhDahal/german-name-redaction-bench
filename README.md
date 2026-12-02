@@ -133,15 +133,18 @@ config/ensembles.toml     unions of models, scored from saved predictions
 config/label_variants.toml GLiNER label wordings tried on the GermEval dev split
 data/challenge/           German and English name challenge sets (this repo, Apache-2.0)
 src/piibench/spans.py     the two data types everything else uses
-src/piibench/scoring.py   all metrics (read this first)
+src/piibench/scoring.py   all metrics, scored once per run (read this first)
 src/piibench/chunking.py  shared splitting of long documents
 src/piibench/datasets/    one loader per dataset
 src/piibench/models/      one adapter per model family
-src/piibench/run.py       runs models over datasets, writes raw predictions
+src/piibench/run.py       runs models over datasets
+src/piibench/predictions.py saves and loads runs (raw predictions + settings)
+src/piibench/ensembles.py union ensembles, built from saved runs
 src/piibench/stats.py     bootstrap confidence intervals, threshold sweep, speed
 src/piibench/report.py    turns predictions into tables and charts
 src/piibench/labels.py    label-wording and union checks on the GermEval dev split
 src/piibench/review.py    challenge-set review sheets: export, apply, agreement
+CONTEXT.md                glossary: run, prediction store, union ensemble, challenge set
 tests/                    hand-checked cases for all of the above
 ```
 
