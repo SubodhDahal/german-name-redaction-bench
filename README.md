@@ -23,6 +23,16 @@ Only person names are scored, so both kinds of model compete on the same task.
 
 > Status: first full run done (December 2026). Results are regenerated locally and not committed; see "Known caveats".
 
+## A personal project with AI-generated code
+
+I built this out of personal curiosity. It isn't academic or professional research,
+and nobody has peer-reviewed it, so read the results as one person's experiment, not
+as an authoritative evaluation.
+
+Claude Opus 5.5 generated the code and the challenge sets (see "Known caveats"), with
+me steering as needed. I've tried to go over the material, and at times I did more
+research of my own to check it.
+
 ## What is compared
 
 | Model | Hugging Face id | Licence | Why it is here |
@@ -58,6 +68,9 @@ members' saved predictions; see `config/ensembles.toml`.
 ## Known caveats
 
 Read these before quoting any number.
+
+- **A personal experiment.** Claude Opus 5.5 generated the code with me steering, and
+  nobody has peer-reviewed it (see "A personal project with AI-generated code").
 
 - **Decoding.** The three token classifiers (OpenAI Privacy Filter, OpenMed, Piiranha)
   are decoded with a plain per-token argmax. OpenAI also ships an optional Viterbi decoder
