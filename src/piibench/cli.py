@@ -53,6 +53,11 @@ def main() -> None:
 
     sub.add_parser("report", help="score predictions and write results/report.md")
 
+    p = sub.add_parser("review", help="challenge-set review sheets (data/challenge/review/)")
+    p.add_argument("action", choices=["export", "apply", "agreement"])
+    p.add_argument("--force", action="store_true", help="export: overwrite existing sheets")
+    p.add_argument("--partial", action="store_true", help="apply: allow rows without a verdict")
+
     p = sub.add_parser("labels", help="try GLiNER label wordings on the GermEval dev split")
     p.add_argument("--models", default="fastino-gliner2-pii-multi,gliner-multi-pii-v1")
     p.add_argument("--dataset", default="germeval-dev")
@@ -76,6 +81,23 @@ def main() -> None:
         report.write(report.collect())
     elif args.command == "labels":
         choose_labels(args)
+    elif args.command == "review":
+        review_sheets(args)
+
+
+def review_sheets(args: argparse.Namespace) -> None:
+    from piibench import review
+
+    if args.action == "export":
+        for path in review.export(force=args.force):
+            print(f"wrote {path}")
+    elif args.action == "apply":
+        result = review.apply(partial=args.partial)
+        print(f"applied review by {result.pop('_meta')}")
+        for name, counts in result.items():
+            print(f"  {name}: {dict(counts)}")
+    else:
+        print(json.dumps(review.agreement(), indent=2))
 
 
 def choose_labels(args: argparse.Namespace) -> None:

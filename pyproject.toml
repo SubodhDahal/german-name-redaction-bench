@@ -24,7 +24,10 @@ spacy = [
 ]
 # Flair needs transformers<5, the OpenAI Privacy Filter architecture needs transformers>=5.
 # They cannot share one environment, so Flair is run separately (see README).
-all = ["german-name-redaction-bench[hf,gliner,gliner2,spacy]"]
+all = ["german-name-redaction-bench[hf,gliner,gliner2,spacy,review]"]
+review = [
+    "openpyxl>=3.1",
+]
 
 [project.scripts]
 piibench = "piibench.cli:main"
