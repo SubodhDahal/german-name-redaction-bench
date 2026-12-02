@@ -64,3 +64,23 @@ def test_report_end_to_end_with_oracle_model(tmp_path, monkeypatch):
     pytest.importorskip("matplotlib")
     report.write(summary)
     assert (tmp_path / "charts" / "challenge-slices.png").exists()
+
+
+def test_report_slices_english_challenge_set(tmp_path, monkeypatch):
+    """challenge-en is reported per slice, like the German challenge set."""
+    monkeypatch.setattr(report, "PREDICTIONS", tmp_path / "predictions")
+    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
+    out = tmp_path / "predictions" / "oracle"
+    out.mkdir(parents=True)
+    docs = challenge.load(challenge.EN_PATH)
+    with (out / "challenge-en.jsonl").open("w") as f:
+        for d in docs:
+            spans = [[s.start, s.end, 1.0] for s in d.gold]
+            f.write(json.dumps({"id": d.id, "spans": spans, "seconds": 0.01}) + "\n")
+    meta = {"model": {"default_threshold": 0.5, "licence": "test"}, "environment": {}}
+    (out / "challenge-en.meta.json").write_text(json.dumps(meta))
+
+    result = report.collect()["datasets"]["challenge-en"]["oracle"]
+    assert result["metrics"]["strict_f1"] == 1.0
+    assert result["slices"]["possessive"]["leak_free_recall"] == 1.0
+    assert result["slices"]["english_word_negative"]["fp_spans"] == 0

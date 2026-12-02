@@ -1,4 +1,7 @@
-"""German name challenge set written for this benchmark (data/challenge/).
+"""Challenge sets written for this benchmark (data/challenge/).
+
+challenge_de.jsonl: German business text. challenge_en.jsonl: English workplace text from a
+company in Germany (English as the company language), with German and international names.
 
 Each line of the JSONL file is {"id", "slice", "text"} where person names in "text" are
 wrapped in [[double brackets]]. Markup instead of offsets keeps the file reviewable by a
@@ -14,6 +17,7 @@ from pathlib import Path
 from piibench.spans import Document, Span
 
 DEFAULT_PATH = Path(__file__).parents[3] / "data" / "challenge" / "challenge_de.jsonl"
+EN_PATH = DEFAULT_PATH.with_name("challenge_en.jsonl")
 _MARK = re.compile(r"\[\[(.+?)\]\]", re.DOTALL)  # DOTALL: OCR names can span a line break
 
 

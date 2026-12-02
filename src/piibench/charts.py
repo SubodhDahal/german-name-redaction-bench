@@ -81,7 +81,7 @@ def threshold_curves(models: dict, dataset: str, path: Path) -> None:
     plt.close(fig)
 
 
-def slice_heatmap(models: dict, path: Path, negative: set[str]) -> None:
+def slice_heatmap(models: dict, dataset: str, path: Path, negative: set[str]) -> None:
     """Challenge set: leak-free recall per slice (rows) and model (columns)."""
     from matplotlib.colors import LinearSegmentedColormap
 
@@ -97,7 +97,7 @@ def slice_heatmap(models: dict, path: Path, negative: set[str]) -> None:
                     color="white" if v >= 60 else INK)  # fmt: skip
     ax.set_xticks(range(len(names)), names, rotation=35, ha="right", fontsize=8, color=INK)
     ax.set_yticks(range(len(slices)), slices, fontsize=8, color=INK)
-    ax.set_title("Challenge set: leak-free recall (%) per hard case", loc="left",
+    ax.set_title(f"{dataset}: leak-free recall (%) per hard case", loc="left",
                  color=INK, fontsize=11)  # fmt: skip
     ax.tick_params(length=0)
     for spine in ax.spines.values():
@@ -108,11 +108,11 @@ def slice_heatmap(models: dict, path: Path, negative: set[str]) -> None:
 
 
 def draw_all(summary: dict, out: Path) -> None:
-    from piibench.report import NEGATIVE_SLICES
+    from piibench.report import NEGATIVE_SLICES, SLICED
 
     out.mkdir(parents=True, exist_ok=True)
     for dataset, models in summary["datasets"].items():
         recall_with_ci(models, dataset, out / f"{dataset}-recall.png")
         threshold_curves(models, dataset, out / f"{dataset}-thresholds.png")
-        if dataset == "challenge":
-            slice_heatmap(models, out / "challenge-slices.png", NEGATIVE_SLICES)
+        if dataset in SLICED:
+            slice_heatmap(models, dataset, out / f"{dataset}-slices.png", NEGATIVE_SLICES)

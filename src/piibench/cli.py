@@ -39,7 +39,7 @@ def main() -> None:
 
     p = sub.add_parser("run", help="run models and save raw predictions")
     p.add_argument("--models", default="all")
-    p.add_argument("--datasets", default="challenge,syntriq,germeval")
+    p.add_argument("--datasets", default="challenge,challenge-en,syntriq,germeval")
     p.add_argument(
         "--device", default="auto", help="auto (largest GPU, else CPU), cpu, cuda or cuda:N"
     )

@@ -71,3 +71,15 @@ def test_challenge_markup_across_line_break():
     text, [span] = parse_markup("Frau [[Anna Mül-\nler]],")
     assert text == "Frau Anna Mül-\nler,"
     assert text[span.start : span.end] == "Anna Mül-\nler"
+
+
+def test_english_challenge_set_loads():
+    from piibench.datasets.challenge import EN_PATH, load
+
+    docs = load(EN_PATH)
+    assert len({d.id for d in docs}) == len(docs)
+    assert all(d.tags for d in docs)
+    # Possessive clitics stay outside the gold span (ANNOTATION.md).
+    for d in docs:
+        for g in d.gold:
+            assert not d.text[g.start : g.end].endswith(("'s", "’s"))

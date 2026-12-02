@@ -36,6 +36,7 @@ class Dataset:
 
 DATASETS: dict[str, Dataset] = {
     "challenge": Dataset(load=lambda: challenge.load()),
+    "challenge-en": Dataset(load=lambda: challenge.load(challenge.EN_PATH)),
     "syntriq": Dataset(
         load=lambda: syntriq.load(EXTERNAL),
         sources=(

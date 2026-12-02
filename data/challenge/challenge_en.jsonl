@@ -1,0 +1,175 @@
+{"id": "en-full_name-01", "slice": "full_name", "text": "Hi team, [[Katrin Hoffmann]] will take over the SAP migration from next sprint."}
+{"id": "en-full_name-02", "slice": "full_name", "text": "Please send the signed NDA to [[Jonas Weber]] in Legal by Friday."}
+{"id": "en-full_name-03", "slice": "full_name", "text": "JIRA-4821: Reported by [[Stefan Krüger]]. The DATEV export fails for invoices over 10,000 EUR."}
+{"id": "en-full_name-04", "slice": "full_name", "text": "Welcome [[Sabine Neumann]], who joins the Munich finance team as a controller on 1 March!"}
+{"id": "en-full_name-05", "slice": "full_name", "text": "[[Tobias Lehmann]] is covering on-call this week while I'm on parental leave."}
+{"id": "en-full_name-06", "slice": "full_name", "text": "The purchase order was approved by [[Petra Zimmermann]] and countersigned by [[Frank Hartmann]]."}
+{"id": "en-full_name-07", "slice": "full_name", "text": "Callback request: [[Andreas Lorenz]], +49 89 4478123, regarding the delayed shipment."}
+{"id": "en-full_name-08", "slice": "full_name", "text": "As discussed with [[Claudia Werner]], the Q3 budget is frozen."}
+{"id": "en-full_name-09", "slice": "full_name", "text": "Account holder: [[Markus Kraus]]\nIBAN: DE12 5001 0517 0648 4898 90"}
+{"id": "en-full_name-10", "slice": "full_name", "text": "Thanks to [[Nina Brandt]] for organising the offsite in Hamburg."}
+{"id": "en-full_name-11", "slice": "full_name", "text": "The performance review for [[Dirk Schäfer]] is scheduled for 12 May."}
+{"id": "en-full_name-12", "slice": "full_name", "text": "Can someone add [[Ulrike Sommer]] to the #release-planning channel?"}
+{"id": "en-first_name_only-01", "slice": "first_name_only", "text": "Hey [[Jana]], can you send me the slides before the all-hands?"}
+{"id": "en-first_name_only-02", "slice": "first_name_only", "text": "Hi [[Lukas]],\nthe meeting works for me. Thanks!"}
+{"id": "en-first_name_only-03", "slice": "first_name_only", "text": "Thanks [[Mehmet]], that fixed it!"}
+{"id": "en-first_name_only-04", "slice": "first_name_only", "text": "As [[Sophie]] mentioned, the budget is already used up."}
+{"id": "en-first_name_only-05", "slice": "first_name_only", "text": "Quick update: [[Felix]] is out sick today, [[Lea]] will take his calls."}
+{"id": "en-first_name_only-06", "slice": "first_name_only", "text": "[[Svenja]] and I aligned on the roadmap, she'll share it tomorrow."}
+{"id": "en-first_name_only-07", "slice": "first_name_only", "text": "Shoutout to [[Uwe]] from the warehouse for staying late!"}
+{"id": "en-first_name_only-08", "slice": "first_name_only", "text": "[[Florian]], do you have 10 minutes after the stand-up?"}
+{"id": "en-first_name_only-09", "slice": "first_name_only", "text": "I pinged [[Jürgen]] but he's in workshops all day."}
+{"id": "en-first_name_only-10", "slice": "first_name_only", "text": "Ask [[Gudrun]] in HR, she knows the parental leave rules."}
+{"id": "en-surname_only-01", "slice": "surname_only", "text": "Dear Mr [[Schmidt]],\nfollowing up on your letter of 3 May, we confirm the appointment."}
+{"id": "en-surname_only-02", "slice": "surname_only", "text": "Ms [[Yilmaz]] called today and asked for a callback."}
+{"id": "en-surname_only-03", "slice": "surname_only", "text": "According to Mr. [[Kowalski]], the delivery is incomplete."}
+{"id": "en-surname_only-04", "slice": "surname_only", "text": "Please coordinate the date with Mrs. [[Albrecht]]."}
+{"id": "en-surname_only-05", "slice": "surname_only", "text": "Herr [[Seidel]] from the works council wants to review the new policy."}
+{"id": "en-surname_only-06", "slice": "surname_only", "text": "We issued Frau [[Hofmann]] a credit note of 49.90 EUR."}
+{"id": "en-surname_only-07", "slice": "surname_only", "text": "[[Ziegler]] still has to sign page 2."}
+{"id": "en-surname_only-08", "slice": "surname_only", "text": "The escalation went straight to [[Vogt]], as usual."}
+{"id": "en-surname_only-09", "slice": "surname_only", "text": "Our auditor, Mr. [[Gruber]], is on site from Monday."}
+{"id": "en-surname_only-10", "slice": "surname_only", "text": "Is Ms. [[Albers]] joining the call or only Mr. [[Nowak]]?"}
+{"id": "en-title-01", "slice": "title", "text": "Appointment with Dr. [[Anna Müller]] on 14 May at 9:30."}
+{"id": "en-title-02", "slice": "title", "text": "Dear Prof. Dr. [[Klaus Bergmann]],"}
+{"id": "en-title-03", "slice": "title", "text": "The expert report was signed by Dipl.-Ing. [[Rainer Busch]]."}
+{"id": "en-title-04", "slice": "title", "text": "Mag. [[Thomas Gruber]] from our Vienna office will present the audit results."}
+{"id": "en-title-05", "slice": "title", "text": "Herr Dr. [[Özdemir]] approved the clinical protocol."}
+{"id": "en-title-06", "slice": "title", "text": "Frau Prof. [[Sauer]] will chair the steering committee."}
+{"id": "en-title-07", "slice": "title", "text": "Signed: Dr. [[H. Peters]], Head of R&D"}
+{"id": "en-title-08", "slice": "title", "text": "Our new CFO, Dr. rer. nat. [[Ingrid Wendt]], starts in April."}
+{"id": "en-english_word_surname-01", "slice": "english_word_surname", "text": "Mr. [[Winter]] will sign off the budget before the winter release."}
+{"id": "en-english_word_surname-02", "slice": "english_word_surname", "text": "Please loop in Ms. [[Frost]] on the supplier contract."}
+{"id": "en-english_word_surname-03", "slice": "english_word_surname", "text": "[[Stern]] from Procurement rejected the quote."}
+{"id": "en-english_word_surname-04", "slice": "english_word_surname", "text": "Ms. [[Wolf]] asked for an invoice without VAT."}
+{"id": "en-english_word_surname-05", "slice": "english_word_surname", "text": "Mr. [[Fink]] is the new team lead for the data platform."}
+{"id": "en-english_word_surname-06", "slice": "english_word_surname", "text": "Can [[Kraft]] review the PR before the deadline?"}
+{"id": "en-english_word_surname-07", "slice": "english_word_surname", "text": "Ms. [[Brand]] now owns the brand guidelines."}
+{"id": "en-english_word_surname-08", "slice": "english_word_surname", "text": "Mr. [[Hart]] has moved to the Stuttgart site."}
+{"id": "en-english_word_surname-09", "slice": "english_word_surname", "text": "Frau [[Rose]] confirmed the training dates."}
+{"id": "en-english_word_surname-10", "slice": "english_word_surname", "text": "Mr. [[Hertz]] needs access to the test bench."}
+{"id": "en-english_word_surname-11", "slice": "english_word_surname", "text": "Mr. [[Will]] will not make it to the retro."}
+{"id": "en-english_word_surname-12", "slice": "english_word_surname", "text": "[[Paula Winter]] and [[Erik Stern]] are presenting at the town hall."}
+{"id": "en-english_word_negative-01", "slice": "english_word_negative", "text": "The winter release is postponed until February."}
+{"id": "en-english_word_negative-02", "slice": "english_word_negative", "text": "There was frost on the loading dock this morning, please be careful."}
+{"id": "en-english_word_negative-03", "slice": "english_word_negative", "text": "HR sent a stern reminder about timesheets."}
+{"id": "en-english_word_negative-04", "slice": "english_word_negative", "text": "Don't cry wolf about every minor bug in production."}
+{"id": "en-english_word_negative-05", "slice": "english_word_negative", "text": "Please order more kraft paper envelopes for the mailroom."}
+{"id": "en-english_word_negative-06", "slice": "english_word_negative", "text": "The new brand guidelines are on the intranet."}
+{"id": "en-english_word_negative-07", "slice": "english_word_negative", "text": "Set the sampling rate of the sensor to 500 hertz."}
+{"id": "en-english_word_negative-08", "slice": "english_word_negative", "text": "The rental car from Hertz is parked in P2."}
+{"id": "en-english_word_negative-09", "slice": "english_word_negative", "text": "Revenue rose by 4% in the third quarter."}
+{"id": "en-english_word_negative-10", "slice": "english_word_negative", "text": "We will ship the fix with the next hotfix."}
+{"id": "en-ambiguous_first_name-01", "slice": "ambiguous_first_name", "text": "[[Frank]] will join the call from the Berlin office."}
+{"id": "en-ambiguous_first_name-02", "slice": "ambiguous_first_name", "text": "To be frank, the estimate is far too optimistic."}
+{"id": "en-ambiguous_first_name-03", "slice": "ambiguous_first_name", "text": "Please mark the ticket as done once it is deployed."}
+{"id": "en-ambiguous_first_name-04", "slice": "ambiguous_first_name", "text": "[[Mark]] approved the merge request."}
+{"id": "en-ambiguous_first_name-05", "slice": "ambiguous_first_name", "text": "[[Till]] will send the report till Friday."}
+{"id": "en-ambiguous_first_name-06", "slice": "ambiguous_first_name", "text": "Keep the receipts till the end of the month."}
+{"id": "en-ambiguous_first_name-07", "slice": "ambiguous_first_name", "text": "[[Jan]] is on holiday until Jan 15."}
+{"id": "en-ambiguous_first_name-08", "slice": "ambiguous_first_name", "text": "The printer is on the fritz again."}
+{"id": "en-ambiguous_first_name-09", "slice": "ambiguous_first_name", "text": "[[Fritz]] from IT replaced the printer drum."}
+{"id": "en-ambiguous_first_name-10", "slice": "ambiguous_first_name", "text": "[[Otto]] from logistics confirmed the pallet count."}
+{"id": "en-ambiguous_first_name-11", "slice": "ambiguous_first_name", "text": "The tickets for the Otto Group order are in the queue."}
+{"id": "en-hyphen_particle-01", "slice": "hyphen_particle", "text": "Dear Ms. [[Müller-Lüdenscheidt]],"}
+{"id": "en-hyphen_particle-02", "slice": "hyphen_particle", "text": "[[Hans-Peter von der Heide]] has settled the invoice."}
+{"id": "en-hyphen_particle-03", "slice": "hyphen_particle", "text": "Please forward this to [[Anna-Lena Schmitz-Becker]]."}
+{"id": "en-hyphen_particle-04", "slice": "hyphen_particle", "text": "Mr. [[von Bülow]] would like a callback."}
+{"id": "en-hyphen_particle-05", "slice": "hyphen_particle", "text": "[[Karl-Heinz]] from Purchasing approved it."}
+{"id": "en-hyphen_particle-06", "slice": "hyphen_particle", "text": "Contact person: [[Jan van der Berg]] (Venlo branch)"}
+{"id": "en-hyphen_particle-07", "slice": "hyphen_particle", "text": "[[Marie von Steinfurt]] cancelled her appointment."}
+{"id": "en-hyphen_particle-08", "slice": "hyphen_particle", "text": "Mr. [[Meyer-Wolf]] signed for the package."}
+{"id": "en-umlaut_spelling-01", "slice": "umlaut_spelling", "text": "Dear Mr. [[Mueller]], we have received your request."}
+{"id": "en-umlaut_spelling-02", "slice": "umlaut_spelling", "text": "Ms. [[Stroebel]] asked for a callback."}
+{"id": "en-umlaut_spelling-03", "slice": "umlaut_spelling", "text": "Please transfer the amount to [[Joerg Strauss]]."}
+{"id": "en-umlaut_spelling-04", "slice": "umlaut_spelling", "text": "Booking confirmation for [[Jurgen Muller]], Frankfurt."}
+{"id": "en-umlaut_spelling-05", "slice": "umlaut_spelling", "text": "Customer: [[Baerbel Schroeder]]"}
+{"id": "en-umlaut_spelling-06", "slice": "umlaut_spelling", "text": "Mr. [[Groß]] and Ms. [[Weiß]] have agreed."}
+{"id": "en-umlaut_spelling-07", "slice": "umlaut_spelling", "text": "Invoice to [[Jürgen Strauß]], Bahnhofstr. 3, Munich"}
+{"id": "en-umlaut_spelling-08", "slice": "umlaut_spelling", "text": "Kind regards,\n[[Rösli Bänziger]]"}
+{"id": "en-umlaut_spelling-09", "slice": "umlaut_spelling", "text": "[[Björn Öztürk]] cancelled his order."}
+{"id": "en-umlaut_spelling-10", "slice": "umlaut_spelling", "text": "Mr. [[Kuhne]] received the payment reminder."}
+{"id": "en-umlaut_spelling-11", "slice": "umlaut_spelling", "text": "[[Bjoern Schaefer]] is the release manager for 4.2."}
+{"id": "en-possessive-01", "slice": "possessive", "text": "[[Jürgen]]'s laptop needs a new SSD."}
+{"id": "en-possessive-02", "slice": "possessive", "text": "Ms. [[Becker]]'s proposal will be discussed next week."}
+{"id": "en-possessive-03", "slice": "possessive", "text": "[[Peter Wagner]]'s contract ends in June."}
+{"id": "en-possessive-04", "slice": "possessive", "text": "[[Hans]]' approval is still pending."}
+{"id": "en-possessive-05", "slice": "possessive", "text": "According to [[Anna]]'s notes, the signature is missing."}
+{"id": "en-possessive-06", "slice": "possessive", "text": "[[Andreas]]'s team owns the payment service."}
+{"id": "en-possessive-07", "slice": "possessive", "text": "Mr. [[Kraus]]' feedback was positive."}
+{"id": "en-possessive-08", "slice": "possessive", "text": "[[Ahmed]]’s bike is still in the courtyard."}
+{"id": "en-initials-01", "slice": "initials", "text": "Signed: [[A. Schmidt]]"}
+{"id": "en-initials-02", "slice": "initials", "text": "Feedback from [[Jana K.]] is in."}
+{"id": "en-initials-03", "slice": "initials", "text": "Case handler: [[M. Yildiz]], Dept. 4"}
+{"id": "en-initials-04", "slice": "initials", "text": "pp [[T. Becker]]"}
+{"id": "en-initials-05", "slice": "initials", "text": "According to [[P. J. Hartmann]] everything is done."}
+{"id": "en-initials-06", "slice": "initials", "text": "[[H.-J. Wiese]] gave the go-ahead."}
+{"id": "en-signoff_header-01", "slice": "signoff_header", "text": "Best regards,\n\n[[Maria Meyer]]\nTeam Lead Customer Service"}
+{"id": "en-signoff_header-02", "slice": "signoff_header", "text": "Cheers,\n[[Daniel]]"}
+{"id": "en-signoff_header-03", "slice": "signoff_header", "text": "From: [[Jana Schulz]] <jana.schulz@example-corp.de>\nTo: [[Tim Becker]] <t.becker@example-corp.de>\nSubject: Offer"}
+{"id": "en-signoff_header-04", "slice": "signoff_header", "text": "From: [[Schulz]], [[Jana]]\nSent: Monday, 2 March 2026 09:12\nSubject: RE: Q2 forecast"}
+{"id": "en-signoff_header-05", "slice": "signoff_header", "text": "Thanks,\n[[Sven Hagen]] | Sales | +49 221 998877"}
+{"id": "en-signoff_header-06", "slice": "signoff_header", "text": "On Tue, 3 Mar 2026 at 10:15, [[Lars Petersen]] wrote:\n> Please confirm."}
+{"id": "en-signoff_header-07", "slice": "signoff_header", "text": "BR\n[[Katha]]"}
+{"id": "en-signoff_header-08", "slice": "signoff_header", "text": "[10:42] [[Tim Becker]]: has anyone seen the build failure?"}
+{"id": "en-signoff_header-09", "slice": "signoff_header", "text": "Kind regards / Mit freundlichen Grüßen\n[[Birgit Roth]]\nHR Business Partner"}
+{"id": "en-signoff_header-10", "slice": "signoff_header", "text": "Automatic reply from [[Ole Jansen]]: I am out of the office until 14 April."}
+{"id": "en-chat_lowercase_form-01", "slice": "chat_lowercase_form", "text": "hey [[jana]], can u call me back? thx [[tom]]"}
+{"id": "en-chat_lowercase_form-02", "slice": "chat_lowercase_form", "text": "customer [[peter schmitz]] says the app keeps crashing"}
+{"id": "en-chat_lowercase_form-03", "slice": "chat_lowercase_form", "text": "talked to [[weber]], all good"}
+{"id": "en-chat_lowercase_form-04", "slice": "chat_lowercase_form", "text": "@[[Jana Schulz]] can you take a look at this PR?"}
+{"id": "en-chat_lowercase_form-05", "slice": "chat_lowercase_form", "text": "cc @[[Lukas]] @[[Mehmet]]"}
+{"id": "en-chat_lowercase_form-06", "slice": "chat_lowercase_form", "text": "pls ask frau [[weber]] about the PO"}
+{"id": "en-chat_lowercase_form-07", "slice": "chat_lowercase_form", "text": "CUSTOMER: [[SABINE KLEIN]], HAUPTSTR. 5, 50667 COLOGNE"}
+{"id": "en-chat_lowercase_form-08", "slice": "chat_lowercase_form", "text": "Name: [[MÜLLER]], [[Thomas]]"}
+{"id": "en-chat_lowercase_form-09", "slice": "chat_lowercase_form", "text": "First name: [[Lea]]\nLast name: [[Becker]]\nDate of birth: 01.02.1990"}
+{"id": "en-chat_lowercase_form-10", "slice": "chat_lowercase_form", "text": "ok [[kai]] merged it 👍"}
+{"id": "en-code_switch-01", "slice": "code_switch", "text": "Hi [[Jana]], danke for the quick reply!"}
+{"id": "en-code_switch-02", "slice": "code_switch", "text": "Moin [[Jens]], can you check the Rechnung from last week?"}
+{"id": "en-code_switch-03", "slice": "code_switch", "text": "Servus [[Florian]], does Thursday at 10 work for you?"}
+{"id": "en-code_switch-04", "slice": "code_switch", "text": "Sounds good, see you there.\n\nLiebe Grüße,\n[[Anja]]"}
+{"id": "en-code_switch-05", "slice": "code_switch", "text": "The Betriebsrat (Herr [[Lehmann]]) has to approve the new shift plan."}
+{"id": "en-code_switch-06", "slice": "code_switch", "text": "Please find the signed contract attached.\n\nMit freundlichen Grüßen\nDr. [[Werner Frank]]"}
+{"id": "en-code_switch-07", "slice": "code_switch", "text": "Frau [[Krüger]] from Personalabteilung asked for the updated Arbeitsvertrag."}
+{"id": "en-code_switch-08", "slice": "code_switch", "text": "Ich habe mit [[Svenja]] gesprochen, she'll handle the onboarding."}
+{"id": "en-code_switch-09", "slice": "code_switch", "text": "Grüße an [[Uwe]], and thanks again for the help!"}
+{"id": "en-code_switch-10", "slice": "code_switch", "text": "Feierabend for today, [[Bernd]] will cover the hotline."}
+{"id": "en-international-01", "slice": "international", "text": "[[Priya Raman]] from the Bangalore team will run the demo."}
+{"id": "en-international-02", "slice": "international", "text": "[[Carlos Mendes]] joined the Berlin office as a backend engineer."}
+{"id": "en-international-03", "slice": "international", "text": "Please add [[Wei Zhang]] to the supplier onboarding call."}
+{"id": "en-international-04", "slice": "international", "text": "[[Oluwaseun Adeyemi]] is the new product owner for payments."}
+{"id": "en-international-05", "slice": "international", "text": "Ms. [[Ayşe Demir]] updated her bank details."}
+{"id": "en-international-06", "slice": "international", "text": "[[Siobhan O'Brien]] will cover the Dublin customers."}
+{"id": "en-international-07", "slice": "international", "text": "[[Nguyễn Thị Lan]] cancelled the order."}
+{"id": "en-international-08", "slice": "international", "text": "Mr. [[Grzegorz Wiśniewski]] requested a payment plan."}
+{"id": "en-international-09", "slice": "international", "text": "[[Anastasia Petrova]] and [[Hiroshi Tanaka]] are presenting the APAC numbers."}
+{"id": "en-international-10", "slice": "international", "text": "Our technician [[Arjun Sharma]] will call before the visit."}
+{"id": "en-international-11", "slice": "international", "text": "[[Mohammed Al-Hassan]] is the contact for the Dubai project."}
+{"id": "en-international-12", "slice": "international", "text": "[[João Pereira]] approved the travel request."}
+{"id": "en-multiple_names-01", "slice": "multiple_names", "text": "Attendees: [[Anna Becker]], [[Priya Raman]], [[Tim Fuchs]] and [[Carlos Mendes]]."}
+{"id": "en-multiple_names-02", "slice": "multiple_names", "text": "CC: [[Lea Hoffmann]]; [[Paul Graf]]; [[Eda Aydın]]"}
+{"id": "en-multiple_names-03", "slice": "multiple_names", "text": "Present: Ms. [[Kraft]], Mr. [[Stein]], Mr. [[Okafor]]."}
+{"id": "en-multiple_names-04", "slice": "multiple_names", "text": "Action items: [[Jens]] – update the forecast; [[Mei]] – book the venue; [[Oskar]] – send the agenda."}
+{"id": "en-multiple_names-05", "slice": "multiple_names", "text": "Signed by [[Sarah Wolf]] and [[Ben Koch]] on 2 April."}
+{"id": "en-multiple_names-06", "slice": "multiple_names", "text": "Distribution list: [[M. Schäfer]], [[K. Lang]], [[R. Böhm]]"}
+{"id": "en-multiple_names-07", "slice": "multiple_names", "text": "[[Lina]], [[Max]] and [[Emma]] passed the security training."}
+{"id": "en-email_org_negative-01", "slice": "email_org_negative", "text": "Please write to jana.schulz@example-corp.de."}
+{"id": "en-email_org_negative-02", "slice": "email_org_negative", "text": "Müller GmbH has not paid the invoice yet."}
+{"id": "en-email_org_negative-03", "slice": "email_org_negative", "text": "We ordered the catering from Bäckerei Schmidt."}
+{"id": "en-email_org_negative-04", "slice": "email_org_negative", "text": "Our contract with Hoffmann & Partner tax advisors expires in June."}
+{"id": "en-email_org_negative-05", "slice": "email_org_negative", "text": "Contact: info@schneider-elektro.de"}
+{"id": "en-email_org_negative-06", "slice": "email_org_negative", "text": "The sensors are supplied by Robert Bosch GmbH."}
+{"id": "en-email_org_negative-07", "slice": "email_org_negative", "text": "Send the file to m.weber@kanzlei-weber.de, Ms. [[Weber]] is aware."}
+{"id": "en-email_org_negative-08", "slice": "email_org_negative", "text": "The shipment was handed over to Fischer Logistik in Bremen."}
+{"id": "en-email_org_negative-09", "slice": "email_org_negative", "text": "The Porsche dealership called about the lease cars."}
+{"id": "en-email_org_negative-10", "slice": "email_org_negative", "text": "Wagner Immobilien KG is terminating the lease."}
+{"id": "en-email_org_negative-11", "slice": "email_org_negative", "text": "The Fraunhofer Institute sent the test results."}
+{"id": "en-street_place_negative-01", "slice": "street_place_negative", "text": "Our new address: Goethestraße 12, 80336 Munich."}
+{"id": "en-street_place_negative-02", "slice": "street_place_negative", "text": "Let's meet at Alexanderplatz in front of the TV tower."}
+{"id": "en-street_place_negative-03", "slice": "street_place_negative", "text": "The Krausestraße branch closes early on Saturday."}
+{"id": "en-street_place_negative-04", "slice": "street_place_negative", "text": "Deliver to Bismarckallee 4, 14193 Berlin."}
+{"id": "en-street_place_negative-05", "slice": "street_place_negative", "text": "We're flying out of Franz Josef Strauss Airport at 7:40."}
+{"id": "en-street_place_negative-06", "slice": "street_place_negative", "text": "The offsite is near the Konrad-Adenauer-Ufer in Cologne."}
+{"id": "en-street_place_negative-07", "slice": "street_place_negative", "text": "We're partnering with the Max Planck Institute for Informatics."}
+{"id": "en-street_place_negative-08", "slice": "street_place_negative", "text": "The conference is at Humboldt University."}
+{"id": "en-street_place_negative-09", "slice": "street_place_negative", "text": "Ms. [[Krause]] lives at Krausestraße 7."}
