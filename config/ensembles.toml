@@ -1,0 +1,17 @@
+# Ensembles are scored from their members' saved predictions; no model is run again.
+#
+# A union masks a span if any member flags it, each member at its own default threshold
+# (config/models.toml). It is scored on every dataset for which all members have
+# predictions. Its speed is derived from the members' speed runs, assuming they run one
+# after the other on the same device.
+#
+# members   model names from config/models.toml
+# note      why the ensemble is here
+
+[union-gliner2-flair-de]
+members = ["fastino-gliner2-pii-multi", "flair-ner-german-large"]
+note = "The two strongest single models, which mostly miss different names. Flair needs transformers<5, so the members run in two environments."
+
+[union-gliner2-nvidia]
+members = ["fastino-gliner2-pii-multi", "nvidia-gliner-pii"]
+note = "Both members install with the `all` extra, so this union runs in one environment."

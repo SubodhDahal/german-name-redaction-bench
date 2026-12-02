@@ -87,6 +87,73 @@ def strip_titles(span: Span, text: str) -> Span | None:
     return Span(start, end, span.score) if start < end else None
 
 
+def _name_tokens(text: str) -> list[str]:
+    """Lowercased name parts, without initials or a trailing genitive / possessive s."""
+    out = []
+    for token in re.findall(r"\w[\w\-]*", text.lower()):
+        if len(token) == 1:
+            continue  # an initial ("A. Schmidt") says nothing about which person it is
+        out.append(token)
+    return out
+
+
+def _same_part(a: str, b: str) -> bool:
+    """Name parts match, allowing a genitive -s on either side ("Müllers" = "Müller")."""
+    return a == b or a == b + "s" or b == a + "s"
+
+
+def person_clusters(doc: Document) -> list[list[int]]:
+    """Group a document's gold mentions into people (indices into `doc.gold`).
+
+    No dataset here marks which mentions belong to the same person, so this is a
+    documented heuristic (ANNOTATION.md, "Per-person recall"):
+
+    - mentions with the same name parts are one person ("Anna Müller", "Anna Müllers");
+    - full names with the same first and last part are one person
+      ("Anna Müller", "Anna Maria Müller");
+    - a one-part mention ("Müller", "Anna") joins a full name whose first or last part it
+      matches, but only if exactly one such person exists in the document. "Anna" next to
+      "Anna Müller" and "Anna Schmidt" stays on its own.
+    """
+    parts = [_name_tokens(doc.text[g.start : g.end]) for g in doc.gold]
+    parent = list(range(len(parts)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def join(i: int, j: int) -> None:
+        parent[find(i)] = find(j)
+
+    full = [i for i, p in enumerate(parts) if len(p) > 1]
+    for i, a in enumerate(parts):
+        for j in range(i + 1, len(parts)):
+            b = parts[j]
+            if not a or not b:
+                continue
+            same_parts = len(a) == len(b) and all(map(_same_part, a, b))
+            same_ends = (
+                len(a) > 1 and len(b) > 1 and _same_part(a[0], b[0]) and _same_part(a[-1], b[-1])
+            )
+            if same_parts or same_ends:
+                join(i, j)
+    for i, p in enumerate(parts):
+        if len(p) != 1:
+            continue
+        owners = {
+            find(j) for j in full if any(_same_part(p[0], x) for x in (parts[j][0], parts[j][-1]))
+        }
+        if len(owners) == 1:
+            join(i, owners.pop())
+
+    groups: dict[int, list[int]] = {}
+    for i in range(len(parts)):
+        groups.setdefault(find(i), []).append(i)
+    return list(groups.values())
+
+
 def _covered_chars(span: Span, preds: list[Span], text: str) -> tuple[int, int]:
     """Return (covered, total) non-whitespace characters of `span`."""
     total = covered = 0
@@ -105,6 +172,8 @@ class Counts:
 
     gold_mentions: int = 0
     protected_mentions: int = 0  # every character masked
+    gold_persons: int = 0  # see person_clusters()
+    protected_persons: int = 0  # every mention of the person protected
     gold_chars: int = 0
     covered_gold_chars: int = 0
     pred_spans: int = 0
@@ -118,15 +187,29 @@ class Counts:
         return Counts(**{k: v + getattr(other, k) for k, v in asdict(self).items()})
 
 
+def mention_outcomes(doc: Document, raw_preds: list[Span], threshold: float) -> list[bool]:
+    """For each gold mention (in order): is it protected, i.e. fully masked?"""
+    preds = normalise(raw_preds, doc.text, threshold)
+    return [
+        covered == total
+        for covered, total in (_covered_chars(g, preds, doc.text) for g in doc.gold)
+    ]
+
+
 def count(doc: Document, raw_preds: list[Span], threshold: float) -> Counts:
     preds = normalise(raw_preds, doc.text, threshold)
     c = Counts(gold_mentions=len(doc.gold), pred_spans=len(preds), text_chars=len(doc.text))
 
+    protected = []
     for g in doc.gold:
         covered, total = _covered_chars(g, preds, doc.text)
         c.gold_chars += total
         c.covered_gold_chars += covered
-        c.protected_mentions += int(covered == total)
+        protected.append(covered == total)
+    c.protected_mentions = sum(protected)
+    people = person_clusters(doc)
+    c.gold_persons = len(people)
+    c.protected_persons = sum(all(protected[i] for i in person) for person in people)
 
     for p in preds:
         c.pred_spans_overlapping_gold += int(any(p.overlaps(g) for g in doc.gold))
@@ -164,14 +247,17 @@ def metrics(c: Counts) -> dict[str, float]:
     s_r = _ratio(c.strict_tp, c.gold_mentions)
     return {
         "leak_free_recall": recall,
+        "person_recall": _ratio(c.protected_persons, c.gold_persons),
         "char_recall": _ratio(c.covered_gold_chars, c.gold_chars),
         "overlap_precision": precision,
         "f2": _fbeta(precision, recall, 2.0),
+        "f5": _fbeta(precision, recall, 5.0),
         "strict_precision": s_p,
         "strict_recall": s_r,
         "strict_f1": _fbeta(s_p, s_r, 1.0),
         "fp_chars_per_1k": 1000 * _ratio(c.fp_chars, c.text_chars),
         "gold_mentions": c.gold_mentions,
+        "gold_persons": c.gold_persons,
         "pred_spans": c.pred_spans,
         "fp_spans": c.pred_spans - c.pred_spans_overlapping_gold,
     }

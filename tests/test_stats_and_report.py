@@ -84,3 +84,97 @@ def test_report_slices_english_challenge_set(tmp_path, monkeypatch):
     assert result["metrics"]["strict_f1"] == 1.0
     assert result["slices"]["possessive"]["leak_free_recall"] == 1.0
     assert result["slices"]["english_word_negative"]["fp_spans"] == 0
+
+
+# ---------------------------------------------------------------- paired test, ensembles
+
+
+def _counts(docs, hits):
+    """Per-document counts for a model that protects the names of docs in `hits`."""
+    preds = {d.id: pred(d, d.text[d.gold[0].start : d.gold[0].end]) for d in docs if d.id in hits}
+    return stats.per_document_counts(docs, preds, 0.5)
+
+
+def test_paired_bootstrap_identical_models_show_no_difference():
+    docs = [doc(f"Hallo [[Name{i}]]", id=str(i)) for i in range(40)]
+    a = _counts(docs, {str(i) for i in range(30)})
+    r = stats.paired_bootstrap(a, a)
+    assert (r["diff"], r["lo"], r["hi"], r["p"]) == (0.0, 0.0, 0.0, 1.0)
+
+
+def test_paired_bootstrap_detects_a_consistent_gap_but_not_a_single_name():
+    docs = [doc(f"Hallo [[Name{i}]]", id=str(i)) for i in range(100)]
+    strong = _counts(docs, {str(i) for i in range(95)})
+    weak = _counts(docs, {str(i) for i in range(75)})
+    r = stats.paired_bootstrap(strong, weak)
+    assert r["diff"] == pytest.approx(0.20)
+    assert r["lo"] > 0 and r["p"] < 0.001
+
+    one_more = _counts(docs, {str(i) for i in range(76)})
+    assert stats.paired_bootstrap(one_more, weak)["p"] > 0.05
+
+
+def test_paired_bootstrap_needs_the_same_documents():
+    docs = [doc(f"Hallo [[Name{i}]]", id=str(i)) for i in range(4)]
+    with pytest.raises(ValueError):
+        stats.paired_bootstrap(_counts(docs, set()), _counts(docs[:3], set()))
+
+
+def test_union_applies_each_members_threshold_and_keeps_shared_documents():
+    a = {"1": [Span(0, 4, 0.6), Span(10, 14, 0.3)], "2": [Span(0, 3, 0.9)]}
+    b = {"1": [Span(20, 24, 1.0)], "3": [Span(0, 2, 1.0)]}
+    u = report.union_predictions([(a, 0.5), (b, 0.0)])
+    assert u == {"1": [Span(0, 4, 1.0), Span(20, 24, 1.0)]}
+
+
+def test_ensemble_speed_adds_time_per_character():
+    speed = [
+        {"model": "a", "device": "cpu", "hardware": "x", "chars_per_second": 100.0},
+        {"model": "b", "device": "cpu", "hardware": "x", "chars_per_second": 300.0},
+        {"model": "a", "device": "cuda:0", "hardware": "y", "chars_per_second": 1.0},
+    ]
+    out = report.ensemble_speed(speed, {"a+b": ["a", "b"]})
+    assert len(out) == 1  # b has no GPU run
+    assert out[0]["chars_per_second"] == pytest.approx(75.0)
+
+
+def _write_run(root, model, dataset, docs, spans_for, threshold=0.5):
+    out = root / model
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / f"{dataset}.jsonl").open("w") as f:
+        for d in docs:
+            f.write(json.dumps({"id": d.id, "spans": spans_for(d), "seconds": 0.01}) + "\n")
+    meta = {"model": {"default_threshold": threshold, "licence": "test"}, "environment": {}}
+    (out / f"{dataset}.meta.json").write_text(json.dumps(meta))
+
+
+def test_report_scores_union_and_paired_comparison(tmp_path, monkeypatch):
+    """Two models that each miss different names: the union misses none."""
+    monkeypatch.setattr(report, "PREDICTIONS", tmp_path / "predictions")
+    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
+    ensembles = tmp_path / "ensembles.toml"
+    ensembles.write_text('[both]\nmembers = ["left", "right"]\n')
+    monkeypatch.setattr(report, "ENSEMBLES", ensembles)
+    docs = [d for d in challenge.load() if d.gold]
+
+    def gold(d, keep):
+        return [[s.start, s.end, 1.0] for k, s in enumerate(d.gold) if keep(k)]
+
+    _write_run(
+        tmp_path / "predictions", "left", "challenge", docs, lambda d: gold(d, lambda k: k == 0)
+    )
+    _write_run(
+        tmp_path / "predictions", "right", "challenge", docs, lambda d: gold(d, lambda k: k > 0)
+    )
+
+    summary = report.collect()
+    results = summary["datasets"]["challenge"]
+    assert results["both"]["metrics"]["leak_free_recall"] == 1.0
+    assert results["both"]["members"] == ["left", "right"]
+    comparison = summary["paired"]["challenge"]
+    assert comparison["reference"] == "left"  # most documents have one name
+    assert comparison["rows"]["both"]["only_reference"] == 0
+    assert comparison["rows"]["both"]["only_model"] == comparison["rows"]["right"]["only_model"]
+    md = report.markdown(summary)
+    assert "| both (union) | **100.0**" in md
+    assert "### Paired comparison with left" in md

@@ -8,16 +8,19 @@ from __future__ import annotations
 
 import json
 import math
+import tomllib
 from collections import defaultdict
 from pathlib import Path
 
 from piibench import stats
 from piibench.datasets import DATASETS
+from piibench.models import CONFIG
 from piibench.run import PREDICTIONS, RESULTS
-from piibench.scoring import metrics
+from piibench.scoring import mention_outcomes, metrics
 from piibench.spans import Document, Span
 
 SPEED = RESULTS / "speed"
+ENSEMBLES = CONFIG / "ensembles.toml"
 # Datasets whose documents are tagged with a hard-case slice, reported per slice.
 SLICED = {"challenge", "challenge-en"}
 # Challenge slices that contain (almost) no names: report false positives, not recall.
@@ -56,33 +59,144 @@ def by_slice(docs: list[Document], preds: dict[str, list[Span]], threshold: floa
             groups[tag].append(d)
     return {
         tag: metrics(stats.total(stats.per_document_counts(ds, preds, threshold)))
+        | {"documents": len(ds)}
         for tag, ds in sorted(groups.items())
     }
 
 
-def collect() -> dict:
-    summary: dict = {"datasets": {}, "speed": []}
-    doc_cache: dict[str, dict[str, Document]] = {}
-    for path in sorted(PREDICTIONS.glob("*/*.jsonl")):
-        model, dataset = path.parent.name, path.stem
+def load_ensembles(path: Path | None = None) -> dict[str, list[str]]:
+    path = path or ENSEMBLES
+    if not path.exists():
+        return {}
+    return {name: e["members"] for name, e in tomllib.loads(path.read_text()).items()}
+
+
+def union_predictions(
+    members: list[tuple[dict[str, list[Span]], float]],
+) -> dict[str, list[Span]]:
+    """Union of member predictions, each filtered at its own threshold.
+
+    Only documents every member has predictions for are kept. Spans get score 1.0, so the
+    union is scored at threshold 0.0 and has no threshold curve of its own.
+    """
+    ids = set.intersection(*(set(preds) for preds, _ in members))
+    return {
+        i: [Span(s.start, s.end, 1.0) for preds, t in members for s in preds[i] if s.score >= t]
+        for i in sorted(ids)
+    }
+
+
+def _runs(dataset_paths: list[Path], dataset: str) -> dict[str, dict]:
+    """Saved predictions and settings per model for one dataset, plus ensembles."""
+    runs = {}
+    for path in dataset_paths:
         meta = json.loads(path.with_suffix(".meta.json").read_text())
-        if dataset not in doc_cache:
-            doc_cache[dataset] = {d.id: d for d in DATASETS[dataset].load()}
-        preds = load_predictions(path)
-        docs = [doc_cache[dataset][i] for i in preds]
-        threshold = meta["model"]["default_threshold"]
-        result = evaluate(docs, preds, threshold) | {
-            "documents": len(docs),
+        runs[path.parent.name] = {
+            "preds": load_predictions(path),
+            "threshold": meta["model"]["default_threshold"],
             "licence": meta["model"]["licence"],
-            "contaminated": model in DATASETS[dataset].contaminated_for,
             "environment": meta["environment"],
+            "contaminated": path.parent.name in DATASETS[dataset].contaminated_for,
         }
-        if dataset in SLICED:
-            result["slices"] = by_slice(docs, preds, threshold)
-        summary["datasets"].setdefault(dataset, {})[model] = result
-        print(f"scored {model} on {dataset}")
+    for name, members in load_ensembles().items():
+        if not all(m in runs for m in members):
+            continue
+        runs[name] = {
+            "preds": union_predictions([(runs[m]["preds"], runs[m]["threshold"]) for m in members]),
+            "threshold": 0.0,
+            "licence": " + ".join(runs[m]["licence"] for m in members),
+            "environment": {},
+            "contaminated": any(runs[m]["contaminated"] for m in members),
+            "members": members,
+        }
+    return runs
+
+
+def paired(
+    docs: dict[str, Document], runs: dict[str, dict], results: dict[str, dict]
+) -> dict | None:
+    """Compare every model with the best single model, on the same documents.
+
+    The reference is the single model (not an ensemble, not trained on this data) with the
+    highest leak-free recall. Contaminated models are left out of the comparison.
+    """
+    singles = [m for m, r in runs.items() if "members" not in r and not r["contaminated"]]
+    if len(singles) < 2:
+        return None
+    ref = max(singles, key=lambda m: results[m]["metrics"]["leak_free_recall"])
+    rows = {}
+    for model, run in runs.items():
+        if model == ref or run["contaminated"]:
+            continue
+        ids = [i for i in runs[ref]["preds"] if i in run["preds"]]
+        a = stats.per_document_counts([docs[i] for i in ids], run["preds"], run["threshold"])
+        b = stats.per_document_counts(
+            [docs[i] for i in ids], runs[ref]["preds"], runs[ref]["threshold"]
+        )
+        only_model = only_ref = 0
+        for i in ids:
+            mine = mention_outcomes(docs[i], run["preds"][i], run["threshold"])
+            theirs = mention_outcomes(docs[i], runs[ref]["preds"][i], runs[ref]["threshold"])
+            only_model += sum(x and not y for x, y in zip(mine, theirs, strict=True))
+            only_ref += sum(y and not x for x, y in zip(mine, theirs, strict=True))
+        rows[model] = stats.paired_bootstrap(a, b) | {
+            "only_model": only_model,
+            "only_reference": only_ref,
+        }
+    return {"reference": ref, "rows": rows}
+
+
+def ensemble_speed(speed: list[dict], ensembles: dict[str, list[str]] | None = None) -> list[dict]:
+    """Speed of each ensemble from its members' runs on the same device, run in sequence.
+
+    Seconds per character add up, so characters per second combine harmonically.
+    Per-document percentiles do not add up, so they are left out.
+    """
+    by_key = {(s["model"], s["device"]): s for s in speed}
+    out = []
+    for name, members in (load_ensembles() if ensembles is None else ensembles).items():
+        for device in sorted({s["device"] for s in speed}):
+            parts = [by_key.get((m, device)) for m in members]
+            if not all(parts):
+                continue
+            out.append({
+                "model": name, "device": device, "hardware": parts[0]["hardware"],
+                "chars_per_second": 1 / sum(1 / p["chars_per_second"] for p in parts),
+                "p50_ms": math.nan, "p95_ms": math.nan, "derived": True,
+            })  # fmt: skip
+    return out
+
+
+def collect() -> dict:
+    summary: dict = {"datasets": {}, "paired": {}, "speed": []}
+    by_dataset: dict[str, list[Path]] = defaultdict(list)
+    for path in sorted(PREDICTIONS.glob("*/*.jsonl")):
+        by_dataset[path.stem].append(path)
+    for dataset, paths in by_dataset.items():
+        docs = {d.id: d for d in DATASETS[dataset].load()}
+        runs = _runs(paths, dataset)
+        results = {}
+        for model, run in runs.items():
+            preds = run["preds"]
+            ds = [docs[i] for i in preds]
+            result = evaluate(ds, preds, run["threshold"]) | {
+                "documents": len(ds),
+                "licence": run["licence"],
+                "contaminated": run["contaminated"],
+                "environment": run["environment"],
+            }
+            if "members" in run:
+                result["members"] = run["members"]
+            if dataset in SLICED:
+                result["slices"] = by_slice(ds, preds, run["threshold"])
+            results[model] = result
+            print(f"scored {model} on {dataset}")
+        summary["datasets"][dataset] = results
+        if comparison := paired(docs, runs, results):
+            summary["paired"][dataset] = comparison
     for path in sorted(SPEED.glob("*.json")):
         summary["speed"].append(json.loads(path.read_text()))
+    summary["speed"] += ensemble_speed(summary["speed"])
     return summary
 
 
@@ -124,23 +238,37 @@ def markdown(summary: dict) -> str:
             ),
             "",
             (
-                "| Model | Leak-free recall | Char recall | Overlap precision | F2 | Strict F1 "
-                "| Over-redaction /1k | Recall @ P≥90 | Threshold |"
+                "| Model | Leak-free recall | Per-person recall | Char recall | Overlap precision "
+                "| F2 | F5 | Strict F1 | Over-redaction /1k | Recall @ P≥90 | Threshold |"
             ),
-            "|---|---|---|---|---|---|---|---|---|",
+            "|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         ranked = sorted(models.items(), key=lambda kv: -kv[1]["metrics"]["leak_free_recall"])
         for model, r in ranked:
             m, ci = r["metrics"], r["ci95"]
             flag = " ⚠️ trained on this data" if r["contaminated"] else ""
+            kind = " (union)" if "members" in r else ""
+            threshold = "members'" if "members" in r else r["threshold"]
             out.append(
-                f"| {model}{flag} | **{_pct(m['leak_free_recall'])}**{_ci(ci['leak_free_recall'])} "
+                f"| {model}{kind}{flag} | **{_pct(m['leak_free_recall'])}**"
+                f"{_ci(ci['leak_free_recall'])} | {_pct(m['person_recall'])} "
                 f"| {_pct(m['char_recall'])} | {_pct(m['overlap_precision'])}"
-                f"{_ci(ci['overlap_precision'])} | {_pct(m['f2'])} | {_pct(m['strict_f1'])} "
-                f"| {m['fp_chars_per_1k']:.1f} | {_pct(r['recall_at_precision_0.9'])} "
-                f"| {r['threshold']} |"
+                f"{_ci(ci['overlap_precision'])} | {_pct(m['f2'])} | {_pct(m['f5'])} "
+                f"| {_pct(m['strict_f1'])} | {m['fp_chars_per_1k']:.1f} "
+                f"| {_pct(r['recall_at_precision_0.9'])} | {threshold} |"
             )
-        out.append("")
+        out += [
+            "",
+            (
+                f"Per-person recall: a person counts as protected only if every mention is "
+                f"({any_model['metrics']['gold_persons']} people, grouped by name within a "
+                f"document; see ANNOTATION.md). It differs from leak-free recall only where a "
+                f"document names someone more than once."
+            ),
+            "",
+        ]
+        if dataset in summary.get("paired", {}):
+            out += _paired_table(summary["paired"][dataset])
         if dataset in SLICED:
             out += _slice_tables(models)
     if summary["speed"]:
@@ -153,12 +281,44 @@ def markdown(summary: dict) -> str:
             "|---|---|---|---|---|---|",
         ]
         for s in sorted(summary["speed"], key=lambda s: (s["device"], -s["chars_per_second"])):
+            ms = "–" if math.isnan(s["p50_ms"]) else f"{s['p50_ms']:.0f}"
+            ms95 = "–" if math.isnan(s["p95_ms"]) else f"{s['p95_ms']:.0f}"
+            name = f"{s['model']} (union, derived)" if s.get("derived") else s["model"]
             out.append(
-                f"| {s['model']} | {s['device']} | {s['hardware']} | {s['chars_per_second']:,.0f} "
-                f"| {s['p50_ms']:.0f} | {s['p95_ms']:.0f} |"
+                f"| {name} | {s['device']} | {s['hardware']} | {s['chars_per_second']:,.0f} "
+                f"| {ms} | {ms95} |"
             )
-        out.append("")
+        out += [
+            "",
+            "Union rows are derived from their members' runs, assuming the members run one after",
+            "the other on the same device.",
+            "",
+        ]
     return "\n".join(out)
+
+
+def _paired_table(comparison: dict) -> list[str]:
+    ref = comparison["reference"]
+    out = [
+        f"### Paired comparison with {ref}",
+        "",
+        f"Leak-free recall of each model minus {ref}, in percentage points. Both models are",
+        "resampled on the same documents (paired bootstrap, 10,000 samples). p is two-sided and",
+        "not corrected for multiple comparisons. The last two columns count names that one",
+        "model protects and the other leaks.",
+        "",
+        f"| Model | Difference | 95% CI | p | Only this model protects | Only {ref} protects |",
+        "|---|---|---|---|---|---|",
+    ]
+    ranked = sorted(comparison["rows"].items(), key=lambda kv: -kv[1]["diff"])
+    for model, r in ranked:
+        p = "<0.001" if r["p"] < 0.001 else f"{r['p']:.3f}"
+        out.append(
+            f"| {model} | {100 * r['diff']:+.1f} | {100 * r['lo']:+.1f} to {100 * r['hi']:+.1f} "
+            f"| {p} | {r['only_model']} | {r['only_reference']} |"
+        )
+    out.append("")
+    return out
 
 
 def _slice_tables(models: dict) -> list[str]:
@@ -166,17 +326,19 @@ def _slice_tables(models: dict) -> list[str]:
     slices = list(next(iter(models.values()))["slices"])
     pos = [s for s in slices if s not in NEGATIVE_SLICES]
     neg = [s for s in slices if s in NEGATIVE_SLICES]
-    out = ["### Leak-free recall per slice", "", "| Slice | " + " | ".join(names) + " |"]
-    out.append("|---" * (len(names) + 1) + "|")
+    first = next(iter(models.values()))["slices"]
+    out = ["### Leak-free recall per slice", "", "n = person-name mentions in the slice.", ""]
+    out.append("| Slice | n | " + " | ".join(names) + " |")
+    out.append("|---" * (len(names) + 2) + "|")
     for s in pos:
         row = [_pct(models[n]["slices"][s]["leak_free_recall"]) for n in names]
-        out.append(f"| {s} | " + " | ".join(row) + " |")
+        out.append(f"| {s} | {first[s]['gold_mentions']} | " + " | ".join(row) + " |")
     out += ["", "### False-positive spans on negative slices (lower is better)", ""]
-    out.append("| Slice | " + " | ".join(names) + " |")
-    out.append("|---" * (len(names) + 1) + "|")
+    out.append("| Slice | Texts | " + " | ".join(names) + " |")
+    out.append("|---" * (len(names) + 2) + "|")
     for s in neg:
         row = [str(models[n]["slices"][s]["fp_spans"]) for n in names]
-        out.append(f"| {s} | " + " | ".join(row) + " |")
+        out.append(f"| {s} | {first[s]['documents']} | " + " | ".join(row) + " |")
     out.append("")
     return out
 

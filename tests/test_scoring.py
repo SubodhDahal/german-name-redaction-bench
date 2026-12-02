@@ -5,7 +5,7 @@ import math
 import pytest
 from helpers import doc, pred
 
-from piibench.scoring import count, metrics, score, strip_titles
+from piibench.scoring import count, metrics, person_clusters, score, strip_titles
 from piibench.spans import Span, merge_adjacent
 
 
@@ -139,3 +139,51 @@ def test_strict_mode_agrees_with_nervaluate():
     strict = ev.evaluate()["overall"]["strict"]
     assert ours["strict_precision"] == pytest.approx(strict.precision)
     assert ours["strict_recall"] == pytest.approx(strict.recall)
+
+
+# ---------------------------------------------------------------- per-person recall
+
+
+def _people(marked: str) -> list[list[str]]:
+    d = doc(marked)
+    return sorted(
+        sorted(d.text[d.gold[i].start : d.gold[i].end] for i in group)
+        for group in person_clusters(d)
+    )
+
+
+def test_person_clusters_join_full_name_surname_and_genitive():
+    assert _people(
+        "Frau [[Anna Müller]] schreibt. Frau [[Müller]] ruft an. [[Müllers]] Antrag, [[Ben Koch]]."
+    ) == [["Anna Müller", "Müller", "Müllers"], ["Ben Koch"]]
+
+
+def test_person_clusters_join_first_name_and_initials():
+    assert _people("[[Jana Schulz]] und [[J. Schulz]]; Gruß, [[Jana]]") == [
+        ["J. Schulz", "Jana", "Jana Schulz"]
+    ]
+
+
+def test_person_clusters_leave_ambiguous_first_name_alone():
+    assert _people("[[Anna Müller]] und [[Anna Schmidt]]. Danke, [[Anna]]") == [
+        ["Anna"],
+        ["Anna Müller"],
+        ["Anna Schmidt"],
+    ]
+
+
+def test_one_leaked_mention_leaks_the_person():
+    d = doc("Frau [[Anna Wolf]] kommt. Später ruft [[Wolf]] an. Auch [[Ben Koch]].")
+    m = score([d], {"d": pred(d, "Anna Wolf", "Ben Koch")}, threshold=0.5)
+    assert m["leak_free_recall"] == pytest.approx(2 / 3)
+    assert m["gold_persons"] == 2
+    assert m["person_recall"] == pytest.approx(1 / 2)
+
+
+def test_f5_weights_recall_more_than_f2():
+    d = doc("[[Anna]] und [[Ben]], der Koch und die Wolf-Gruppe")
+    m = score([d], {"d": pred(d, "Anna", "Ben", "Koch", "Wolf")}, threshold=0.5)
+    assert m["overlap_precision"] == 0.5
+    assert m["leak_free_recall"] == 1.0
+    assert m["f2"] < m["f5"] < 1.0
+    assert m["f5"] == pytest.approx(26 * 0.5 / (25 * 0.5 + 1))

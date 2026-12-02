@@ -45,7 +45,9 @@ model counts as one prediction).
    prediction that additionally covers an adjacent title ("Dr. Anna Müller") is therefore
    not penalised: redacting "Dr." harms nothing.
 4. **F2** from leak-free recall and overlap precision. F2 weights recall twice as much
-   as precision, matching the cost asymmetry of redaction.
+   as precision, matching the cost asymmetry of redaction. **F5** (as in the Kaggle PII
+   Data Detection competition) is reported next to it, to show whether a ranking depends
+   on how heavily recall is weighted.
 5. **Strict precision / recall / F1** (exact boundaries), for comparability with the NER
    literature. Before comparing, leading titles and salutations (see `TITLE_WORDS` in
    `scoring.py`, German and English), a trailing English possessive `'s` and surrounding
@@ -53,4 +55,42 @@ model counts as one prediction).
 6. **False-positive characters per 1,000 characters** of input: how much harmless text
    gets destroyed.
 
+7. **Per-person recall.** A person counts as protected only if *every* mention of them in
+   the document is protected, following the Text Anonymization Benchmark (Pilán et al.,
+   2022): if "Frau Wolf" is masked twice and leaks once, the person leaks. See below for
+   how mentions are grouped into people.
+
 Scores are reported with 95% bootstrap confidence intervals, resampling whole documents.
+
+### Grouping mentions into people
+
+No dataset here marks which mentions refer to the same person, so `person_clusters()` in
+`scoring.py` groups gold mentions within one document by name:
+
+- Same name parts, allowing a genitive `-s`: "Anna Müller" = "Anna Müllers".
+- Full names with the same first and last part: "Anna Müller" = "Anna Maria Müller".
+  Initials are ignored: "J. Schulz" = "Jana Schulz".
+- A one-part mention ("Müller", "Anna") joins the full name whose first or last part it
+  matches, **only if exactly one** such person is in the document.
+
+This is an approximation. It cannot tell apart two people with the same name, and it
+does not link mentions across documents (GermEval sentences are separate documents, so
+there per-person recall is almost the same as leak-free recall). It matters mainly on
+Syntriq, where about half the people are named more than once.
+
+### Comparing two models
+
+Overlapping confidence intervals do not show that two models are equal. The report
+therefore compares every model with the best single model on each dataset using a
+**paired bootstrap**: both models are resampled on the same documents, 10,000 times, and
+the report gives the difference in leak-free recall, its 95% interval and a two-sided
+p-value. It also counts names that only one of the two protects. p-values are not
+corrected for multiple comparisons. Models trained on a dataset are left out of its
+comparison.
+
+### Ensembles
+
+`config/ensembles.toml` defines unions of models: a span is masked if any member flags
+it, each at its own default threshold. Unions are scored from the members' saved
+predictions, so they never see test data the members did not. Their speed is derived
+from the members' speed runs, assuming the members run one after the other.
