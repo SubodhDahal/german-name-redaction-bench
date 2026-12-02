@@ -11,7 +11,6 @@ verdict is the reviewer's.
 
 from __future__ import annotations
 
-import json
 import random
 import re
 from collections import Counter
@@ -27,12 +26,6 @@ SECOND = REVIEW_DIR / "challenge_review_second.xlsx"
 SETS = {"German": challenge.DEFAULT_PATH, "English": challenge.EN_PATH}
 SECOND_PER_SET = 25
 VERDICTS = ("OK", "FIX", "DROP")
-NEGATIVE_SLICES = {
-    "common_noun_negative",
-    "english_word_negative",
-    "email_org_negative",
-    "street_place_negative",
-}
 COLUMNS = [
     ("ID", 16),
     ("Slice", 20),
@@ -46,36 +39,24 @@ COLUMNS = [
 ]
 INPUT_COLUMNS = {"Verdict", "Corrected text (only for FIX)", "Note"}
 
-_MARK = re.compile(r"\[\[(.+?)\]\]", re.DOTALL)
 _EDGE = " \t\n.,;:!?\"'()<>@"
 _ORG_OR_PLACE = re.compile(
     r"^\s*(GmbH|AG|KG|SE|UG|e\.\s?V\.|& Co|Ltd|Inc|-?[Ss]tra(ß|ss)e|-?[Ss]tr\.|-?[Pp]latz|-?[Ww]eg|-?[Aa]llee)"
 )
 
 
-def read_rows(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
-
-
-def slice_descriptions(readme: Path | None = None) -> dict[str, str]:
-    """'| `slice` | description |' rows from data/challenge/README.md."""
-    text = (readme or challenge.DEFAULT_PATH.with_name("README.md")).read_text(encoding="utf-8")
-    out: dict[str, str] = {}
-    for m in re.finditer(r"^\| `(\w+)` \| (.+?) \|$", text, re.MULTILINE):
-        out.setdefault(m.group(1), m.group(2).replace("**", ""))
-    return out
-
-
 def rule_checks(row: dict) -> list[str]:
     """Possible breaches of ANNOTATION.md in one marked text. Hints, not verdicts."""
     marked, hints = row["text"], []
-    names = [(m.group(1), m.start(), m.end()) for m in _MARK.finditer(marked)]
-    negative = row["slice"] in NEGATIVE_SLICES
+    names = [(m.group(1), m.start(), m.end()) for m in challenge.MARK.finditer(marked)]
+    negative = row["slice"] in challenge.NEGATIVE_SLICES
     if negative and names:
         hints.append("negative slice, but a name is bracketed: intended?")
     if not negative and not names:
         hints.append("no name bracketed: fine if no person is meant")
-    plain = _MARK.sub(lambda m: "\0" * len(m.group(0)), marked)  # blank out bracketed parts
+    plain = challenge.MARK.sub(
+        lambda m: "\0" * len(m.group(0)), marked
+    )  # blank out bracketed parts
     for name, start, end in names:
         first = name.split()[0].lower() if name.split() else ""
         if first in TITLE_WORDS:
@@ -132,8 +113,8 @@ def export(force: bool = False, seed: int = 0, store: PredictionStore = PREDICTI
         if path.exists() and not force:
             raise FileExistsError(f"{path} exists and may hold review work; pass --force")
     REVIEW_DIR.mkdir(parents=True, exist_ok=True)
-    descriptions = slice_descriptions()
-    data = {name: read_rows(path) for name, path in SETS.items()}
+    descriptions = challenge.slice_descriptions()
+    data = {name: challenge.read_rows(path) for name, path in SETS.items()}
     hints = {"German": leak_hints("challenge", store), "English": leak_hints("challenge-en", store)}
 
     first = Workbook()
@@ -345,7 +326,7 @@ def apply(path: Path | None = None, partial: bool = False) -> dict[str, Counter]
     sheet = read_sheet(path or FIRST)
     problems, plans = [], {}
     for name, src in SETS.items():
-        rows, reviewed = read_rows(src), sheet[name]
+        rows, reviewed = challenge.read_rows(src), sheet[name]
         new_rows, counts = [], Counter()
         for row in rows:
             r = reviewed.get(row["id"])
@@ -378,9 +359,7 @@ def apply(path: Path | None = None, partial: bool = False) -> dict[str, Counter]
     if problems:
         raise ValueError("review sheet not applied:\n  " + "\n  ".join(problems))
     for src, (new_rows, _) in plans.items():
-        src.write_text(
-            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in new_rows), encoding="utf-8"
-        )
+        challenge.write_rows(src, new_rows)
     return {src.name: counts for src, (_, counts) in plans.items()} | {"_meta": sheet["_meta"]}
 
 

@@ -11,7 +11,7 @@ import json
 import math
 
 from piibench import ensembles, stats
-from piibench.datasets import DATASETS
+from piibench.datasets import DATASETS, challenge
 from piibench.predictions import PREDICTIONS, RESULTS, PredictionStore, Run
 from piibench.scoring import Evaluation, evaluate_run
 from piibench.spans import Span
@@ -21,13 +21,6 @@ SPEED = RESULTS / "speed"
 SLICED = {"challenge", "challenge-en"}
 # Datasets used only to choose settings (`piibench labels`), never reported as results.
 SELECTION_ONLY = {"germeval-dev"}
-# Challenge slices that contain (almost) no names: report false positives, not recall.
-NEGATIVE_SLICES = {
-    "common_noun_negative",
-    "english_word_negative",
-    "email_org_negative",
-    "street_place_negative",
-}
 
 
 def result(ev: Evaluation, preds: dict[str, list[Span]]) -> dict:
@@ -260,8 +253,8 @@ def _paired_table(comparison: dict) -> list[str]:
 def _slice_tables(models: dict) -> list[str]:
     names = list(models)
     slices = list(next(iter(models.values()))["slices"])
-    pos = [s for s in slices if s not in NEGATIVE_SLICES]
-    neg = [s for s in slices if s in NEGATIVE_SLICES]
+    pos = [s for s in slices if s not in challenge.NEGATIVE_SLICES]
+    neg = [s for s in slices if s in challenge.NEGATIVE_SLICES]
     first = next(iter(models.values()))["slices"]
     out = ["### Leak-free recall per slice", "", "n = person-name mentions in the slice.", ""]
     out.append("| Slice | n | " + " | ".join(names) + " |")

@@ -150,7 +150,8 @@ def slice_heatmap(models: dict, dataset: str, path: Path, negative: set[str]) ->
 
 
 def draw_all(summary: dict, out: Path) -> None:
-    from piibench.report import NEGATIVE_SLICES, SLICED
+    from piibench.datasets.challenge import NEGATIVE_SLICES
+    from piibench.report import SLICED
 
     out.mkdir(parents=True, exist_ok=True)
     for dataset, models in summary["datasets"].items():

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from piibench.datasets import DATASETS, EXTERNAL, ai4privacy, germeval, syntriq
+from piibench.datasets import DATASETS, EXTERNAL, ai4privacy, challenge, germeval, syntriq
 
 
 def names(doc):
@@ -83,3 +83,20 @@ def test_english_challenge_set_loads():
     for d in docs:
         for g in d.gold:
             assert not d.text[g.start : g.end].endswith(("'s", "’s"))
+
+
+def test_every_challenge_slice_is_described_and_every_negative_slice_is_used():
+    used = {r["slice"] for path in (challenge.DEFAULT_PATH, challenge.EN_PATH)
+            for r in challenge.read_rows(path)}  # fmt: skip
+    assert used <= set(challenge.slice_descriptions())
+    assert challenge.NEGATIVE_SLICES <= used
+
+
+def test_challenge_rows_round_trip(tmp_path):
+    rows = [{"id": "x-01", "slice": "full_name", "text": "Grüße an [[Jürgen Weiß]]"}]
+    path = tmp_path / "set.jsonl"
+    challenge.write_rows(path, rows)
+    assert "Jürgen" in path.read_text(encoding="utf-8")  # not \u-escaped: stays reviewable
+    assert challenge.read_rows(path) == rows
+    [d] = challenge.load(path)
+    assert d.text[d.gold[0].start : d.gold[0].end] == "Jürgen Weiß"

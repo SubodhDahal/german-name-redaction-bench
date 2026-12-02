@@ -8,6 +8,7 @@ import pytest
 openpyxl = pytest.importorskip("openpyxl")
 
 from piibench import review
+from piibench.datasets import challenge
 from piibench.predictions import PredictionStore
 
 DE = [
@@ -77,10 +78,10 @@ def test_apply_writes_fixes_and_drops(sets):
     })  # fmt: skip
     result = review.apply()
     assert result["_meta"]["reviewer"] == "Test Reviewer"
-    de = review.read_rows(sets["German"])
+    de = challenge.read_rows(sets["German"])
     assert [r["id"] for r in de] == ["a-01", "a-02"]
     assert de[0]["text"] == "Termin mit Frau Dr. [[Anna Müller]] am 14.05."
-    assert review.read_rows(sets["English"])[0]["text"] == "[[Jürgen]]'s laptop is broken."
+    assert challenge.read_rows(sets["English"])[0]["text"] == "[[Jürgen]]'s laptop is broken."
 
 
 def test_apply_changes_nothing_if_any_row_is_invalid(sets):

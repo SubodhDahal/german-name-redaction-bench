@@ -19,3 +19,9 @@ recall, protected mention, overlap precision, …) are defined in ANNOTATION.md.
 : A run built from other runs (`src/piibench/ensembles.py`, config/ensembles.toml): a
   span is masked if any member flags it, each member at its own default threshold. It
   is scored like any other run, at threshold 0.0, on the documents all members share.
+
+**Challenge set**
+: Texts written for this benchmark (`data/challenge/`, `src/piibench/datasets/challenge.py`),
+  names marked as `[[name]]`. Each text belongs to one *slice* (a hard case, described in
+  data/challenge/README.md). *Negative slices* hold texts without names and measure
+  false positives instead of recall.
