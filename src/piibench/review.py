@@ -19,7 +19,7 @@ from pathlib import Path
 
 from piibench.datasets import challenge
 from piibench.predictions import PREDICTIONS, PredictionStore
-from piibench.scoring import TITLE_WORDS
+from piibench.scoring import TITLE_WORDS, evaluate
 
 REVIEW_DIR = challenge.DEFAULT_PATH.parent / "review"
 FIRST = REVIEW_DIR / "challenge_review.xlsx"
@@ -101,26 +101,24 @@ def rule_checks(row: dict) -> list[str]:
 
 def leak_hints(dataset: str, store: PredictionStore = PREDICTIONS) -> dict[str, str]:
     """{text id: 'Name: leaked by k/n'} from the complete single-model runs."""
-    from piibench.scoring import mention_outcomes
-
-    docs = {
-        d.id: d for d in challenge.load(SETS["German" if dataset == "challenge" else "English"])
-    }
-    runs = [
-        (run.preds, run.default_threshold) for run in store.runs(dataset).values() if run.complete
+    docs = challenge.load(SETS["German" if dataset == "challenge" else "English"])
+    evals = [
+        evaluate(docs, run.preds, run.default_threshold)
+        for run in store.runs(dataset).values()
+        if run.complete
     ]
     out = {}
-    for doc_id, d in docs.items():
+    for k, d in enumerate(docs):
         leaked = Counter()
-        for preds, threshold in runs:
-            for i, ok in enumerate(mention_outcomes(d, preds.get(doc_id, []), threshold)):
+        for ev in evals:
+            for i, ok in enumerate(ev.protected[k]):
                 leaked[i] += not ok
         parts = [
-            f"{d.text[g.start : g.end]}: {leaked[i]}/{len(runs)}"
+            f"{d.text[g.start : g.end]}: {leaked[i]}/{len(evals)}"
             for i, g in enumerate(d.gold)
             if leaked[i]
         ]
-        out[doc_id] = "; ".join(parts)
+        out[d.id] = "; ".join(parts)
     return out
 
 

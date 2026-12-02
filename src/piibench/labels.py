@@ -13,11 +13,11 @@ import math
 import tomllib
 from pathlib import Path
 
-from piibench import ensembles, stats
+from piibench import ensembles
 from piibench.datasets import DATASETS
 from piibench.models import CONFIG, ModelConfig
 from piibench.predictions import LABEL_RUNS, PREDICTIONS, RESULTS, PredictionStore
-from piibench.scoring import metrics
+from piibench.scoring import evaluate_run
 
 VARIANTS = CONFIG / "label_variants.toml"
 OUT = RESULTS / "labels"  # report.md and summary.json
@@ -70,9 +70,7 @@ def score(
         run = store.get(f"{model}@{variant}", dataset)
         if run is None or not run.complete:
             continue
-        preds = run.preds
-        counts = stats.per_document_counts([docs[i] for i in preds], preds, threshold)
-        out[variant] = metrics(stats.total(counts))
+        out[variant] = evaluate_run(run, docs, threshold).metrics
     return out
 
 
@@ -143,9 +141,7 @@ def union_check(
     for size in (1, 2):
         for combo in combinations(runs, size):
             u = ensembles.union(" + ".join(combo), [runs[m] for m in combo])
-            m = metrics(
-                stats.total(stats.per_document_counts([docs[i] for i in u.preds], u.preds, 0.0))
-            )
+            m = evaluate_run(u, docs).metrics
             leaks = m["gold_mentions"] - round(m["leak_free_recall"] * m["gold_mentions"])
             rows.append((" + ".join(combo), leaks, m))
     rows.sort(key=lambda r: r[1])

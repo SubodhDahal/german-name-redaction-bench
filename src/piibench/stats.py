@@ -1,16 +1,17 @@
 """Confidence intervals, threshold sweeps and speed statistics.
 
-Everything is computed from saved predictions and per-document `Counts` (scoring.py).
+Everything is computed from per-document `Counts` (scoring.py's `Evaluation`).
 """
 
 from __future__ import annotations
 
 import dataclasses
 import math
+from collections.abc import Sequence
 
 import numpy as np
 
-from piibench.scoring import Counts, count, metrics
+from piibench.scoring import Counts, evaluate, metrics
 from piibench.spans import Document, Span
 
 THRESHOLDS = [0.0] + [round(0.1 + 0.05 * i, 2) for i in range(18)]  # 0.0, 0.1 ... 0.95
@@ -26,20 +27,7 @@ CI_METRICS = (
 )
 
 
-def per_document_counts(
-    docs: list[Document], preds: dict[str, list[Span]], threshold: float
-) -> list[Counts]:
-    return [count(d, preds.get(d.id, []), threshold) for d in docs]
-
-
-def total(counts: list[Counts]) -> Counts:
-    out = Counts()
-    for c in counts:
-        out = out + c
-    return out
-
-
-def bootstrap_ci(counts: list[Counts], seed: int = 0) -> dict[str, tuple[float, float]]:
+def bootstrap_ci(counts: Sequence[Counts], seed: int = 0) -> dict[str, tuple[float, float]]:
     """95% percentile intervals, resampling whole documents with replacement."""
     rng = np.random.default_rng(seed)
     fields = [f.name for f in dataclasses.fields(Counts)]
@@ -58,8 +46,8 @@ def bootstrap_ci(counts: list[Counts], seed: int = 0) -> dict[str, tuple[float, 
 
 
 def paired_bootstrap(
-    a: list[Counts],
-    b: list[Counts],
+    a: Sequence[Counts],
+    b: Sequence[Counts],
     num: str = "protected_mentions",
     den: str = "gold_mentions",
     seed: int = 0,
@@ -105,9 +93,7 @@ def paired_bootstrap(
 
 def sweep(docs: list[Document], preds: dict[str, list[Span]]) -> list[dict[str, float]]:
     """Metrics at every threshold in THRESHOLDS."""
-    return [
-        {"threshold": t} | metrics(total(per_document_counts(docs, preds, t))) for t in THRESHOLDS
-    ]
+    return [{"threshold": t} | evaluate(docs, preds, t).metrics for t in THRESHOLDS]
 
 
 def recall_at_precision(curve: list[dict[str, float]], min_precision: float = 0.9) -> float:

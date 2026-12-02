@@ -5,8 +5,18 @@ import math
 import pytest
 from helpers import doc, pred
 
-from piibench.scoring import count, metrics, person_clusters, score, strip_titles
-from piibench.spans import Span, merge_adjacent
+from piibench.predictions import Run
+from piibench.scoring import (
+    Counts,
+    count,
+    evaluate,
+    evaluate_run,
+    metrics,
+    person_clusters,
+    score,
+    strip_titles,
+)
+from piibench.spans import Document, Span, merge_adjacent
 
 
 def test_perfect_prediction():
@@ -187,3 +197,45 @@ def test_f5_weights_recall_more_than_f2():
     assert m["leak_free_recall"] == 1.0
     assert m["f2"] < m["f5"] < 1.0
     assert m["f5"] == pytest.approx(26 * 0.5 / (25 * 0.5 + 1))
+
+
+# ---------------------------------------------------------------- Evaluation
+
+
+def _tagged(marked, id, tag):
+    d = doc(marked, id=id)
+    return Document(id=d.id, text=d.text, gold=d.gold, tags=(tag,))
+
+
+def test_evaluation_records_which_mentions_are_protected():
+    d = doc("[[Anna Müller]] und [[Ben Koch]] und [[Ute]]")
+    ev = evaluate([d], {"d": pred(d, "Anna Müller", "Ben")}, 0.5)
+    assert ev.protected == ((True, False, False),)
+    assert ev.metrics == score([d], {"d": pred(d, "Anna Müller", "Ben")}, 0.5)
+
+
+def test_evaluation_subset_keeps_the_requested_order_and_by_tag_groups():
+    a = _tagged("Hallo [[Jana]]", "a", "first_name")
+    b = _tagged("Der Koch kommt.", "b", "common_noun_negative")
+    c = _tagged("Herr [[Wolf]] ruft an.", "c", "first_name")
+    ev = evaluate([a, b, c], {"a": pred(a, "Jana"), "b": pred(b, "Koch")}, 0.5)
+
+    assert [d.id for d in ev.subset(["c", "a"]).docs] == ["c", "a"]
+    assert ev.subset(["c", "a"]).protected == ((False,), (True,))
+    groups = ev.by_tag()
+    assert list(groups) == ["common_noun_negative", "first_name"]
+    assert groups["first_name"].metrics["leak_free_recall"] == 0.5
+    assert groups["common_noun_negative"].metrics["fp_spans"] == 1
+    assert ev.total == sum((g.total for g in groups.values()), Counts())
+
+
+def test_evaluate_run_scores_only_the_documents_the_run_covers():
+    a, b = doc("Hallo [[Jana]]", id="a"), doc("Hallo [[Ben]]", id="b")
+    run = Run(
+        model="m", dataset="x", preds={"a": [Span(6, 10, 0.4)]}, default_threshold=0.5,
+        licence=None, environment={}, documents=1, complete=True, meta={},
+    )  # fmt: skip
+    docs = {"a": a, "b": b}
+    assert [d.id for d in evaluate_run(run, docs).docs] == ["a"]
+    assert evaluate_run(run, docs).metrics["leak_free_recall"] == 0.0  # 0.4 < 0.5
+    assert evaluate_run(run, docs, threshold=0.3).metrics["leak_free_recall"] == 1.0

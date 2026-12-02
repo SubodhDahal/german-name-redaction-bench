@@ -9,13 +9,12 @@ from __future__ import annotations
 
 import json
 import math
-from collections import defaultdict
 
 from piibench import ensembles, stats
 from piibench.datasets import DATASETS
 from piibench.predictions import PREDICTIONS, RESULTS, PredictionStore, Run
-from piibench.scoring import mention_outcomes, metrics
-from piibench.spans import Document, Span
+from piibench.scoring import Evaluation, evaluate_run
+from piibench.spans import Span
 
 SPEED = RESULTS / "speed"
 # Datasets whose documents are tagged with a hard-case slice, reported per slice.
@@ -31,28 +30,20 @@ NEGATIVE_SLICES = {
 }
 
 
-def evaluate(docs: list[Document], preds: dict[str, list[Span]], threshold: float) -> dict:
-    counts = stats.per_document_counts(docs, preds, threshold)
-    curve = stats.sweep(docs, preds)
+def result(ev: Evaluation, preds: dict[str, list[Span]]) -> dict:
+    """Headline metrics, confidence intervals and the threshold curve of one run."""
+    curve = stats.sweep(list(ev.docs), preds)
     return {
-        "threshold": threshold,
-        "metrics": metrics(stats.total(counts)),
-        "ci95": stats.bootstrap_ci(counts),
+        "threshold": ev.threshold,
+        "metrics": ev.metrics,
+        "ci95": stats.bootstrap_ci(ev.counts),
         "recall_at_precision_0.9": stats.recall_at_precision(curve, 0.9),
         "curve": curve,
     }
 
 
-def by_slice(docs: list[Document], preds: dict[str, list[Span]], threshold: float) -> dict:
-    groups: dict[str, list[Document]] = defaultdict(list)
-    for d in docs:
-        for tag in d.tags:
-            groups[tag].append(d)
-    return {
-        tag: metrics(stats.total(stats.per_document_counts(ds, preds, threshold)))
-        | {"documents": len(ds)}
-        for tag, ds in sorted(groups.items())
-    }
+def by_slice(ev: Evaluation) -> dict:
+    return {tag: sub.metrics | {"documents": len(sub.docs)} for tag, sub in ev.by_tag().items()}
 
 
 def skipped_note(run: Run) -> str:
@@ -68,9 +59,7 @@ def contaminated(run: Run) -> bool:
     return any(m in trained_on for m in run.members or (run.model,))
 
 
-def paired(
-    docs: dict[str, Document], runs: dict[str, Run], results: dict[str, dict]
-) -> dict | None:
+def paired(runs: dict[str, Run], evals: dict[str, Evaluation]) -> dict | None:
     """Compare every model with the best single model, on the same documents.
 
     The reference is the single model (not an ensemble, not trained on this data) with the
@@ -79,22 +68,18 @@ def paired(
     singles = [m for m, r in runs.items() if not r.members and not contaminated(r)]
     if len(singles) < 2:
         return None
-    ref = max(singles, key=lambda m: results[m]["metrics"]["leak_free_recall"])
-    r = runs[ref]
+    ref = max(singles, key=lambda m: evals[m].metrics["leak_free_recall"])
     rows = {}
     for model, run in runs.items():
         if model == ref or contaminated(run):
             continue
-        ids = [i for i in r.preds if i in run.preds]
-        a = stats.per_document_counts([docs[i] for i in ids], run.preds, run.default_threshold)
-        b = stats.per_document_counts([docs[i] for i in ids], r.preds, r.default_threshold)
+        ids = [i for i in runs[ref].preds if i in run.preds]
+        a, b = evals[model].subset(ids), evals[ref].subset(ids)
         only_model = only_ref = 0
-        for i in ids:
-            mine = mention_outcomes(docs[i], run.preds[i], run.default_threshold)
-            theirs = mention_outcomes(docs[i], r.preds[i], r.default_threshold)
+        for mine, theirs in zip(a.protected, b.protected, strict=True):
             only_model += sum(x and not y for x, y in zip(mine, theirs, strict=True))
             only_ref += sum(y and not x for x, y in zip(mine, theirs, strict=True))
-        rows[model] = stats.paired_bootstrap(a, b) | {
+        rows[model] = stats.paired_bootstrap(a.counts, b.counts) | {
             "only_model": only_model,
             "only_reference": only_ref,
         }
@@ -122,23 +107,23 @@ def collect(
         if not runs:
             continue
         docs = {d.id: d for d in DATASETS[dataset].load()}
-        results = {}
+        results, evals = {}, {}
         for model, run in runs.items():
-            ds = [docs[i] for i in run.preds]
-            result = evaluate(ds, run.preds, run.default_threshold) | {
-                "documents": len(ds),
+            ev = evals[model] = evaluate_run(run, docs)
+            r = result(ev, run.preds) | {
+                "documents": len(ev.docs),
                 "licence": run.licence,
                 "contaminated": contaminated(run),
                 "environment": run.environment,
             }
             if run.members:
-                result["members"] = list(run.members)
+                r["members"] = list(run.members)
             if dataset in SLICED:
-                result["slices"] = by_slice(ds, run.preds, run.default_threshold)
-            results[model] = result
+                r["slices"] = by_slice(ev)
+            results[model] = r
             print(f"scored {model} on {dataset}")
         summary["datasets"][dataset] = results
-        if comparison := paired(docs, runs, results):
+        if comparison := paired(runs, evals):
             summary["paired"][dataset] = comparison
     for path in sorted(SPEED.glob("*.json")):
         summary["speed"].append(json.loads(path.read_text()))

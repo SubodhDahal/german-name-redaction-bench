@@ -7,6 +7,7 @@ from piibench import ensembles, report, stats
 from piibench.datasets import DATASETS, challenge
 from piibench.models import ModelConfig
 from piibench.predictions import PredictionStore, Run
+from piibench.scoring import evaluate
 from piibench.spans import Span
 
 
@@ -23,11 +24,11 @@ def test_recall_at_precision_picks_best_qualifying_threshold():
 def test_bootstrap_ci_contains_point_estimate_and_is_degenerate_when_perfect():
     docs = [doc(f"Hallo [[Name{i}]]", id=str(i)) for i in range(50)]
     preds = {d.id: pred(d, d.text[d.gold[0].start : d.gold[0].end]) for d in docs}
-    ci = stats.bootstrap_ci(stats.per_document_counts(docs, preds, 0.5))
+    ci = stats.bootstrap_ci(evaluate(docs, preds, 0.5).counts)
     assert ci["leak_free_recall"] == (1.0, 1.0)
 
     half = {d.id: preds[d.id] if i % 2 else [] for i, d in enumerate(docs)}
-    lo, hi = stats.bootstrap_ci(stats.per_document_counts(docs, half, 0.5))["leak_free_recall"]
+    lo, hi = stats.bootstrap_ci(evaluate(docs, half, 0.5).counts)["leak_free_recall"]
     assert lo < 0.5 < hi
 
 
@@ -78,7 +79,7 @@ def test_report_slices_english_challenge_set(tmp_path, monkeypatch):
 def _counts(docs, hits):
     """Per-document counts for a model that protects the names of docs in `hits`."""
     preds = {d.id: pred(d, d.text[d.gold[0].start : d.gold[0].end]) for d in docs if d.id in hits}
-    return stats.per_document_counts(docs, preds, 0.5)
+    return evaluate(docs, preds, 0.5).counts
 
 
 def test_paired_bootstrap_identical_models_show_no_difference():

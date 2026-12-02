@@ -1,17 +1,26 @@
 """All metrics of the benchmark. The rules are explained in ANNOTATION.md.
 
-Input to every function here is a list of `(Document, predicted spans)` pairs, where the
-predicted spans are already mapped to person names. Nothing in this module knows about
-models or datasets.
+Input to every function here is documents and their predicted spans, already mapped to
+person names. Nothing in this module knows about models or datasets.
+
+`evaluate()` scores a set of documents once, at one threshold, into an `Evaluation`:
+per-document `Counts` and, for every gold mention, whether it was protected. Totals,
+slices, confidence intervals and paired comparisons are all read from that.
 """
 
 from __future__ import annotations
 
 import math
 import re
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
+from functools import cached_property
+from typing import TYPE_CHECKING
 
 from piibench.spans import Document, Span, merge_adjacent
+
+if TYPE_CHECKING:
+    from piibench.predictions import Run
 
 # Leading words a model may include in a name span that the gold standard leaves out.
 # Stripped from predictions before *strict* matching only (ANNOTATION.md, rule 5).
@@ -187,16 +196,14 @@ class Counts:
         return Counts(**{k: v + getattr(other, k) for k, v in asdict(self).items()})
 
 
-def mention_outcomes(doc: Document, raw_preds: list[Span], threshold: float) -> list[bool]:
-    """For each gold mention (in order): is it protected, i.e. fully masked?"""
-    preds = normalise(raw_preds, doc.text, threshold)
-    return [
-        covered == total
-        for covered, total in (_covered_chars(g, preds, doc.text) for g in doc.gold)
-    ]
-
-
 def count(doc: Document, raw_preds: list[Span], threshold: float) -> Counts:
+    return _score_document(doc, raw_preds, threshold)[0]
+
+
+def _score_document(
+    doc: Document, raw_preds: list[Span], threshold: float
+) -> tuple[Counts, tuple[bool, ...]]:
+    """Counts for one document, and for each gold mention whether it is protected."""
     preds = normalise(raw_preds, doc.text, threshold)
     c = Counts(gold_mentions=len(doc.gold), pred_spans=len(preds), text_chars=len(doc.text))
 
@@ -224,7 +231,7 @@ def count(doc: Document, raw_preds: list[Span], threshold: float) -> Counts:
     stripped = [strip_titles(p, doc.text) for p in preds]
     c.strict_pred = len(preds)
     c.strict_tp = len({(s.start, s.end) for s in stripped if s} & gold)
-    return c
+    return c, tuple(protected)
 
 
 def _ratio(num: int, den: int) -> float:
@@ -263,9 +270,70 @@ def metrics(c: Counts) -> dict[str, float]:
     }
 
 
+@dataclass(frozen=True)
+class Evaluation:
+    """Documents scored at one threshold. All sequences are in the same document order."""
+
+    docs: tuple[Document, ...]
+    threshold: float
+    counts: tuple[Counts, ...]
+    # Per document, per gold mention (in `doc.gold` order): fully masked?
+    protected: tuple[tuple[bool, ...], ...]
+
+    @cached_property
+    def total(self) -> Counts:
+        out = Counts()
+        for c in self.counts:
+            out = out + c
+        return out
+
+    @property
+    def metrics(self) -> dict[str, float]:
+        return metrics(self.total)
+
+    def subset(self, ids: Iterable[str]) -> Evaluation:
+        """The evaluation restricted to documents `ids`, in that order."""
+        index = {d.id: k for k, d in enumerate(self.docs)}
+        keep = [index[i] for i in ids]
+        return Evaluation(
+            docs=tuple(self.docs[k] for k in keep),
+            threshold=self.threshold,
+            counts=tuple(self.counts[k] for k in keep),
+            protected=tuple(self.protected[k] for k in keep),
+        )
+
+    def by_tag(self) -> dict[str, Evaluation]:
+        """One evaluation per document tag (challenge-set slice), sorted by tag."""
+        groups: dict[str, list[str]] = {}
+        for d in self.docs:
+            for tag in d.tags:
+                groups.setdefault(tag, []).append(d.id)
+        return {tag: self.subset(ids) for tag, ids in sorted(groups.items())}
+
+
+def evaluate(
+    docs: Iterable[Document], preds: dict[str, list[Span]], threshold: float
+) -> Evaluation:
+    """Score `docs` at `threshold`. A document missing from `preds` has no predictions."""
+    docs = tuple(docs)
+    scored = [_score_document(d, preds.get(d.id, []), threshold) for d in docs]
+    return Evaluation(
+        docs=docs,
+        threshold=threshold,
+        counts=tuple(c for c, _ in scored),
+        protected=tuple(p for _, p in scored),
+    )
+
+
+def evaluate_run(run: Run, docs: dict[str, Document], threshold: float | None = None) -> Evaluation:
+    """Score the documents a run has predictions for, at its default threshold by default.
+
+    `docs` maps document id to document for the run's dataset.
+    """
+    t = run.default_threshold if threshold is None else threshold
+    return evaluate((docs[i] for i in run.preds), run.preds, t)
+
+
 def score(docs: list[Document], preds: dict[str, list[Span]], threshold: float) -> dict[str, float]:
-    """Score all documents at one threshold. `preds` maps document id to spans."""
-    total = Counts()
-    for doc in docs:
-        total = total + count(doc, preds.get(doc.id, []), threshold)
-    return metrics(total)
+    """Metrics of `docs` at one threshold. `preds` maps document id to spans."""
+    return evaluate(docs, preds, threshold).metrics
