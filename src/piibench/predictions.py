@@ -50,6 +50,8 @@ class Run:
     complete: bool
     # The whole meta file, for anything not covered above ({} if missing).
     meta: dict
+    # Member models if this run is a union ensemble (ensembles.py), else empty.
+    members: tuple[str, ...] = ()
 
 
 class PredictionStore:

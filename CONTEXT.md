@@ -14,3 +14,8 @@ recall, protected mention, overlap precision, …) are defined in ANNOTATION.md.
   on-disk format (`<root>/<model>/<dataset>.jsonl` + `.meta.json`) and decides whether
   a run is complete. Benchmark runs live under `results/predictions/`; the dev-split
   runs of the label selection live under `results/labels/predictions/`.
+
+**Union ensemble**
+: A run built from other runs (`src/piibench/ensembles.py`, config/ensembles.toml): a
+  span is masked if any member flags it, each member at its own default threshold. It
+  is scored like any other run, at threshold 0.0, on the documents all members share.

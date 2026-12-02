@@ -3,10 +3,10 @@ import math
 import pytest
 from helpers import doc, pred
 
-from piibench import report, stats
+from piibench import ensembles, report, stats
 from piibench.datasets import DATASETS, challenge
 from piibench.models import ModelConfig
-from piibench.predictions import PredictionStore
+from piibench.predictions import PredictionStore, Run
 from piibench.spans import Span
 
 
@@ -106,11 +106,32 @@ def test_paired_bootstrap_needs_the_same_documents():
         stats.paired_bootstrap(_counts(docs, set()), _counts(docs[:3], set()))
 
 
+def _run(model, preds, threshold, dataset="challenge", licence="test"):
+    return Run(
+        model=model, dataset=dataset, preds=preds, default_threshold=threshold,
+        licence=licence, environment={}, documents=len(preds), complete=True, meta={},
+    )  # fmt: skip
+
+
 def test_union_applies_each_members_threshold_and_keeps_shared_documents():
-    a = {"1": [Span(0, 4, 0.6), Span(10, 14, 0.3)], "2": [Span(0, 3, 0.9)]}
-    b = {"1": [Span(20, 24, 1.0)], "3": [Span(0, 2, 1.0)]}
-    u = report.union_predictions([(a, 0.5), (b, 0.0)])
-    assert u == {"1": [Span(0, 4, 1.0), Span(20, 24, 1.0)]}
+    a = _run("a", {"1": [Span(0, 4, 0.6), Span(10, 14, 0.3)], "2": [Span(0, 3, 0.9)]}, 0.5)
+    b = _run("b", {"1": [Span(20, 24, 1.0)], "3": [Span(0, 2, 1.0)]}, 0.0, licence="MIT")
+    u = ensembles.union("a+b", [a, b])
+    assert u.preds == {"1": [Span(0, 4, 1.0), Span(20, 24, 1.0)]}
+    assert (u.default_threshold, u.members, u.licence) == (0.0, ("a", "b"), "test + MIT")
+    assert u.complete and u.documents == 1
+
+
+def test_union_of_runs_on_different_datasets_is_refused():
+    with pytest.raises(ValueError, match="different datasets"):
+        ensembles.union("x", [_run("a", {}, 0.5), _run("b", {}, 0.5, dataset="syntriq")])
+
+
+def test_union_is_contaminated_if_any_member_is():
+    clean = _run("gliner-multi-pii-v1", {}, 0.5, dataset="ai4privacy")
+    trained = _run("piiranha-v1", {}, 0.0, dataset="ai4privacy")
+    assert not report.contaminated(clean)
+    assert report.contaminated(ensembles.union("u", [clean, trained]))
 
 
 def test_ensemble_speed_adds_time_per_character():
@@ -119,7 +140,7 @@ def test_ensemble_speed_adds_time_per_character():
         {"model": "b", "device": "cpu", "hardware": "x", "chars_per_second": 300.0},
         {"model": "a", "device": "cuda:0", "hardware": "y", "chars_per_second": 1.0},
     ]
-    out = report.ensemble_speed(speed, {"a+b": ["a", "b"]})
+    out = ensembles.speed(speed, {"a+b": ["a", "b"]})
     assert len(out) == 1  # b has no GPU run
     assert out[0]["chars_per_second"] == pytest.approx(75.0)
 
@@ -138,9 +159,6 @@ def test_report_scores_union_and_paired_comparison(tmp_path, monkeypatch):
     """Two models that each miss different names: the union misses none."""
     monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     store = PredictionStore(tmp_path / "predictions")
-    ensembles = tmp_path / "ensembles.toml"
-    ensembles.write_text('[both]\nmembers = ["left", "right"]\n')
-    monkeypatch.setattr(report, "ENSEMBLES", ensembles)
     docs = [d for d in challenge.load() if d.gold]
 
     def gold(d, keep):
@@ -149,7 +167,7 @@ def test_report_scores_union_and_paired_comparison(tmp_path, monkeypatch):
     _write_run(store, "left", "challenge", docs, lambda d: gold(d, lambda k: k == 0))
     _write_run(store, "right", "challenge", docs, lambda d: gold(d, lambda k: k > 0))
 
-    summary = report.collect(store)
+    summary = report.collect(store, {"both": ["left", "right"]})
     results = summary["datasets"]["challenge"]
     assert results["both"]["metrics"]["leak_free_recall"] == 1.0
     assert results["both"]["members"] == ["left", "right"]

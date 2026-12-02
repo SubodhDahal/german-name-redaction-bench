@@ -9,19 +9,15 @@ from __future__ import annotations
 
 import json
 import math
-import tomllib
 from collections import defaultdict
-from pathlib import Path
 
-from piibench import stats
+from piibench import ensembles, stats
 from piibench.datasets import DATASETS
-from piibench.models import CONFIG
 from piibench.predictions import PREDICTIONS, RESULTS, PredictionStore, Run
 from piibench.scoring import mention_outcomes, metrics
 from piibench.spans import Document, Span
 
 SPEED = RESULTS / "speed"
-ENSEMBLES = CONFIG / "ensembles.toml"
 # Datasets whose documents are tagged with a hard-case slice, reported per slice.
 SLICED = {"challenge", "challenge-en"}
 # Datasets used only to choose settings (`piibench labels`), never reported as results.
@@ -59,28 +55,6 @@ def by_slice(docs: list[Document], preds: dict[str, list[Span]], threshold: floa
     }
 
 
-def load_ensembles(path: Path | None = None) -> dict[str, list[str]]:
-    path = path or ENSEMBLES
-    if not path.exists():
-        return {}
-    return {name: e["members"] for name, e in tomllib.loads(path.read_text()).items()}
-
-
-def union_predictions(
-    members: list[tuple[dict[str, list[Span]], float]],
-) -> dict[str, list[Span]]:
-    """Union of member predictions, each filtered at its own threshold.
-
-    Only documents every member has predictions for are kept. Spans get score 1.0, so the
-    union is scored at threshold 0.0 and has no threshold curve of its own.
-    """
-    ids = set.intersection(*(set(preds) for preds, _ in members))
-    return {
-        i: [Span(s.start, s.end, 1.0) for preds, t in members for s in preds[i] if s.score >= t]
-        for i in sorted(ids)
-    }
-
-
 def skipped_note(run: Run) -> str:
     """'model (n/m documents)' for an incomplete run."""
     if run.documents is None:
@@ -88,58 +62,36 @@ def skipped_note(run: Run) -> str:
     return f"{run.model} ({len(run.preds)}/{run.documents} documents)"
 
 
-def _runs(saved: dict[str, Run], dataset: str) -> dict[str, dict]:
-    """Settings and predictions per complete run on one dataset, plus ensembles."""
-    runs = {}
-    for name, run in saved.items():
-        if not run.complete:
-            continue
-        runs[name] = {
-            "preds": run.preds,
-            "threshold": run.default_threshold,
-            "licence": run.licence,
-            "environment": run.environment,
-            "contaminated": name in DATASETS[dataset].contaminated_for,
-        }
-    for name, members in load_ensembles().items():
-        if not all(m in runs for m in members):
-            continue
-        runs[name] = {
-            "preds": union_predictions([(runs[m]["preds"], runs[m]["threshold"]) for m in members]),
-            "threshold": 0.0,
-            "licence": " + ".join(runs[m]["licence"] for m in members),
-            "environment": {},
-            "contaminated": any(runs[m]["contaminated"] for m in members),
-            "members": members,
-        }
-    return runs
+def contaminated(run: Run) -> bool:
+    """Was the model (or any member of a union) trained on the run's dataset?"""
+    trained_on = DATASETS[run.dataset].contaminated_for
+    return any(m in trained_on for m in run.members or (run.model,))
 
 
 def paired(
-    docs: dict[str, Document], runs: dict[str, dict], results: dict[str, dict]
+    docs: dict[str, Document], runs: dict[str, Run], results: dict[str, dict]
 ) -> dict | None:
     """Compare every model with the best single model, on the same documents.
 
     The reference is the single model (not an ensemble, not trained on this data) with the
     highest leak-free recall. Contaminated models are left out of the comparison.
     """
-    singles = [m for m, r in runs.items() if "members" not in r and not r["contaminated"]]
+    singles = [m for m, r in runs.items() if not r.members and not contaminated(r)]
     if len(singles) < 2:
         return None
     ref = max(singles, key=lambda m: results[m]["metrics"]["leak_free_recall"])
+    r = runs[ref]
     rows = {}
     for model, run in runs.items():
-        if model == ref or run["contaminated"]:
+        if model == ref or contaminated(run):
             continue
-        ids = [i for i in runs[ref]["preds"] if i in run["preds"]]
-        a = stats.per_document_counts([docs[i] for i in ids], run["preds"], run["threshold"])
-        b = stats.per_document_counts(
-            [docs[i] for i in ids], runs[ref]["preds"], runs[ref]["threshold"]
-        )
+        ids = [i for i in r.preds if i in run.preds]
+        a = stats.per_document_counts([docs[i] for i in ids], run.preds, run.default_threshold)
+        b = stats.per_document_counts([docs[i] for i in ids], r.preds, r.default_threshold)
         only_model = only_ref = 0
         for i in ids:
-            mine = mention_outcomes(docs[i], run["preds"][i], run["threshold"])
-            theirs = mention_outcomes(docs[i], runs[ref]["preds"][i], runs[ref]["threshold"])
+            mine = mention_outcomes(docs[i], run.preds[i], run.default_threshold)
+            theirs = mention_outcomes(docs[i], r.preds[i], r.default_threshold)
             only_model += sum(x and not y for x, y in zip(mine, theirs, strict=True))
             only_ref += sum(y and not x for x, y in zip(mine, theirs, strict=True))
         rows[model] = stats.paired_bootstrap(a, b) | {
@@ -149,28 +101,14 @@ def paired(
     return {"reference": ref, "rows": rows}
 
 
-def ensemble_speed(speed: list[dict], ensembles: dict[str, list[str]] | None = None) -> list[dict]:
-    """Speed of each ensemble from its members' runs on the same device, run in sequence.
+def collect(
+    store: PredictionStore = PREDICTIONS, ensemble_defs: dict[str, list[str]] | None = None
+) -> dict:
+    """Score every complete run (and every union of them) on every reported dataset.
 
-    Seconds per character add up, so characters per second combine harmonically.
-    Per-document percentiles do not add up, so they are left out.
+    `ensemble_defs` defaults to config/ensembles.toml.
     """
-    by_key = {(s["model"], s["device"]): s for s in speed}
-    out = []
-    for name, members in (load_ensembles() if ensembles is None else ensembles).items():
-        for device in sorted({s["device"] for s in speed}):
-            parts = [by_key.get((m, device)) for m in members]
-            if not all(parts):
-                continue
-            out.append({
-                "model": name, "device": device, "hardware": parts[0]["hardware"],
-                "chars_per_second": 1 / sum(1 / p["chars_per_second"] for p in parts),
-                "p50_ms": math.nan, "p95_ms": math.nan, "derived": True,
-            })  # fmt: skip
-    return out
-
-
-def collect(store: PredictionStore = PREDICTIONS) -> dict:
+    ensemble_defs = ensembles.load() if ensemble_defs is None else ensemble_defs
     summary: dict = {"datasets": {}, "paired": {}, "skipped": {}, "speed": []}
     for dataset in store.datasets():
         if dataset in SELECTION_ONLY:
@@ -179,24 +117,24 @@ def collect(store: PredictionStore = PREDICTIONS) -> dict:
         if skipped := [skipped_note(r) for r in saved.values() if not r.complete]:
             summary["skipped"][dataset] = skipped
             print(f"skipped on {dataset}, incomplete run: {', '.join(skipped)}")
-        runs = _runs(saved, dataset)
+        runs = {name: run for name, run in saved.items() if run.complete}
+        runs |= ensembles.unions(runs, ensemble_defs)
         if not runs:
             continue
         docs = {d.id: d for d in DATASETS[dataset].load()}
         results = {}
         for model, run in runs.items():
-            preds = run["preds"]
-            ds = [docs[i] for i in preds]
-            result = evaluate(ds, preds, run["threshold"]) | {
+            ds = [docs[i] for i in run.preds]
+            result = evaluate(ds, run.preds, run.default_threshold) | {
                 "documents": len(ds),
-                "licence": run["licence"],
-                "contaminated": run["contaminated"],
-                "environment": run["environment"],
+                "licence": run.licence,
+                "contaminated": contaminated(run),
+                "environment": run.environment,
             }
-            if "members" in run:
-                result["members"] = run["members"]
+            if run.members:
+                result["members"] = list(run.members)
             if dataset in SLICED:
-                result["slices"] = by_slice(ds, preds, run["threshold"])
+                result["slices"] = by_slice(ds, run.preds, run.default_threshold)
             results[model] = result
             print(f"scored {model} on {dataset}")
         summary["datasets"][dataset] = results
@@ -204,7 +142,7 @@ def collect(store: PredictionStore = PREDICTIONS) -> dict:
             summary["paired"][dataset] = comparison
     for path in sorted(SPEED.glob("*.json")):
         summary["speed"].append(json.loads(path.read_text()))
-    summary["speed"] += ensemble_speed(summary["speed"])
+    summary["speed"] += ensembles.speed(summary["speed"], ensemble_defs)
     return summary
 
 

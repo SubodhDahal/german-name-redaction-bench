@@ -13,7 +13,7 @@ import math
 import tomllib
 from pathlib import Path
 
-from piibench import stats
+from piibench import ensembles, stats
 from piibench.datasets import DATASETS
 from piibench.models import CONFIG, ModelConfig
 from piibench.predictions import LABEL_RUNS, PREDICTIONS, RESULTS, PredictionStore
@@ -127,8 +127,6 @@ def union_check(
     """
     from itertools import combinations
 
-    from piibench.report import union_predictions
-
     docs = {d.id: d for d in DATASETS[dataset].load()}
     runs, skipped = {}, []
     for name in UNION_CANDIDATES:
@@ -140,13 +138,13 @@ def union_check(
         if not run.complete or set(run.preds) != set(docs):
             skipped.append(f"{name} ({len(run.preds)}/{len(docs)} documents)")
             continue
-        runs[name] = (run.preds, models[name].default_threshold)
+        runs[name] = run
     rows = []
     for size in (1, 2):
         for combo in combinations(runs, size):
-            preds = union_predictions([runs[m] for m in combo])
+            u = ensembles.union(" + ".join(combo), [runs[m] for m in combo])
             m = metrics(
-                stats.total(stats.per_document_counts([docs[i] for i in preds], preds, 0.0))
+                stats.total(stats.per_document_counts([docs[i] for i in u.preds], u.preds, 0.0))
             )
             leaks = m["gold_mentions"] - round(m["leak_free_recall"] * m["gold_mentions"])
             rows.append((" + ".join(combo), leaks, m))
