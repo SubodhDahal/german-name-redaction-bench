@@ -406,6 +406,14 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a2/55/8f8cab2afd404cf578136ef2cc5dfb50baa1761b68c9da1fb1e4eed343c9/docopt-0.6.2.tar.gz", hash = "sha256:49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491", size = 25901, upload-time = "2014-06-16T11:18:57.406Z" }
 
 [[package]]
+name = "en-core-web-lg"
+version = "3.8.0"
+source = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl" }
+wheels = [
+    { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl", hash = "sha256:293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63" },
+]
+
+[[package]]
 name = "filelock"
 version = "4.3.2"
 source = { registry = "https://pypi.org/simple" }
@@ -518,6 +526,7 @@ dependencies = [
 all = [
     { name = "accelerate" },
     { name = "de-core-news-lg" },
+    { name = "en-core-web-lg" },
     { name = "gliner" },
     { name = "gliner2", extra = ["local"], marker = "extra == 'extra-27-german-name-redaction-bench-all' or extra != 'extra-27-german-name-redaction-bench-flair' or extra == 'extra-27-german-name-redaction-bench-hf'" },
     { name = "protobuf" },
@@ -545,6 +554,7 @@ hf = [
 ]
 spacy = [
     { name = "de-core-news-lg" },
+    { name = "en-core-web-lg" },
     { name = "spacy" },
 ]
 
@@ -559,6 +569,7 @@ dev = [
 requires-dist = [
     { name = "accelerate", marker = "extra == 'hf'", specifier = ">=1.0" },
     { name = "de-core-news-lg", marker = "extra == 'spacy'", url = "https://github.com/explosion/spacy-models/releases/download/de_core_news_lg-3.8.0/de_core_news_lg-3.8.0-py3-none-any.whl" },
+    { name = "en-core-web-lg", marker = "extra == 'spacy'", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl" },
     { name = "flair", marker = "extra == 'flair'", specifier = ">=0.15" },
     { name = "german-name-redaction-bench", extras = ["hf", "gliner", "gliner2", "spacy"], marker = "extra == 'all'" },
     { name = "gliner", marker = "extra == 'gliner'", specifier = ">=0.2.20" },

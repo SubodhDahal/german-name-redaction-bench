@@ -20,6 +20,7 @@ flair = ["torch>=2.5", "flair>=0.15"]
 spacy = [
     "spacy>=3.8",
     "de-core-news-lg @ https://github.com/explosion/spacy-models/releases/download/de_core_news_lg-3.8.0/de_core_news_lg-3.8.0-py3-none-any.whl",
+    "en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl",
 ]
 # Flair needs transformers<5, the OpenAI Privacy Filter architecture needs transformers>=5.
 # They cannot share one environment, so Flair is run separately (see README).

@@ -1,4 +1,4 @@
-"""Adapter for spaCy pipelines. Used for: de_core_news_lg.
+"""Adapter for spaCy pipelines. Used for: de_core_news_lg, en_core_web_lg.
 
 spaCy's NER gives no confidence scores, so every span gets 1.0 and the threshold sweep
 is flat for this model. It runs on CPU regardless of `device`.

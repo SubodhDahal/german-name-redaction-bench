@@ -81,3 +81,24 @@ licence = "MIT"
 max_chars = 0
 default_threshold = 0.0
 extra = "spacy"
+
+# English baselines, for the English challenge set (challenge-en): is a stock English NER
+# model enough for German names in English text?
+
+[flair-ner-english-large]
+adapter = "flair_tagger"
+hf_id = "flair/ner-english-large"
+revision = "b56ed2e5a2919cac217acb3e56dd035bea47a37e"
+licence = "MIT (Flair); model card states no licence"
+max_chars = 1000
+default_threshold = 0.0
+extra = "flair"
+
+[spacy-en-core-web-lg]
+adapter = "spacy_ner"
+hf_id = "en_core_web_lg"   # spaCy package; version pinned in pyproject.toml (3.8.0)
+revision = "3.8.0"
+licence = "MIT"
+max_chars = 0
+default_threshold = 0.0
+extra = "spacy"

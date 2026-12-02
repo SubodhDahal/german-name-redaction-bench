@@ -1,4 +1,4 @@
-"""Adapter for Flair sequence taggers. Used for: flair/ner-german-large.
+"""Adapter for Flair sequence taggers. Used for: flair/ner-german-large, flair/ner-english-large.
 
 Needs its own environment (`uv run --extra flair ...`) because Flair requires
 transformers<5. The model file is downloaded at the pinned revision.

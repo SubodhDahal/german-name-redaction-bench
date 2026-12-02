@@ -41,3 +41,9 @@ person_labels = ["PER"]
 
 [spacy-de-core-news-lg]
 person_labels = ["PER"]
+
+[flair-ner-english-large]
+person_labels = ["PER"]
+
+[spacy-en-core-web-lg]
+person_labels = ["PERSON"]
