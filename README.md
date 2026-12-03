@@ -139,7 +139,8 @@ uv run --extra flair piibench run --models flair-ner-english-large --datasets ch
 uv run --extra flair piibench speed --models flair-ner-german-large --device auto
 unset UV_PROJECT_ENVIRONMENT
 
-# Speed is measured separately from quality, on GPU and on CPU.
+# Speed is measured separately from quality, on GPU and on CPU. `all` includes the
+# staff-list matcher (`--models directory`), which always runs on CPU.
 uv run --extra all piibench speed --device auto
 uv run --extra all piibench speed --device cpu
 

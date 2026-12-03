@@ -142,3 +142,17 @@ def test_report_adds_directory_rows_and_cost_table(tmp_path, monkeypatch):
 def test_cost_table_marks_unreachable_targets():
     r = {"metrics": {"leak_free_recall": 0.9}, "at_recall": {"0.99": None}}
     assert "| m | – |" in "\n".join(report._cost_table({"m": r}))
+
+
+def test_speed_times_the_directory_matcher_on_cpu(tmp_path, monkeypatch):
+    import json
+
+    from piibench import cli
+    from piibench.datasets import challenge
+
+    monkeypatch.setattr(cli, "RESULTS", tmp_path)
+    docs = challenge.load()
+    cli._time_directory(docs, docs[:20], "challenge")
+    result = json.loads((tmp_path / "speed" / "directory-100-cpu.json").read_text())
+    assert (result["model"], result["device"], result["documents"]) == ("directory-100", "cpu", 20)
+    assert result["chars_per_second"] > 0

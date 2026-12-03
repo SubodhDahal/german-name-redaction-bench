@@ -47,7 +47,11 @@ def main() -> None:
     p.add_argument("--limit", type=int, help="fixed random subset of N documents per dataset")
 
     p = sub.add_parser("speed", help="measure throughput on one dataset")
-    p.add_argument("--models", default="all")
+    p.add_argument(
+        "--models",
+        default="all",
+        help="model names, or `directory` for the staff-list matcher (included in `all`)",
+    )
     p.add_argument("--dataset", default="syntriq")
     p.add_argument("--device", default="auto")
     p.add_argument("--limit", type=int, default=200)
@@ -122,21 +126,45 @@ def choose_labels(args: argparse.Namespace) -> None:
 
 def measure_speed(args: argparse.Namespace) -> None:
     device = resolve_device(args.device)
-    docs = sample(DATASETS[args.dataset].load(), args.limit)
+    all_docs = DATASETS[args.dataset].load()
+    docs = sample(all_docs, args.limit)
     configs = load_configs()
-    hardware = hardware_name(device)
-    for name in _models(args.models):
-        predict = build(configs[name], device)
-        for d in docs[:5]:  # warm-up
-            predict(d.text)
-        seconds = []
-        for d in docs:
-            start = time.perf_counter()
-            predict(d.text)
-            seconds.append(time.perf_counter() - start)
-        result = {"model": name, "device": device, "hardware": hardware, "dataset": args.dataset,
-                  "documents": len(docs)} | speed(seconds, [len(d.text) for d in docs])  # fmt: skip
-        out = RESULTS / "speed" / f"{name}-{device}.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(result, indent=2) + "\n")
-        print(f"{name} on {device}: {result['chars_per_second']:,.0f} chars/s")
+    names = args.models.split(",")
+    with_directory = "directory" in names or args.models == "all"
+    models = [n for n in names if n != "directory"]
+    for name in _models(",".join(models)) if models else []:
+        _time(name, build(configs[name], device), docs, device, args.dataset)
+    if with_directory:
+        _time_directory(all_docs, docs, args.dataset)
+
+
+def _time_directory(all_docs: list, docs: list, dataset: str) -> None:
+    """The staff-list matcher (directory.py), on CPU, with the largest configured directory.
+
+    The directory is built from the whole dataset, so its size matches the quality runs.
+    Building it is a one-off and not timed.
+    """
+    from piibench import directory
+
+    settings = directory.load()
+    coverage = max(settings.coverages) if settings else 1.0
+    seed = settings.seed if settings else 0
+    match = directory.Matcher(directory.sample(directory.entries(all_docs), coverage, seed))
+    _time(directory.name(coverage), match, docs, "cpu", dataset)
+
+
+def _time(name: str, predict, docs: list, device: str, dataset: str) -> None:
+    for d in docs[:5]:  # warm-up
+        predict(d.text)
+    seconds = []
+    for d in docs:
+        start = time.perf_counter()
+        predict(d.text)
+        seconds.append(time.perf_counter() - start)
+    result = {"model": name, "device": device, "hardware": hardware_name(device),
+              "dataset": dataset, "documents": len(docs)} | speed(
+        seconds, [len(d.text) for d in docs])  # fmt: skip
+    out = RESULTS / "speed" / f"{name}-{device}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2) + "\n")
+    print(f"{name} on {device}: {result['chars_per_second']:,.0f} chars/s")
