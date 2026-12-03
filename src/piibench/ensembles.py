@@ -57,6 +57,7 @@ def union(name: str, members: list[Run]) -> Run:
         complete=all(m.complete for m in members),
         meta={},
         members=tuple(m.model for m in members),
+        simulated=any(m.simulated for m in members),
     )
 
 

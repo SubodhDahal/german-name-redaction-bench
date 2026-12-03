@@ -52,6 +52,8 @@ class Run:
     meta: dict
     # Member models if this run is a union ensemble (ensembles.py), else empty.
     members: tuple[str, ...] = ()
+    # Derived from the gold data, not a model (directory.py): never a paired reference.
+    simulated: bool = False
 
 
 class PredictionStore:

@@ -102,6 +102,27 @@ def recall_at_precision(curve: list[dict[str, float]], min_precision: float = 0.
     return max(ok) if ok else math.nan
 
 
+# Recall targets for the cost table: what does it take to leak at most 5, 2 or 1 in 100?
+RECALL_TARGETS = (0.95, 0.98, 0.99)
+
+
+def cost_at_recall(curve: list[dict[str, float]], target: float) -> dict[str, float] | None:
+    """The cheapest threshold that reaches `target` leak-free recall, or None if none does.
+
+    Cheapest means the highest overlap precision, then the least over-redaction. The
+    threshold is chosen on the scored data itself, so this is a best case.
+    """
+    ok = [
+        p for p in curve
+        if p["leak_free_recall"] >= target and not math.isnan(p["overlap_precision"])
+    ]  # fmt: skip
+    if not ok:
+        return None
+    best = max(ok, key=lambda p: (p["overlap_precision"], -p["fp_chars_per_1k"]))
+    keys = ("threshold", "leak_free_recall", "overlap_precision", "fp_chars_per_1k")
+    return {k: best[k] for k in keys}
+
+
 def speed(seconds: list[float], chars: list[int]) -> dict[str, float]:
     s = np.array(seconds)
     return {

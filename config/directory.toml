@@ -1,0 +1,19 @@
+# A simulated company directory (src/piibench/directory.py): a dictionary matcher that
+# masks every name the company already knows, built from the gold names of each dataset.
+#
+# coverages  share of the dataset's people in the directory. The rest stand for customers
+#            and other outsiders. Each smaller directory is a subset of the larger ones.
+# seed       fixes which people are in the directory
+# bases      runs or unions (config/ensembles.toml) the directory is added to, each scored
+#            alone and as a union with the directory at every coverage
+#
+# Fixed before the first run and not tuned: 50% and 80% are guesses at how many of the
+# names in a company's notes belong to colleagues, 100% is the upper bound.
+
+coverages = [0.5, 0.8, 1.0]
+seed = 0
+bases = [
+    "fastino-gliner2-pii-multi",
+    "union-gliner2-nvidia",
+    "union-flair-de-gliner-multi",
+]

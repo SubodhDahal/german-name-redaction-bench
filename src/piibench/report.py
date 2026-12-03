@@ -10,11 +10,11 @@ from __future__ import annotations
 import json
 import math
 
-from piibench import ensembles, stats
+from piibench import directory, ensembles, stats
 from piibench.datasets import DATASETS, challenge
 from piibench.predictions import PREDICTIONS, RESULTS, PredictionStore, Run
 from piibench.scoring import Evaluation, evaluate_run
-from piibench.spans import Span
+from piibench.spans import Document, Span
 
 SPEED = RESULTS / "speed"
 # Datasets whose documents are tagged with a hard-case slice, reported per slice.
@@ -31,6 +31,7 @@ def result(ev: Evaluation, preds: dict[str, list[Span]]) -> dict:
         "metrics": ev.metrics,
         "ci95": stats.bootstrap_ci(ev.counts),
         "recall_at_precision_0.9": stats.recall_at_precision(curve, 0.9),
+        "at_recall": {str(t): stats.cost_at_recall(curve, t) for t in stats.RECALL_TARGETS},
         "curve": curve,
     }
 
@@ -58,7 +59,9 @@ def paired(runs: dict[str, Run], evals: dict[str, Evaluation]) -> dict | None:
     The reference is the single model (not an ensemble, not trained on this data) with the
     highest leak-free recall. Contaminated models are left out of the comparison.
     """
-    singles = [m for m, r in runs.items() if not r.members and not contaminated(r)]
+    singles = [
+        m for m, r in runs.items() if not r.members and not r.simulated and not contaminated(r)
+    ]
     if len(singles) < 2:
         return None
     ref = max(singles, key=lambda m: evals[m].metrics["leak_free_recall"])
@@ -79,15 +82,84 @@ def paired(runs: dict[str, Run], evals: dict[str, Evaluation]) -> dict | None:
     return {"reference": ref, "rows": rows}
 
 
+def directory_section(
+    dataset: str,
+    docs: dict[str, Document],
+    runs: dict[str, Run],
+    evals: dict[str, Evaluation],
+    settings: directory.Settings,
+) -> dict:
+    """The simulated company directory alone and added to each base (directory.py).
+
+    The directory is built from the documents every complete model run shares, so its
+    rows cover the same documents as the bases.
+    """
+    model_runs = [r for r in runs.values() if not r.members and not r.simulated]
+    ids = set.intersection(*(set(r.preds) for r in model_runs)) if model_runs else set(docs)
+    shared = [docs[i] for i in sorted(ids)]
+    sims = {c: directory.run(dataset, shared, c, settings.seed) for c in settings.coverages}
+    rows = []
+
+    def add(base: str | None, coverage: float, ev: Evaluation) -> None:
+        total = ev.total
+        known = set(sims[coverage].meta["directory"]) if coverage else set()
+        row = {
+            "base": base,
+            "coverage": coverage,
+            "documents": len(ev.docs),
+            "leaked": total.gold_mentions - total.protected_mentions,
+        } | {k: ev.metrics[k] for k in ("leak_free_recall", "overlap_precision",
+                                        "fp_chars_per_1k", "fp_spans")}  # fmt: skip
+        # Names of people outside the directory, which it can only protect by accident
+        # (a shared first name or surname).
+        outside = leaked_outside = 0
+        for d, protected in zip(ev.docs, ev.protected, strict=True):
+            for entry, ok in zip(directory.mention_entries(d), protected, strict=True):
+                if entry not in known:
+                    outside += 1
+                    leaked_outside += not ok
+        row |= {"outside": outside, "leaked_outside": leaked_outside}
+        if dataset in SLICED:
+            row["negative_fp_spans"] = sum(
+                sub.metrics["fp_spans"]
+                for tag, sub in ev.by_tag().items()
+                if tag in challenge.NEGATIVE_SLICES
+            )
+        rows.append(row)
+
+    for coverage, sim in sims.items():
+        add(None, coverage, evaluate_run(sim, docs))
+    for base in settings.bases:
+        if base not in runs:
+            continue
+        add(base, 0.0, evals[base])
+        for coverage, sim in sims.items():
+            u = ensembles.union(f"{base}+{sim.model}", [runs[base], sim])
+            add(base, coverage, evaluate_run(u, docs))
+    first = next(iter(sims.values())).meta
+    return {
+        "people": {directory.name(c): s.meta["entries"] for c, s in sims.items()},
+        "tokens": {directory.name(c): s.meta["tokens"] for c, s in sims.items()},
+        "all_people": first["all_entries"],
+        "all_tokens": first["all_tokens"],
+        "rows": rows,
+    }
+
+
 def collect(
-    store: PredictionStore = PREDICTIONS, ensemble_defs: dict[str, list[str]] | None = None
+    store: PredictionStore = PREDICTIONS,
+    ensemble_defs: dict[str, list[str]] | None = None,
+    directory_settings: directory.Settings | None = None,
 ) -> dict:
     """Score every complete run (and every union of them) on every reported dataset.
 
-    `ensemble_defs` defaults to config/ensembles.toml.
+    `ensemble_defs` defaults to config/ensembles.toml, `directory_settings` to
+    config/directory.toml.
     """
     ensemble_defs = ensembles.load() if ensemble_defs is None else ensemble_defs
-    summary: dict = {"datasets": {}, "paired": {}, "skipped": {}, "speed": []}
+    if directory_settings is None:
+        directory_settings = directory.load()
+    summary: dict = {"datasets": {}, "paired": {}, "skipped": {}, "speed": [], "directory": {}}
     for dataset in store.datasets():
         if dataset in SELECTION_ONLY:
             continue
@@ -118,6 +190,10 @@ def collect(
         summary["datasets"][dataset] = results
         if comparison := paired(runs, evals):
             summary["paired"][dataset] = comparison
+        if directory_settings and directory_settings.coverages:
+            summary["directory"][dataset] = directory_section(
+                dataset, docs, runs, evals, directory_settings
+            )
     for path in sorted(SPEED.glob("*.json")):
         summary["speed"].append(json.loads(path.read_text()))
     summary["speed"] += ensembles.speed(summary["speed"], ensemble_defs)
@@ -196,8 +272,11 @@ def markdown(summary: dict) -> str:
             ),
             "",
         ]
+        out += _cost_table(models)
         if dataset in summary.get("paired", {}):
             out += _paired_table(summary["paired"][dataset])
+        if dataset in summary.get("directory", {}):
+            out += _directory_table(summary["directory"][dataset])
         if dataset in SLICED:
             out += _slice_tables(models)
     if summary["speed"]:
@@ -224,6 +303,73 @@ def markdown(summary: dict) -> str:
             "",
         ]
     return "\n".join(out)
+
+
+def _cost_table(models: dict) -> list[str]:
+    targets = list(next(iter(models.values()))["at_recall"])
+    out = [
+        "### Cost of a recall target",
+        "",
+        "For each target, the threshold that reaches it with the highest overlap precision:",
+        "precision / over-redaction per 1,000 characters, and the threshold. The threshold is",
+        "chosen on this data, so this is a best case. – means no threshold reaches the target.",
+        "Unions and models without scores have one operating point.",
+        "",
+        "| Model | " + " | ".join(f"Leak-free recall ≥ {_pct(float(t))}" for t in targets) + " |",
+        "|---" * (len(targets) + 1) + "|",
+    ]
+    ranked = sorted(models.items(), key=lambda kv: -kv[1]["metrics"]["leak_free_recall"])
+    for model, r in ranked:
+        cells = []
+        for t in targets:
+            c = r["at_recall"][t]
+            if c is None:
+                cells.append("–")
+                continue
+            at = "" if "members" in r else f" @ {c['threshold']}"
+            cells.append(f"{_pct(c['overlap_precision'])} / {c['fp_chars_per_1k']:.1f}{at}")
+        kind = " (union)" if "members" in r else ""
+        out.append(f"| {model}{kind} | " + " | ".join(cells) + " |")
+    out.append("")
+    return out
+
+
+def _directory_table(section: dict) -> list[str]:
+    rows = section["rows"]
+    negative = "negative_fp_spans" in rows[0]
+    out = [
+        "### Simulated company directory",
+        "",
+        "A dictionary matcher masks every name in a simulated directory of known people",
+        f"(src/piibench/directory.py), built from this dataset's {section['all_people']} people,",
+        f"who share {section['all_tokens']} distinct name tokens. Coverage is the share of",
+        "people in the directory; the rest stand for outsiders. The directory is derived from",
+        "the gold names, so it is a best case for the names it holds. It matches single",
+        "tokens, so it also protects outsiders who share a first name or surname with someone",
+        "it knows: the outsider column shows how much of the gain comes from that.",
+        "",
+        "| Base | Directory (people / tokens) | Leaked names | Leaked outsiders "
+        "| Leak-free recall | Overlap precision | Over-redaction /1k |"
+        + (" FP spans on negative slices |" if negative else ""),
+        "|---|---|---|---|---|---|---|" + ("---|" if negative else ""),
+    ]
+    for row in rows:
+        cov = row["coverage"]
+        key = directory.name(cov)
+        label = (
+            "none"
+            if cov == 0
+            else f"{_pct(cov)}% ({section['people'][key]} / {section['tokens'][key]})"
+        )
+        outsiders = "–" if cov == 0 else f"{row['leaked_outside']} of {row['outside']}"
+        out.append(
+            f"| {row['base'] or 'directory alone'} | {label} | {row['leaked']} | {outsiders} "
+            f"| {_pct(row['leak_free_recall'])} | {_pct(row['overlap_precision'])} "
+            f"| {row['fp_chars_per_1k']:.1f} |"
+            + (f" {row['negative_fp_spans']} |" if negative else "")
+        )
+    out.append("")
+    return out
 
 
 def _paired_table(comparison: dict) -> list[str]:
