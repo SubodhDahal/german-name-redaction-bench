@@ -1,0 +1,46 @@
+{
+  "model": {
+    "name": "gliner-multi-pii-v1",
+    "adapter": "gliner_v1",
+    "hf_id": "urchade/gliner_multi_pii-v1",
+    "revision": "1fcf13e85f4eef5394e1fcd406cf2ca9ea82351d",
+    "licence": "Apache-2.0",
+    "max_chars": 1000,
+    "default_threshold": 0.5,
+    "extra": "gliner",
+    "person_labels": [
+      "person"
+    ],
+    "query_labels": [
+      "person",
+      "organization",
+      "address",
+      "email",
+      "phone number"
+    ],
+    "max_tokens": 0,
+    "label_descriptions": {}
+  },
+  "dataset": "germeval-dev",
+  "documents": 2200,
+  "limit": null,
+  "dataset_sha256": {
+    "germeval/NER-de-dev.tsv": "2ffe8405acc6bb6111b62a88623aa1e1f2e6db16b77fc005c54163541807aa05"
+  },
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.44",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "device": "cpu",
+    "hardware": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "timestamp": "2026-12-02T14:28:57+00:00",
+    "piibench": "0.1.0",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "gliner": "0.2.30",
+    "gliner2": "2.2.0",
+    "spacy": "3.8.18",
+    "torch_threads": 6,
+    "git_commit": "b0bd4a2230505d2c3e9c3267d0d4186504d43c72"
+  }
+}

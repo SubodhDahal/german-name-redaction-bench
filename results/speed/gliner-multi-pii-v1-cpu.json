@@ -1,0 +1,10 @@
+{
+  "model": "gliner-multi-pii-v1",
+  "device": "cpu",
+  "hardware": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 2149.081735803155,
+  "p50_ms": 687.0584709995455,
+  "p95_ms": 1817.3411820999715
+}

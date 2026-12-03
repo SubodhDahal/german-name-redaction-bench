@@ -1,0 +1,10 @@
+{
+  "model": "spacy-de-core-news-lg",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 54666.62191950334,
+  "p50_ms": 29.17286249976314,
+  "p95_ms": 65.11766484982216
+}

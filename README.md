@@ -21,17 +21,19 @@ dependencies, and tests for every piece of scoring logic.
 
 Only person names are scored, so both kinds of model compete on the same task.
 
-> Status: first full run done (December 2026). Results are regenerated locally and not committed; see "Known caveats".
+> Status: first full run done (December 2026). The raw predictions from that run are committed in `results/predictions/`, so `piibench fetch` followed by `piibench report` reproduces every number without running a model. See "Known caveats".
 
-## A personal project with AI-generated code
+## How this was built
 
-I built this out of personal curiosity. It isn't academic or professional research,
-and nobody has peer-reviewed it, so read the results as one person's experiment, not
-as an authoritative evaluation.
+I designed the evaluation: the question, the datasets, the metrics and the decision
+rules. Each rule was fixed before the run it applied to, and the few choices made after
+seeing results are listed under "Known caveats". Claude Opus 5.5 wrote the code and
+generated the two challenge sets under my direction. I reviewed both sets myself
+(German at B2 level).
 
-Claude Opus 5.5 generated the code and the challenge sets (see "Known caveats"), with
-me steering as needed. I've tried to go over the material, and at times I did more
-research of my own to check it.
+Nobody has peer-reviewed the method or the results, so the repository is set up to be
+checked: model revisions and dependencies are pinned, every piece of scoring logic has
+tests, and `piibench run` followed by `piibench report` regenerates every number.
 
 ## What is compared
 
@@ -85,8 +87,15 @@ Two more tables per dataset look at redaction as part of a product:
 
 Read these before quoting any number.
 
-- **A personal experiment.** Claude Opus 5.5 generated the code with me steering, and
-  nobody has peer-reviewed it (see "A personal project with AI-generated code").
+- **No outside review.** Claude Opus 5.5 wrote the code under my direction, and nobody
+  has peer-reviewed the method or the results (see "How this was built").
+- **Choices made after seeing results.** Two of the three unions (GLiNER2 + Flair and
+  GLiNER2 + nvidia-gliner) came from the single-model ranking, so their numbers are a
+  little optimistic; Flair + GLiNER multi was chosen on the GermEval dev split before its
+  test numbers were seen. Two staff-list matcher gaps (the comma in "Surname, Firstname"
+  and lone particles like "van Gaal") were fixed after seeing what a full directory
+  missed. Recall-target thresholds are picked on the same data they are scored on, so
+  they are a best case.
 
 - **Decoding.** The three token classifiers (OpenAI Privacy Filter, OpenMed, Piiranha)
   are decoded with a plain per-token argmax. OpenAI also ships an optional Viterbi decoder

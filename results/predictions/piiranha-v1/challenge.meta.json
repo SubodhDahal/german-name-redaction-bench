@@ -1,0 +1,39 @@
+{
+  "model": {
+    "name": "piiranha-v1",
+    "adapter": "hf_token_classification",
+    "hf_id": "iiiorg/piiranha-v1-detect-personal-information",
+    "revision": "255acde67a2f34cf452eb42e365b24d2957352fc",
+    "licence": "CC-BY-NC-ND-4.0",
+    "max_chars": 600,
+    "default_threshold": 0.0,
+    "extra": "hf",
+    "person_labels": [
+      "GIVENNAME",
+      "SURNAME"
+    ],
+    "query_labels": [],
+    "max_tokens": 256,
+    "label_descriptions": {}
+  },
+  "dataset": "challenge",
+  "documents": 173,
+  "limit": null,
+  "dataset_sha256": {},
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.44",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 3060 Ti",
+    "timestamp": "2026-12-02T13:50:31+00:00",
+    "piibench": "0.1.0",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "gliner": "0.2.30",
+    "gliner2": "2.2.0",
+    "spacy": "3.8.18",
+    "torch_threads": 6,
+    "git_commit": "b0bd4a2230505d2c3e9c3267d0d4186504d43c72"
+  }
+}

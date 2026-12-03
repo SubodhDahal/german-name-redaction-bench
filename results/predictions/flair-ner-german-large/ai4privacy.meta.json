@@ -1,0 +1,38 @@
+{
+  "model": {
+    "name": "flair-ner-german-large",
+    "adapter": "flair_tagger",
+    "hf_id": "flair/ner-german-large",
+    "revision": "4b459fadcf6237ca0b9ecc8a1c4a852aa781a3c6",
+    "licence": "None on model card; Flair 1.0 collection says noncommercial use only",
+    "max_chars": 1000,
+    "default_threshold": 0.0,
+    "extra": "flair",
+    "person_labels": [
+      "PER"
+    ],
+    "query_labels": [],
+    "max_tokens": 0,
+    "label_descriptions": {}
+  },
+  "dataset": "ai4privacy",
+  "documents": 2000,
+  "limit": 2000,
+  "dataset_sha256": {
+    "ai4privacy/validation-de.jsonl": "bedc773a1e0a479f3fb1e9a613709551cecc12a639fb45d15718d03dc19bd28b"
+  },
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.44",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 3060 Ti",
+    "timestamp": "2026-12-02T14:38:38+00:00",
+    "piibench": "0.1.0",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "flair": "0.15.1",
+    "torch_threads": 6,
+    "git_commit": "b0bd4a2230505d2c3e9c3267d0d4186504d43c72"
+  }
+}

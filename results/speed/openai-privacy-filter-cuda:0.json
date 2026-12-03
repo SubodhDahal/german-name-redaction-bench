@@ -1,0 +1,10 @@
+{
+  "model": "openai-privacy-filter",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 2641.356373818717,
+  "p50_ms": 669.9149814999146,
+  "p95_ms": 794.0439856502506
+}

@@ -1,0 +1,140 @@
+{
+  "fastino-gliner2-pii-multi": {
+    "winner": "current",
+    "variants": {
+      "current": {
+        "leak_free_recall": 0.9493670886075949,
+        "person_recall": 0.9488636363636364,
+        "char_recall": 0.9652894884766723,
+        "overlap_precision": 0.38844393592677345,
+        "f2": 0.7366257406035919,
+        "f5": 0.8994141122526961,
+        "strict_precision": 0.36498855835240274,
+        "strict_recall": 0.8973277074542897,
+        "strict_f1": 0.5189101260675072,
+        "fp_chars_per_1k": 42.396567787350044,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 1748,
+        "fp_spans": 1069
+      },
+      "no-person": {
+        "leak_free_recall": 0.9170182841068917,
+        "person_recall": 0.9176136363636364,
+        "char_recall": 0.9443507588532883,
+        "overlap_precision": 0.46832740213523133,
+        "f2": 0.7695597206297455,
+        "f5": 0.8844280967109922,
+        "strict_precision": 0.44341637010676155,
+        "strict_recall": 0.8762306610407876,
+        "strict_f1": 0.5888468809073724,
+        "fp_chars_per_1k": 30.51878093573036,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 1405,
+        "fp_spans": 747
+      },
+      "described": {
+        "leak_free_recall": 0.9367088607594937,
+        "person_recall": 0.9360795454545454,
+        "char_recall": 0.9523608768971332,
+        "overlap_precision": 0.513430544896393,
+        "f2": 0.8041231085093526,
+        "f5": 0.9079203807301559,
+        "strict_precision": 0.48580199539524177,
+        "strict_recall": 0.890295358649789,
+        "strict_f1": 0.6285998013902682,
+        "fp_chars_per_1k": 25.584400148759887,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 1303,
+        "fp_spans": 634
+      },
+      "no-person-described": {
+        "leak_free_recall": 0.90014064697609,
+        "person_recall": 0.9005681818181818,
+        "char_recall": 0.9266441821247892,
+        "overlap_precision": 0.6165556612749762,
+        "f2": 0.824312119169073,
+        "f5": 0.8844936033940236,
+        "strict_precision": 0.5842055185537584,
+        "strict_recall": 0.8635724331926864,
+        "strict_f1": 0.6969353007945517,
+        "fp_chars_per_1k": 15.746310716462888,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 1051,
+        "fp_spans": 403
+      }
+    }
+  },
+  "gliner-multi-pii-v1": {
+    "winner": "current",
+    "variants": {
+      "current": {
+        "leak_free_recall": 0.9381153305203939,
+        "person_recall": 0.9375,
+        "char_recall": 0.9562956717256886,
+        "overlap_precision": 0.5580618212197159,
+        "f2": 0.8256568938225647,
+        "f5": 0.914170257034766,
+        "strict_precision": 0.5229741019214703,
+        "strict_recall": 0.8804500703234881,
+        "strict_f1": 0.6561844863731655,
+        "fp_chars_per_1k": 17.598141268216377,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 1197,
+        "fp_spans": 529
+      },
+      "person-name": {
+        "leak_free_recall": 0.05485232067510549,
+        "person_recall": 0.05539772727272727,
+        "char_recall": 0.0498875772906127,
+        "overlap_precision": 0.6060606060606061,
+        "f2": 0.06704832637062252,
+        "f5": 0.05684063600972008,
+        "strict_precision": 0.5606060606060606,
+        "strict_recall": 0.052039381153305204,
+        "strict_f1": 0.09523809523809523,
+        "fp_chars_per_1k": 1.1540393293536229,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 66,
+        "fp_spans": 26
+      },
+      "full-name": {
+        "leak_free_recall": 0.011251758087201125,
+        "person_recall": 0.011363636363636364,
+        "char_recall": 0.0070264193367060145,
+        "overlap_precision": 0.42105263157894735,
+        "f2": 0.013971358714634998,
+        "f5": 0.011689333483196583,
+        "strict_precision": 0.42105263157894735,
+        "strict_recall": 0.011251758087201125,
+        "strict_f1": 0.021917808219178082,
+        "fp_chars_per_1k": 0.5214264079471519,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 19,
+        "fp_spans": 11
+      },
+      "name-of-a-person": {
+        "leak_free_recall": 0.0379746835443038,
+        "person_recall": 0.03835227272727273,
+        "char_recall": 0.030073074761101742,
+        "overlap_precision": 0.5625,
+        "f2": 0.0466804979253112,
+        "f5": 0.039387308533916844,
+        "strict_precision": 0.5,
+        "strict_recall": 0.03375527426160337,
+        "strict_f1": 0.06324110671936758,
+        "fp_chars_per_1k": 0.9623384440789348,
+        "gold_mentions": 711,
+        "gold_persons": 704,
+        "pred_spans": 48,
+        "fp_spans": 21
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "gliner-multi-pii-v1",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 26102.086537308754,
+  "p50_ms": 55.38977700007308,
+  "p95_ms": 156.07740025020573
+}

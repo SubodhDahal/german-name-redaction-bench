@@ -1,0 +1,10 @@
+{
+  "model": "flair-ner-german-large",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 22861.501259158562,
+  "p50_ms": 65.83986750001714,
+  "p95_ms": 170.51891639989654
+}

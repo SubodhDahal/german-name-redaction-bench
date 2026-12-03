@@ -1,0 +1,10 @@
+{
+  "model": "spacy-en-core-web-lg",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 46865.60471293569,
+  "p50_ms": 34.13525350015334,
+  "p95_ms": 77.72111400063295
+}

@@ -1,0 +1,10 @@
+{
+  "model": "piiranha-v1",
+  "device": "cpu",
+  "hardware": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 1883.8328497347927,
+  "p50_ms": 803.0864329998622,
+  "p95_ms": 2114.6563362495717
+}

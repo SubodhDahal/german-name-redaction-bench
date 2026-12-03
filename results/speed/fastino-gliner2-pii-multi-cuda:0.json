@@ -1,0 +1,10 @@
+{
+  "model": "fastino-gliner2-pii-multi",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 32253.527559638387,
+  "p50_ms": 45.41328100003739,
+  "p95_ms": 120.30801830005652
+}

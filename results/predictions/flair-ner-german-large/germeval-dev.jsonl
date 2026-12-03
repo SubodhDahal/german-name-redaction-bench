@@ -1,0 +1,2200 @@
+{"id": "germeval-dev-0", "spans": [[108, 112, 1.0]], "seconds": 0.15091}
+{"id": "germeval-dev-1", "spans": [], "seconds": 0.15471}
+{"id": "germeval-dev-2", "spans": [[63, 68, 1.0]], "seconds": 0.1878}
+{"id": "germeval-dev-3", "spans": [], "seconds": 0.15004}
+{"id": "germeval-dev-4", "spans": [], "seconds": 0.18182}
+{"id": "germeval-dev-5", "spans": [], "seconds": 0.15556}
+{"id": "germeval-dev-6", "spans": [], "seconds": 0.15236}
+{"id": "germeval-dev-7", "spans": [], "seconds": 0.14963}
+{"id": "germeval-dev-8", "spans": [], "seconds": 0.17099}
+{"id": "germeval-dev-9", "spans": [], "seconds": 0.16349}
+{"id": "germeval-dev-10", "spans": [[0, 4, 1.0]], "seconds": 0.16793}
+{"id": "germeval-dev-11", "spans": [], "seconds": 0.12992}
+{"id": "germeval-dev-12", "spans": [], "seconds": 0.13433}
+{"id": "germeval-dev-13", "spans": [[0, 14, 1.0], [17, 33, 1.0], [38, 52, 1.0], [83, 95, 1.0]], "seconds": 0.1543}
+{"id": "germeval-dev-14", "spans": [], "seconds": 0.16502}
+{"id": "germeval-dev-15", "spans": [[121, 138, 1.0]], "seconds": 0.17831}
+{"id": "germeval-dev-16", "spans": [], "seconds": 0.14624}
+{"id": "germeval-dev-17", "spans": [], "seconds": 0.15644}
+{"id": "germeval-dev-18", "spans": [], "seconds": 0.13455}
+{"id": "germeval-dev-19", "spans": [], "seconds": 0.22094}
+{"id": "germeval-dev-20", "spans": [], "seconds": 0.12914}
+{"id": "germeval-dev-21", "spans": [], "seconds": 0.18186}
+{"id": "germeval-dev-22", "spans": [[0, 4, 1.0]], "seconds": 0.20667}
+{"id": "germeval-dev-23", "spans": [], "seconds": 0.22431}
+{"id": "germeval-dev-24", "spans": [], "seconds": 0.15421}
+{"id": "germeval-dev-25", "spans": [], "seconds": 0.12736}
+{"id": "germeval-dev-26", "spans": [], "seconds": 0.16578}
+{"id": "germeval-dev-27", "spans": [], "seconds": 0.15246}
+{"id": "germeval-dev-28", "spans": [], "seconds": 0.15131}
+{"id": "germeval-dev-29", "spans": [], "seconds": 0.13449}
+{"id": "germeval-dev-30", "spans": [], "seconds": 0.12187}
+{"id": "germeval-dev-31", "spans": [], "seconds": 0.19429}
+{"id": "germeval-dev-32", "spans": [], "seconds": 0.25539}
+{"id": "germeval-dev-33", "spans": [], "seconds": 0.18177}
+{"id": "germeval-dev-34", "spans": [], "seconds": 0.17206}
+{"id": "germeval-dev-35", "spans": [], "seconds": 0.20825}
+{"id": "germeval-dev-36", "spans": [], "seconds": 0.15996}
+{"id": "germeval-dev-37", "spans": [], "seconds": 0.15561}
+{"id": "germeval-dev-38", "spans": [], "seconds": 0.15803}
+{"id": "germeval-dev-39", "spans": [], "seconds": 0.15446}
+{"id": "germeval-dev-40", "spans": [], "seconds": 0.14772}
+{"id": "germeval-dev-41", "spans": [], "seconds": 0.2776}
+{"id": "germeval-dev-42", "spans": [], "seconds": 0.19022}
+{"id": "germeval-dev-43", "spans": [], "seconds": 0.16594}
+{"id": "germeval-dev-44", "spans": [[24, 34, 1.0]], "seconds": 0.15576}
+{"id": "germeval-dev-45", "spans": [], "seconds": 0.13501}
+{"id": "germeval-dev-46", "spans": [], "seconds": 0.15077}
+{"id": "germeval-dev-47", "spans": [], "seconds": 0.16067}
+{"id": "germeval-dev-48", "spans": [], "seconds": 0.18171}
+{"id": "germeval-dev-49", "spans": [], "seconds": 0.15546}
+{"id": "germeval-dev-50", "spans": [], "seconds": 0.136}
+{"id": "germeval-dev-51", "spans": [], "seconds": 0.13421}
+{"id": "germeval-dev-52", "spans": [[22, 33, 1.0]], "seconds": 0.13742}
+{"id": "germeval-dev-53", "spans": [], "seconds": 0.14993}
+{"id": "germeval-dev-54", "spans": [], "seconds": 0.27883}
+{"id": "germeval-dev-55", "spans": [], "seconds": 0.13237}
+{"id": "germeval-dev-56", "spans": [], "seconds": 0.1385}
+{"id": "germeval-dev-57", "spans": [], "seconds": 0.17223}
+{"id": "germeval-dev-58", "spans": [[4, 8, 0.9715]], "seconds": 0.15221}
+{"id": "germeval-dev-59", "spans": [], "seconds": 0.15706}
+{"id": "germeval-dev-60", "spans": [], "seconds": 0.21051}
+{"id": "germeval-dev-61", "spans": [], "seconds": 0.1334}
+{"id": "germeval-dev-62", "spans": [[8, 27, 1.0]], "seconds": 0.16068}
+{"id": "germeval-dev-63", "spans": [[106, 120, 1.0]], "seconds": 0.28344}
+{"id": "germeval-dev-64", "spans": [], "seconds": 0.25713}
+{"id": "germeval-dev-65", "spans": [], "seconds": 0.15507}
+{"id": "germeval-dev-66", "spans": [], "seconds": 0.14294}
+{"id": "germeval-dev-67", "spans": [], "seconds": 0.17957}
+{"id": "germeval-dev-68", "spans": [[34, 41, 0.9994]], "seconds": 0.13719}
+{"id": "germeval-dev-69", "spans": [], "seconds": 0.15094}
+{"id": "germeval-dev-70", "spans": [], "seconds": 0.15977}
+{"id": "germeval-dev-71", "spans": [[33, 48, 1.0]], "seconds": 0.21371}
+{"id": "germeval-dev-72", "spans": [], "seconds": 0.26144}
+{"id": "germeval-dev-73", "spans": [], "seconds": 0.14004}
+{"id": "germeval-dev-74", "spans": [[8, 17, 1.0], [57, 73, 1.0]], "seconds": 0.14837}
+{"id": "germeval-dev-75", "spans": [], "seconds": 0.15459}
+{"id": "germeval-dev-76", "spans": [], "seconds": 0.17711}
+{"id": "germeval-dev-77", "spans": [], "seconds": 0.16248}
+{"id": "germeval-dev-78", "spans": [], "seconds": 0.17336}
+{"id": "germeval-dev-79", "spans": [[27, 36, 1.0]], "seconds": 0.15241}
+{"id": "germeval-dev-80", "spans": [], "seconds": 0.17033}
+{"id": "germeval-dev-81", "spans": [], "seconds": 0.17848}
+{"id": "germeval-dev-82", "spans": [[79, 85, 1.0], [91, 98, 1.0]], "seconds": 0.17584}
+{"id": "germeval-dev-83", "spans": [], "seconds": 0.14143}
+{"id": "germeval-dev-84", "spans": [[36, 40, 1.0]], "seconds": 0.18321}
+{"id": "germeval-dev-85", "spans": [], "seconds": 0.1647}
+{"id": "germeval-dev-86", "spans": [], "seconds": 0.16458}
+{"id": "germeval-dev-87", "spans": [], "seconds": 0.21157}
+{"id": "germeval-dev-88", "spans": [], "seconds": 0.27557}
+{"id": "germeval-dev-89", "spans": [], "seconds": 0.14216}
+{"id": "germeval-dev-90", "spans": [], "seconds": 0.13643}
+{"id": "germeval-dev-91", "spans": [], "seconds": 0.1609}
+{"id": "germeval-dev-92", "spans": [], "seconds": 0.13906}
+{"id": "germeval-dev-93", "spans": [], "seconds": 0.14856}
+{"id": "germeval-dev-94", "spans": [], "seconds": 0.14891}
+{"id": "germeval-dev-95", "spans": [], "seconds": 0.13031}
+{"id": "germeval-dev-96", "spans": [], "seconds": 0.13194}
+{"id": "germeval-dev-97", "spans": [[63, 76, 1.0]], "seconds": 0.22899}
+{"id": "germeval-dev-98", "spans": [], "seconds": 0.1726}
+{"id": "germeval-dev-99", "spans": [], "seconds": 0.13286}
+{"id": "germeval-dev-100", "spans": [], "seconds": 0.13211}
+{"id": "germeval-dev-101", "spans": [], "seconds": 0.14346}
+{"id": "germeval-dev-102", "spans": [[51, 61, 1.0]], "seconds": 0.14374}
+{"id": "germeval-dev-103", "spans": [], "seconds": 0.18748}
+{"id": "germeval-dev-104", "spans": [[117, 130, 1.0]], "seconds": 0.24603}
+{"id": "germeval-dev-105", "spans": [], "seconds": 0.15911}
+{"id": "germeval-dev-106", "spans": [], "seconds": 0.14142}
+{"id": "germeval-dev-107", "spans": [[0, 8, 1.0]], "seconds": 0.17349}
+{"id": "germeval-dev-108", "spans": [], "seconds": 0.14325}
+{"id": "germeval-dev-109", "spans": [], "seconds": 0.14663}
+{"id": "germeval-dev-110", "spans": [], "seconds": 0.13008}
+{"id": "germeval-dev-111", "spans": [], "seconds": 0.13101}
+{"id": "germeval-dev-112", "spans": [], "seconds": 0.13692}
+{"id": "germeval-dev-113", "spans": [], "seconds": 0.15588}
+{"id": "germeval-dev-114", "spans": [], "seconds": 0.1458}
+{"id": "germeval-dev-115", "spans": [], "seconds": 0.15226}
+{"id": "germeval-dev-116", "spans": [], "seconds": 0.18624}
+{"id": "germeval-dev-117", "spans": [], "seconds": 0.27621}
+{"id": "germeval-dev-118", "spans": [], "seconds": 0.15871}
+{"id": "germeval-dev-119", "spans": [], "seconds": 0.18407}
+{"id": "germeval-dev-120", "spans": [], "seconds": 0.13675}
+{"id": "germeval-dev-121", "spans": [], "seconds": 0.19605}
+{"id": "germeval-dev-122", "spans": [], "seconds": 0.18053}
+{"id": "germeval-dev-123", "spans": [], "seconds": 0.15466}
+{"id": "germeval-dev-124", "spans": [], "seconds": 0.13553}
+{"id": "germeval-dev-125", "spans": [], "seconds": 0.19178}
+{"id": "germeval-dev-126", "spans": [], "seconds": 0.13469}
+{"id": "germeval-dev-127", "spans": [[52, 61, 1.0]], "seconds": 0.16496}
+{"id": "germeval-dev-128", "spans": [[0, 7, 0.9996], [60, 69, 1.0]], "seconds": 0.26944}
+{"id": "germeval-dev-129", "spans": [[78, 106, 1.0]], "seconds": 0.15715}
+{"id": "germeval-dev-130", "spans": [], "seconds": 0.13222}
+{"id": "germeval-dev-131", "spans": [], "seconds": 0.17292}
+{"id": "germeval-dev-132", "spans": [], "seconds": 0.12578}
+{"id": "germeval-dev-133", "spans": [[6, 21, 1.0], [92, 104, 1.0], [131, 137, 0.6017]], "seconds": 0.26309}
+{"id": "germeval-dev-134", "spans": [], "seconds": 0.1257}
+{"id": "germeval-dev-135", "spans": [[60, 75, 1.0]], "seconds": 0.20828}
+{"id": "germeval-dev-136", "spans": [], "seconds": 0.18273}
+{"id": "germeval-dev-137", "spans": [], "seconds": 0.25947}
+{"id": "germeval-dev-138", "spans": [], "seconds": 0.18182}
+{"id": "germeval-dev-139", "spans": [], "seconds": 0.13896}
+{"id": "germeval-dev-140", "spans": [[118, 128, 1.0]], "seconds": 0.25043}
+{"id": "germeval-dev-141", "spans": [], "seconds": 0.16482}
+{"id": "germeval-dev-142", "spans": [[11, 17, 1.0]], "seconds": 0.12622}
+{"id": "germeval-dev-143", "spans": [], "seconds": 0.26784}
+{"id": "germeval-dev-144", "spans": [[32, 57, 1.0]], "seconds": 0.14272}
+{"id": "germeval-dev-145", "spans": [[26, 43, 1.0]], "seconds": 0.2103}
+{"id": "germeval-dev-146", "spans": [], "seconds": 0.16538}
+{"id": "germeval-dev-147", "spans": [], "seconds": 0.1426}
+{"id": "germeval-dev-148", "spans": [[44, 75, 1.0]], "seconds": 0.25945}
+{"id": "germeval-dev-149", "spans": [[29, 37, 1.0], [78, 87, 1.0], [90, 109, 1.0]], "seconds": 0.16562}
+{"id": "germeval-dev-150", "spans": [], "seconds": 0.20766}
+{"id": "germeval-dev-151", "spans": [], "seconds": 0.13766}
+{"id": "germeval-dev-152", "spans": [[0, 9, 1.0]], "seconds": 0.15504}
+{"id": "germeval-dev-153", "spans": [[40, 48, 1.0]], "seconds": 0.15746}
+{"id": "germeval-dev-154", "spans": [], "seconds": 0.14279}
+{"id": "germeval-dev-155", "spans": [[26, 33, 0.9735]], "seconds": 0.1546}
+{"id": "germeval-dev-156", "spans": [], "seconds": 0.17506}
+{"id": "germeval-dev-157", "spans": [[9, 12, 1.0]], "seconds": 0.16283}
+{"id": "germeval-dev-158", "spans": [], "seconds": 0.12522}
+{"id": "germeval-dev-159", "spans": [], "seconds": 0.15956}
+{"id": "germeval-dev-160", "spans": [], "seconds": 0.16976}
+{"id": "germeval-dev-161", "spans": [], "seconds": 0.12978}
+{"id": "germeval-dev-162", "spans": [[28, 33, 1.0]], "seconds": 0.16185}
+{"id": "germeval-dev-163", "spans": [], "seconds": 0.17274}
+{"id": "germeval-dev-164", "spans": [], "seconds": 0.14683}
+{"id": "germeval-dev-165", "spans": [], "seconds": 0.14579}
+{"id": "germeval-dev-166", "spans": [], "seconds": 0.16755}
+{"id": "germeval-dev-167", "spans": [[57, 72, 1.0], [77, 89, 1.0]], "seconds": 0.17619}
+{"id": "germeval-dev-168", "spans": [], "seconds": 0.16893}
+{"id": "germeval-dev-169", "spans": [], "seconds": 0.12214}
+{"id": "germeval-dev-170", "spans": [[71, 77, 1.0], [104, 110, 1.0]], "seconds": 0.15592}
+{"id": "germeval-dev-171", "spans": [], "seconds": 0.16642}
+{"id": "germeval-dev-172", "spans": [], "seconds": 0.18211}
+{"id": "germeval-dev-173", "spans": [], "seconds": 0.14703}
+{"id": "germeval-dev-174", "spans": [], "seconds": 0.12572}
+{"id": "germeval-dev-175", "spans": [], "seconds": 0.14801}
+{"id": "germeval-dev-176", "spans": [[18, 33, 1.0]], "seconds": 0.15054}
+{"id": "germeval-dev-177", "spans": [[92, 106, 1.0]], "seconds": 0.17618}
+{"id": "germeval-dev-178", "spans": [], "seconds": 0.16074}
+{"id": "germeval-dev-179", "spans": [], "seconds": 0.15151}
+{"id": "germeval-dev-180", "spans": [], "seconds": 0.13478}
+{"id": "germeval-dev-181", "spans": [], "seconds": 0.16229}
+{"id": "germeval-dev-182", "spans": [], "seconds": 0.12342}
+{"id": "germeval-dev-183", "spans": [], "seconds": 0.12237}
+{"id": "germeval-dev-184", "spans": [], "seconds": 0.14387}
+{"id": "germeval-dev-185", "spans": [], "seconds": 0.16216}
+{"id": "germeval-dev-186", "spans": [], "seconds": 0.14513}
+{"id": "germeval-dev-187", "spans": [], "seconds": 0.13938}
+{"id": "germeval-dev-188", "spans": [], "seconds": 0.13785}
+{"id": "germeval-dev-189", "spans": [[0, 15, 1.0], [85, 91, 0.9999], [94, 98, 0.9999]], "seconds": 0.18917}
+{"id": "germeval-dev-190", "spans": [[19, 26, 1.0]], "seconds": 0.12825}
+{"id": "germeval-dev-191", "spans": [], "seconds": 0.17995}
+{"id": "germeval-dev-192", "spans": [[10, 14, 1.0], [37, 42, 1.0]], "seconds": 0.14066}
+{"id": "germeval-dev-193", "spans": [[45, 50, 0.9773]], "seconds": 0.14263}
+{"id": "germeval-dev-194", "spans": [[56, 64, 1.0]], "seconds": 0.14436}
+{"id": "germeval-dev-195", "spans": [], "seconds": 0.17021}
+{"id": "germeval-dev-196", "spans": [], "seconds": 0.12788}
+{"id": "germeval-dev-197", "spans": [], "seconds": 0.14763}
+{"id": "germeval-dev-198", "spans": [], "seconds": 0.14968}
+{"id": "germeval-dev-199", "spans": [], "seconds": 0.14153}
+{"id": "germeval-dev-200", "spans": [], "seconds": 0.15101}
+{"id": "germeval-dev-201", "spans": [], "seconds": 0.14117}
+{"id": "germeval-dev-202", "spans": [], "seconds": 0.14235}
+{"id": "germeval-dev-203", "spans": [], "seconds": 0.14043}
+{"id": "germeval-dev-204", "spans": [[13, 20, 1.0], [81, 104, 1.0]], "seconds": 0.23728}
+{"id": "germeval-dev-205", "spans": [], "seconds": 0.14532}
+{"id": "germeval-dev-206", "spans": [], "seconds": 0.12947}
+{"id": "germeval-dev-207", "spans": [], "seconds": 0.17045}
+{"id": "germeval-dev-208", "spans": [], "seconds": 0.13022}
+{"id": "germeval-dev-209", "spans": [[43, 48, 1.0]], "seconds": 0.15202}
+{"id": "germeval-dev-210", "spans": [], "seconds": 0.16357}
+{"id": "germeval-dev-211", "spans": [], "seconds": 0.14632}
+{"id": "germeval-dev-212", "spans": [], "seconds": 0.1369}
+{"id": "germeval-dev-213", "spans": [], "seconds": 0.18604}
+{"id": "germeval-dev-214", "spans": [[33, 47, 1.0]], "seconds": 0.14204}
+{"id": "germeval-dev-215", "spans": [], "seconds": 0.15066}
+{"id": "germeval-dev-216", "spans": [[6, 17, 1.0], [53, 66, 1.0]], "seconds": 0.14416}
+{"id": "germeval-dev-217", "spans": [], "seconds": 0.13645}
+{"id": "germeval-dev-218", "spans": [], "seconds": 0.13377}
+{"id": "germeval-dev-219", "spans": [], "seconds": 0.12651}
+{"id": "germeval-dev-220", "spans": [], "seconds": 0.13985}
+{"id": "germeval-dev-221", "spans": [], "seconds": 0.1549}
+{"id": "germeval-dev-222", "spans": [], "seconds": 0.12396}
+{"id": "germeval-dev-223", "spans": [[12, 19, 1.0], [97, 112, 1.0], [121, 134, 1.0]], "seconds": 0.19829}
+{"id": "germeval-dev-224", "spans": [], "seconds": 0.11851}
+{"id": "germeval-dev-225", "spans": [], "seconds": 0.12649}
+{"id": "germeval-dev-226", "spans": [], "seconds": 0.13608}
+{"id": "germeval-dev-227", "spans": [], "seconds": 0.13704}
+{"id": "germeval-dev-228", "spans": [], "seconds": 0.14405}
+{"id": "germeval-dev-229", "spans": [], "seconds": 0.13139}
+{"id": "germeval-dev-230", "spans": [], "seconds": 0.19529}
+{"id": "germeval-dev-231", "spans": [], "seconds": 0.14459}
+{"id": "germeval-dev-232", "spans": [], "seconds": 0.23078}
+{"id": "germeval-dev-233", "spans": [], "seconds": 0.13891}
+{"id": "germeval-dev-234", "spans": [], "seconds": 0.12736}
+{"id": "germeval-dev-235", "spans": [[3, 18, 1.0]], "seconds": 0.13051}
+{"id": "germeval-dev-236", "spans": [], "seconds": 0.1483}
+{"id": "germeval-dev-237", "spans": [[20, 36, 1.0]], "seconds": 0.13027}
+{"id": "germeval-dev-238", "spans": [], "seconds": 0.14319}
+{"id": "germeval-dev-239", "spans": [[16, 31, 1.0]], "seconds": 0.14475}
+{"id": "germeval-dev-240", "spans": [[110, 126, 1.0], [137, 146, 1.0], [157, 171, 1.0], [184, 196, 1.0]], "seconds": 0.23101}
+{"id": "germeval-dev-241", "spans": [], "seconds": 0.14547}
+{"id": "germeval-dev-242", "spans": [], "seconds": 0.15643}
+{"id": "germeval-dev-243", "spans": [], "seconds": 0.1278}
+{"id": "germeval-dev-244", "spans": [], "seconds": 0.13782}
+{"id": "germeval-dev-245", "spans": [], "seconds": 0.11817}
+{"id": "germeval-dev-246", "spans": [], "seconds": 0.13723}
+{"id": "germeval-dev-247", "spans": [], "seconds": 0.12767}
+{"id": "germeval-dev-248", "spans": [[26, 39, 1.0]], "seconds": 0.17362}
+{"id": "germeval-dev-249", "spans": [], "seconds": 0.13275}
+{"id": "germeval-dev-250", "spans": [], "seconds": 0.12569}
+{"id": "germeval-dev-251", "spans": [[2, 38, 1.0]], "seconds": 0.14396}
+{"id": "germeval-dev-252", "spans": [], "seconds": 0.15254}
+{"id": "germeval-dev-253", "spans": [], "seconds": 0.13053}
+{"id": "germeval-dev-254", "spans": [[93, 98, 1.0]], "seconds": 0.12633}
+{"id": "germeval-dev-255", "spans": [[16, 38, 0.9831], [148, 161, 1.0]], "seconds": 0.15842}
+{"id": "germeval-dev-256", "spans": [], "seconds": 0.13537}
+{"id": "germeval-dev-257", "spans": [], "seconds": 0.11473}
+{"id": "germeval-dev-258", "spans": [], "seconds": 0.12308}
+{"id": "germeval-dev-259", "spans": [], "seconds": 0.14416}
+{"id": "germeval-dev-260", "spans": [[17, 29, 1.0], [130, 140, 1.0]], "seconds": 0.21016}
+{"id": "germeval-dev-261", "spans": [], "seconds": 0.12863}
+{"id": "germeval-dev-262", "spans": [], "seconds": 0.20611}
+{"id": "germeval-dev-263", "spans": [], "seconds": 0.1442}
+{"id": "germeval-dev-264", "spans": [], "seconds": 0.12592}
+{"id": "germeval-dev-265", "spans": [[44, 59, 1.0]], "seconds": 0.13277}
+{"id": "germeval-dev-266", "spans": [], "seconds": 0.14293}
+{"id": "germeval-dev-267", "spans": [], "seconds": 0.13755}
+{"id": "germeval-dev-268", "spans": [], "seconds": 0.11763}
+{"id": "germeval-dev-269", "spans": [], "seconds": 0.14505}
+{"id": "germeval-dev-270", "spans": [[63, 68, 1.0]], "seconds": 0.12778}
+{"id": "germeval-dev-271", "spans": [], "seconds": 0.19171}
+{"id": "germeval-dev-272", "spans": [], "seconds": 0.15196}
+{"id": "germeval-dev-273", "spans": [], "seconds": 0.14845}
+{"id": "germeval-dev-274", "spans": [], "seconds": 0.14475}
+{"id": "germeval-dev-275", "spans": [], "seconds": 0.1249}
+{"id": "germeval-dev-276", "spans": [], "seconds": 0.13397}
+{"id": "germeval-dev-277", "spans": [], "seconds": 0.15134}
+{"id": "germeval-dev-278", "spans": [], "seconds": 0.19324}
+{"id": "germeval-dev-279", "spans": [], "seconds": 0.12043}
+{"id": "germeval-dev-280", "spans": [], "seconds": 0.14124}
+{"id": "germeval-dev-281", "spans": [[154, 165, 1.0]], "seconds": 0.19532}
+{"id": "germeval-dev-282", "spans": [], "seconds": 0.14809}
+{"id": "germeval-dev-283", "spans": [], "seconds": 0.13461}
+{"id": "germeval-dev-284", "spans": [], "seconds": 0.12708}
+{"id": "germeval-dev-285", "spans": [], "seconds": 0.19408}
+{"id": "germeval-dev-286", "spans": [], "seconds": 0.1502}
+{"id": "germeval-dev-287", "spans": [], "seconds": 0.12639}
+{"id": "germeval-dev-288", "spans": [], "seconds": 0.14138}
+{"id": "germeval-dev-289", "spans": [[30, 35, 1.0]], "seconds": 0.13095}
+{"id": "germeval-dev-290", "spans": [[75, 95, 1.0]], "seconds": 0.14999}
+{"id": "germeval-dev-291", "spans": [], "seconds": 0.13744}
+{"id": "germeval-dev-292", "spans": [], "seconds": 0.15485}
+{"id": "germeval-dev-293", "spans": [], "seconds": 0.12311}
+{"id": "germeval-dev-294", "spans": [], "seconds": 0.11529}
+{"id": "germeval-dev-295", "spans": [], "seconds": 0.14215}
+{"id": "germeval-dev-296", "spans": [], "seconds": 0.13994}
+{"id": "germeval-dev-297", "spans": [[0, 7, 1.0]], "seconds": 0.14047}
+{"id": "germeval-dev-298", "spans": [], "seconds": 0.12527}
+{"id": "germeval-dev-299", "spans": [], "seconds": 0.15195}
+{"id": "germeval-dev-300", "spans": [], "seconds": 0.12455}
+{"id": "germeval-dev-301", "spans": [], "seconds": 0.14299}
+{"id": "germeval-dev-302", "spans": [], "seconds": 0.12688}
+{"id": "germeval-dev-303", "spans": [], "seconds": 0.14698}
+{"id": "germeval-dev-304", "spans": [[16, 22, 1.0]], "seconds": 0.12241}
+{"id": "germeval-dev-305", "spans": [], "seconds": 0.14204}
+{"id": "germeval-dev-306", "spans": [[53, 78, 1.0]], "seconds": 0.14376}
+{"id": "germeval-dev-307", "spans": [[8, 20, 1.0], [61, 66, 1.0], [76, 82, 1.0]], "seconds": 0.13378}
+{"id": "germeval-dev-308", "spans": [], "seconds": 0.13671}
+{"id": "germeval-dev-309", "spans": [], "seconds": 0.13124}
+{"id": "germeval-dev-310", "spans": [], "seconds": 0.13657}
+{"id": "germeval-dev-311", "spans": [[146, 152, 1.0]], "seconds": 0.1973}
+{"id": "germeval-dev-312", "spans": [[62, 71, 1.0]], "seconds": 0.15309}
+{"id": "germeval-dev-313", "spans": [], "seconds": 0.12855}
+{"id": "germeval-dev-314", "spans": [], "seconds": 0.12621}
+{"id": "germeval-dev-315", "spans": [], "seconds": 0.12132}
+{"id": "germeval-dev-316", "spans": [], "seconds": 0.12125}
+{"id": "germeval-dev-317", "spans": [], "seconds": 0.12918}
+{"id": "germeval-dev-318", "spans": [], "seconds": 0.1341}
+{"id": "germeval-dev-319", "spans": [], "seconds": 0.15626}
+{"id": "germeval-dev-320", "spans": [[83, 96, 1.0], [115, 121, 1.0]], "seconds": 0.14517}
+{"id": "germeval-dev-321", "spans": [], "seconds": 0.12006}
+{"id": "germeval-dev-322", "spans": [[37, 43, 1.0]], "seconds": 0.14417}
+{"id": "germeval-dev-323", "spans": [], "seconds": 0.14043}
+{"id": "germeval-dev-324", "spans": [[69, 79, 1.0], [154, 168, 1.0], [225, 239, 1.0]], "seconds": 0.21222}
+{"id": "germeval-dev-325", "spans": [[34, 40, 1.0]], "seconds": 0.19642}
+{"id": "germeval-dev-326", "spans": [], "seconds": 0.1321}
+{"id": "germeval-dev-327", "spans": [], "seconds": 0.13343}
+{"id": "germeval-dev-328", "spans": [], "seconds": 0.15429}
+{"id": "germeval-dev-329", "spans": [], "seconds": 0.12839}
+{"id": "germeval-dev-330", "spans": [], "seconds": 0.15397}
+{"id": "germeval-dev-331", "spans": [], "seconds": 0.13603}
+{"id": "germeval-dev-332", "spans": [], "seconds": 0.1295}
+{"id": "germeval-dev-333", "spans": [], "seconds": 0.12899}
+{"id": "germeval-dev-334", "spans": [[31, 39, 1.0]], "seconds": 0.12588}
+{"id": "germeval-dev-335", "spans": [], "seconds": 0.1436}
+{"id": "germeval-dev-336", "spans": [], "seconds": 0.1256}
+{"id": "germeval-dev-337", "spans": [], "seconds": 0.14181}
+{"id": "germeval-dev-338", "spans": [], "seconds": 0.13321}
+{"id": "germeval-dev-339", "spans": [], "seconds": 0.12877}
+{"id": "germeval-dev-340", "spans": [], "seconds": 0.12264}
+{"id": "germeval-dev-341", "spans": [], "seconds": 0.12517}
+{"id": "germeval-dev-342", "spans": [], "seconds": 0.15187}
+{"id": "germeval-dev-343", "spans": [], "seconds": 0.13774}
+{"id": "germeval-dev-344", "spans": [], "seconds": 0.13704}
+{"id": "germeval-dev-345", "spans": [[5, 12, 1.0], [71, 77, 1.0]], "seconds": 0.12419}
+{"id": "germeval-dev-346", "spans": [[9, 21, 0.9553]], "seconds": 0.12218}
+{"id": "germeval-dev-347", "spans": [], "seconds": 0.20541}
+{"id": "germeval-dev-348", "spans": [], "seconds": 0.12832}
+{"id": "germeval-dev-349", "spans": [], "seconds": 0.12848}
+{"id": "germeval-dev-350", "spans": [], "seconds": 0.12144}
+{"id": "germeval-dev-351", "spans": [], "seconds": 0.12609}
+{"id": "germeval-dev-352", "spans": [], "seconds": 0.11772}
+{"id": "germeval-dev-353", "spans": [], "seconds": 0.21725}
+{"id": "germeval-dev-354", "spans": [[0, 11, 1.0], [40, 49, 1.0]], "seconds": 0.15225}
+{"id": "germeval-dev-355", "spans": [], "seconds": 0.1233}
+{"id": "germeval-dev-356", "spans": [[28, 33, 1.0]], "seconds": 0.13285}
+{"id": "germeval-dev-357", "spans": [], "seconds": 0.15541}
+{"id": "germeval-dev-358", "spans": [], "seconds": 0.13761}
+{"id": "germeval-dev-359", "spans": [], "seconds": 0.19279}
+{"id": "germeval-dev-360", "spans": [], "seconds": 0.1482}
+{"id": "germeval-dev-361", "spans": [], "seconds": 0.17204}
+{"id": "germeval-dev-362", "spans": [], "seconds": 0.15856}
+{"id": "germeval-dev-363", "spans": [], "seconds": 0.15515}
+{"id": "germeval-dev-364", "spans": [[44, 58, 1.0], [61, 73, 1.0]], "seconds": 0.17316}
+{"id": "germeval-dev-365", "spans": [], "seconds": 0.16361}
+{"id": "germeval-dev-366", "spans": [], "seconds": 0.13347}
+{"id": "germeval-dev-367", "spans": [], "seconds": 0.12737}
+{"id": "germeval-dev-368", "spans": [], "seconds": 0.14385}
+{"id": "germeval-dev-369", "spans": [], "seconds": 0.16826}
+{"id": "germeval-dev-370", "spans": [[37, 46, 1.0]], "seconds": 0.13654}
+{"id": "germeval-dev-371", "spans": [], "seconds": 0.14117}
+{"id": "germeval-dev-372", "spans": [], "seconds": 0.12997}
+{"id": "germeval-dev-373", "spans": [[43, 51, 1.0], [129, 135, 0.9999], [137, 157, 0.9992]], "seconds": 0.20585}
+{"id": "germeval-dev-374", "spans": [[17, 29, 1.0]], "seconds": 0.12863}
+{"id": "germeval-dev-375", "spans": [], "seconds": 0.16697}
+{"id": "germeval-dev-376", "spans": [], "seconds": 0.15225}
+{"id": "germeval-dev-377", "spans": [], "seconds": 0.14129}
+{"id": "germeval-dev-378", "spans": [], "seconds": 0.16428}
+{"id": "germeval-dev-379", "spans": [], "seconds": 0.14735}
+{"id": "germeval-dev-380", "spans": [], "seconds": 0.13309}
+{"id": "germeval-dev-381", "spans": [], "seconds": 0.16775}
+{"id": "germeval-dev-382", "spans": [], "seconds": 0.1603}
+{"id": "germeval-dev-383", "spans": [], "seconds": 0.14501}
+{"id": "germeval-dev-384", "spans": [], "seconds": 0.16397}
+{"id": "germeval-dev-385", "spans": [], "seconds": 0.1546}
+{"id": "germeval-dev-386", "spans": [], "seconds": 0.15851}
+{"id": "germeval-dev-387", "spans": [[4, 17, 1.0]], "seconds": 0.13408}
+{"id": "germeval-dev-388", "spans": [[62, 75, 1.0]], "seconds": 0.14305}
+{"id": "germeval-dev-389", "spans": [], "seconds": 0.14754}
+{"id": "germeval-dev-390", "spans": [], "seconds": 0.14169}
+{"id": "germeval-dev-391", "spans": [[1, 15, 1.0]], "seconds": 0.15059}
+{"id": "germeval-dev-392", "spans": [], "seconds": 0.15354}
+{"id": "germeval-dev-393", "spans": [], "seconds": 0.13372}
+{"id": "germeval-dev-394", "spans": [[37, 47, 1.0]], "seconds": 0.15569}
+{"id": "germeval-dev-395", "spans": [], "seconds": 0.16053}
+{"id": "germeval-dev-396", "spans": [], "seconds": 0.19531}
+{"id": "germeval-dev-397", "spans": [], "seconds": 0.12969}
+{"id": "germeval-dev-398", "spans": [], "seconds": 0.19999}
+{"id": "germeval-dev-399", "spans": [], "seconds": 0.12575}
+{"id": "germeval-dev-400", "spans": [], "seconds": 0.13006}
+{"id": "germeval-dev-401", "spans": [], "seconds": 0.13135}
+{"id": "germeval-dev-402", "spans": [], "seconds": 0.12587}
+{"id": "germeval-dev-403", "spans": [], "seconds": 0.12787}
+{"id": "germeval-dev-404", "spans": [], "seconds": 0.14124}
+{"id": "germeval-dev-405", "spans": [], "seconds": 0.1348}
+{"id": "germeval-dev-406", "spans": [], "seconds": 0.12501}
+{"id": "germeval-dev-407", "spans": [], "seconds": 0.12122}
+{"id": "germeval-dev-408", "spans": [], "seconds": 0.14359}
+{"id": "germeval-dev-409", "spans": [[60, 67, 1.0], [90, 97, 1.0]], "seconds": 0.14428}
+{"id": "germeval-dev-410", "spans": [], "seconds": 0.142}
+{"id": "germeval-dev-411", "spans": [], "seconds": 0.14125}
+{"id": "germeval-dev-412", "spans": [], "seconds": 0.1304}
+{"id": "germeval-dev-413", "spans": [], "seconds": 0.12479}
+{"id": "germeval-dev-414", "spans": [[99, 113, 1.0]], "seconds": 0.15287}
+{"id": "germeval-dev-415", "spans": [], "seconds": 0.13604}
+{"id": "germeval-dev-416", "spans": [], "seconds": 0.13911}
+{"id": "germeval-dev-417", "spans": [], "seconds": 0.14522}
+{"id": "germeval-dev-418", "spans": [], "seconds": 0.14352}
+{"id": "germeval-dev-419", "spans": [], "seconds": 0.1373}
+{"id": "germeval-dev-420", "spans": [], "seconds": 0.14534}
+{"id": "germeval-dev-421", "spans": [], "seconds": 0.1359}
+{"id": "germeval-dev-422", "spans": [], "seconds": 0.12688}
+{"id": "germeval-dev-423", "spans": [[34, 43, 1.0]], "seconds": 0.14502}
+{"id": "germeval-dev-424", "spans": [], "seconds": 0.12748}
+{"id": "germeval-dev-425", "spans": [], "seconds": 0.14453}
+{"id": "germeval-dev-426", "spans": [], "seconds": 0.15535}
+{"id": "germeval-dev-427", "spans": [], "seconds": 0.13602}
+{"id": "germeval-dev-428", "spans": [], "seconds": 0.19662}
+{"id": "germeval-dev-429", "spans": [], "seconds": 0.21022}
+{"id": "germeval-dev-430", "spans": [], "seconds": 0.23031}
+{"id": "germeval-dev-431", "spans": [], "seconds": 0.14862}
+{"id": "germeval-dev-432", "spans": [], "seconds": 0.24814}
+{"id": "germeval-dev-433", "spans": [], "seconds": 0.11956}
+{"id": "germeval-dev-434", "spans": [], "seconds": 0.12169}
+{"id": "germeval-dev-435", "spans": [[0, 7, 1.0]], "seconds": 0.14487}
+{"id": "germeval-dev-436", "spans": [], "seconds": 0.16704}
+{"id": "germeval-dev-437", "spans": [[13, 20, 1.0], [53, 56, 1.0]], "seconds": 0.15767}
+{"id": "germeval-dev-438", "spans": [[39, 50, 1.0], [71, 84, 1.0], [116, 123, 1.0]], "seconds": 0.16894}
+{"id": "germeval-dev-439", "spans": [[100, 111, 1.0]], "seconds": 0.14768}
+{"id": "germeval-dev-440", "spans": [], "seconds": 0.12885}
+{"id": "germeval-dev-441", "spans": [], "seconds": 0.13624}
+{"id": "germeval-dev-442", "spans": [[56, 63, 1.0]], "seconds": 0.1347}
+{"id": "germeval-dev-443", "spans": [], "seconds": 0.17724}
+{"id": "germeval-dev-444", "spans": [], "seconds": 0.14507}
+{"id": "germeval-dev-445", "spans": [], "seconds": 0.17139}
+{"id": "germeval-dev-446", "spans": [], "seconds": 0.13969}
+{"id": "germeval-dev-447", "spans": [[67, 77, 1.0]], "seconds": 0.13531}
+{"id": "germeval-dev-448", "spans": [], "seconds": 0.15429}
+{"id": "germeval-dev-449", "spans": [], "seconds": 0.14815}
+{"id": "germeval-dev-450", "spans": [], "seconds": 0.22921}
+{"id": "germeval-dev-451", "spans": [], "seconds": 0.12552}
+{"id": "germeval-dev-452", "spans": [], "seconds": 0.15441}
+{"id": "germeval-dev-453", "spans": [], "seconds": 0.13073}
+{"id": "germeval-dev-454", "spans": [], "seconds": 0.19524}
+{"id": "germeval-dev-455", "spans": [], "seconds": 0.12501}
+{"id": "germeval-dev-456", "spans": [], "seconds": 0.16693}
+{"id": "germeval-dev-457", "spans": [], "seconds": 0.15578}
+{"id": "germeval-dev-458", "spans": [], "seconds": 0.12861}
+{"id": "germeval-dev-459", "spans": [], "seconds": 0.14711}
+{"id": "germeval-dev-460", "spans": [[9, 17, 1.0]], "seconds": 0.14505}
+{"id": "germeval-dev-461", "spans": [], "seconds": 0.12851}
+{"id": "germeval-dev-462", "spans": [], "seconds": 0.12007}
+{"id": "germeval-dev-463", "spans": [], "seconds": 0.1374}
+{"id": "germeval-dev-464", "spans": [], "seconds": 0.12631}
+{"id": "germeval-dev-465", "spans": [], "seconds": 0.1466}
+{"id": "germeval-dev-466", "spans": [[45, 57, 0.9996]], "seconds": 0.1428}
+{"id": "germeval-dev-467", "spans": [[65, 72, 1.0]], "seconds": 0.15074}
+{"id": "germeval-dev-468", "spans": [], "seconds": 0.16212}
+{"id": "germeval-dev-469", "spans": [], "seconds": 0.14563}
+{"id": "germeval-dev-470", "spans": [], "seconds": 0.14308}
+{"id": "germeval-dev-471", "spans": [], "seconds": 0.1476}
+{"id": "germeval-dev-472", "spans": [], "seconds": 0.20681}
+{"id": "germeval-dev-473", "spans": [], "seconds": 0.14688}
+{"id": "germeval-dev-474", "spans": [], "seconds": 0.14101}
+{"id": "germeval-dev-475", "spans": [[82, 87, 1.0]], "seconds": 0.14236}
+{"id": "germeval-dev-476", "spans": [], "seconds": 0.15114}
+{"id": "germeval-dev-477", "spans": [], "seconds": 0.13256}
+{"id": "germeval-dev-478", "spans": [[57, 69, 1.0], [122, 136, 1.0]], "seconds": 0.1494}
+{"id": "germeval-dev-479", "spans": [], "seconds": 0.13967}
+{"id": "germeval-dev-480", "spans": [], "seconds": 0.14157}
+{"id": "germeval-dev-481", "spans": [], "seconds": 0.20676}
+{"id": "germeval-dev-482", "spans": [[137, 153, 1.0]], "seconds": 0.16585}
+{"id": "germeval-dev-483", "spans": [], "seconds": 0.13766}
+{"id": "germeval-dev-484", "spans": [], "seconds": 0.13193}
+{"id": "germeval-dev-485", "spans": [], "seconds": 0.13889}
+{"id": "germeval-dev-486", "spans": [], "seconds": 0.13749}
+{"id": "germeval-dev-487", "spans": [], "seconds": 0.13008}
+{"id": "germeval-dev-488", "spans": [], "seconds": 0.16112}
+{"id": "germeval-dev-489", "spans": [[19, 24, 1.0], [27, 45, 1.0], [76, 80, 1.0], [83, 96, 1.0]], "seconds": 0.15107}
+{"id": "germeval-dev-490", "spans": [], "seconds": 0.13916}
+{"id": "germeval-dev-491", "spans": [], "seconds": 0.13236}
+{"id": "germeval-dev-492", "spans": [], "seconds": 0.15112}
+{"id": "germeval-dev-493", "spans": [], "seconds": 0.12909}
+{"id": "germeval-dev-494", "spans": [[0, 12, 1.0]], "seconds": 0.14143}
+{"id": "germeval-dev-495", "spans": [], "seconds": 0.16056}
+{"id": "germeval-dev-496", "spans": [], "seconds": 0.15476}
+{"id": "germeval-dev-497", "spans": [], "seconds": 0.13137}
+{"id": "germeval-dev-498", "spans": [[45, 62, 1.0], [69, 74, 1.0]], "seconds": 0.14298}
+{"id": "germeval-dev-499", "spans": [], "seconds": 0.211}
+{"id": "germeval-dev-500", "spans": [[8, 20, 1.0], [76, 80, 1.0]], "seconds": 0.16071}
+{"id": "germeval-dev-501", "spans": [[36, 42, 1.0]], "seconds": 0.12649}
+{"id": "germeval-dev-502", "spans": [[139, 146, 1.0]], "seconds": 0.21144}
+{"id": "germeval-dev-503", "spans": [], "seconds": 0.1241}
+{"id": "germeval-dev-504", "spans": [[76, 96, 1.0]], "seconds": 0.14415}
+{"id": "germeval-dev-505", "spans": [], "seconds": 0.12659}
+{"id": "germeval-dev-506", "spans": [], "seconds": 0.1185}
+{"id": "germeval-dev-507", "spans": [[10, 15, 1.0]], "seconds": 0.1568}
+{"id": "germeval-dev-508", "spans": [], "seconds": 0.12886}
+{"id": "germeval-dev-509", "spans": [], "seconds": 0.12441}
+{"id": "germeval-dev-510", "spans": [[108, 118, 0.9999]], "seconds": 0.16528}
+{"id": "germeval-dev-511", "spans": [], "seconds": 0.17336}
+{"id": "germeval-dev-512", "spans": [], "seconds": 0.13154}
+{"id": "germeval-dev-513", "spans": [], "seconds": 0.14835}
+{"id": "germeval-dev-514", "spans": [], "seconds": 0.13001}
+{"id": "germeval-dev-515", "spans": [], "seconds": 0.1307}
+{"id": "germeval-dev-516", "spans": [], "seconds": 0.13203}
+{"id": "germeval-dev-517", "spans": [], "seconds": 0.20577}
+{"id": "germeval-dev-518", "spans": [], "seconds": 0.12927}
+{"id": "germeval-dev-519", "spans": [], "seconds": 0.14067}
+{"id": "germeval-dev-520", "spans": [], "seconds": 0.13429}
+{"id": "germeval-dev-521", "spans": [], "seconds": 0.14715}
+{"id": "germeval-dev-522", "spans": [], "seconds": 0.1337}
+{"id": "germeval-dev-523", "spans": [[16, 31, 1.0]], "seconds": 0.19977}
+{"id": "germeval-dev-524", "spans": [], "seconds": 0.24885}
+{"id": "germeval-dev-525", "spans": [[11, 14, 1.0]], "seconds": 0.14169}
+{"id": "germeval-dev-526", "spans": [], "seconds": 0.13576}
+{"id": "germeval-dev-527", "spans": [], "seconds": 0.14171}
+{"id": "germeval-dev-528", "spans": [], "seconds": 0.13067}
+{"id": "germeval-dev-529", "spans": [], "seconds": 0.13433}
+{"id": "germeval-dev-530", "spans": [], "seconds": 0.13995}
+{"id": "germeval-dev-531", "spans": [], "seconds": 0.15567}
+{"id": "germeval-dev-532", "spans": [], "seconds": 0.13126}
+{"id": "germeval-dev-533", "spans": [[107, 122, 1.0], [148, 162, 1.0]], "seconds": 0.16021}
+{"id": "germeval-dev-534", "spans": [], "seconds": 0.1515}
+{"id": "germeval-dev-535", "spans": [[31, 37, 1.0], [66, 70, 1.0], [113, 119, 0.9999], [122, 127, 1.0], [132, 156, 0.9701]], "seconds": 0.19562}
+{"id": "germeval-dev-536", "spans": [], "seconds": 0.15604}
+{"id": "germeval-dev-537", "spans": [], "seconds": 0.22058}
+{"id": "germeval-dev-538", "spans": [], "seconds": 0.13646}
+{"id": "germeval-dev-539", "spans": [[111, 116, 1.0]], "seconds": 0.15777}
+{"id": "germeval-dev-540", "spans": [[0, 12, 1.0]], "seconds": 0.12499}
+{"id": "germeval-dev-541", "spans": [[89, 95, 1.0]], "seconds": 0.15518}
+{"id": "germeval-dev-542", "spans": [], "seconds": 0.1225}
+{"id": "germeval-dev-543", "spans": [], "seconds": 0.21706}
+{"id": "germeval-dev-544", "spans": [], "seconds": 0.1385}
+{"id": "germeval-dev-545", "spans": [], "seconds": 0.15647}
+{"id": "germeval-dev-546", "spans": [[72, 80, 1.0]], "seconds": 0.16504}
+{"id": "germeval-dev-547", "spans": [], "seconds": 0.15427}
+{"id": "germeval-dev-548", "spans": [], "seconds": 0.14045}
+{"id": "germeval-dev-549", "spans": [], "seconds": 0.12798}
+{"id": "germeval-dev-550", "spans": [[82, 88, 1.0]], "seconds": 0.15278}
+{"id": "germeval-dev-551", "spans": [], "seconds": 0.14493}
+{"id": "germeval-dev-552", "spans": [[0, 10, 1.0]], "seconds": 0.1554}
+{"id": "germeval-dev-553", "spans": [], "seconds": 0.13127}
+{"id": "germeval-dev-554", "spans": [], "seconds": 0.15591}
+{"id": "germeval-dev-555", "spans": [], "seconds": 0.13626}
+{"id": "germeval-dev-556", "spans": [], "seconds": 0.14843}
+{"id": "germeval-dev-557", "spans": [], "seconds": 0.21499}
+{"id": "germeval-dev-558", "spans": [], "seconds": 0.12507}
+{"id": "germeval-dev-559", "spans": [], "seconds": 0.15656}
+{"id": "germeval-dev-560", "spans": [], "seconds": 0.14059}
+{"id": "germeval-dev-561", "spans": [[66, 77, 1.0]], "seconds": 0.15699}
+{"id": "germeval-dev-562", "spans": [], "seconds": 0.14344}
+{"id": "germeval-dev-563", "spans": [], "seconds": 0.12449}
+{"id": "germeval-dev-564", "spans": [[19, 27, 1.0], [32, 46, 1.0]], "seconds": 0.13626}
+{"id": "germeval-dev-565", "spans": [], "seconds": 0.12799}
+{"id": "germeval-dev-566", "spans": [], "seconds": 0.12894}
+{"id": "germeval-dev-567", "spans": [], "seconds": 0.14414}
+{"id": "germeval-dev-568", "spans": [], "seconds": 0.13174}
+{"id": "germeval-dev-569", "spans": [[18, 21, 0.9996], [30, 38, 0.9998]], "seconds": 0.13732}
+{"id": "germeval-dev-570", "spans": [[39, 61, 1.0]], "seconds": 0.13996}
+{"id": "germeval-dev-571", "spans": [], "seconds": 0.13155}
+{"id": "germeval-dev-572", "spans": [], "seconds": 0.13046}
+{"id": "germeval-dev-573", "spans": [], "seconds": 0.14138}
+{"id": "germeval-dev-574", "spans": [[0, 7, 1.0]], "seconds": 0.24047}
+{"id": "germeval-dev-575", "spans": [], "seconds": 0.1227}
+{"id": "germeval-dev-576", "spans": [[91, 103, 1.0]], "seconds": 0.15539}
+{"id": "germeval-dev-577", "spans": [], "seconds": 0.12253}
+{"id": "germeval-dev-578", "spans": [], "seconds": 0.13348}
+{"id": "germeval-dev-579", "spans": [], "seconds": 0.14467}
+{"id": "germeval-dev-580", "spans": [], "seconds": 0.12668}
+{"id": "germeval-dev-581", "spans": [], "seconds": 0.12833}
+{"id": "germeval-dev-582", "spans": [], "seconds": 0.14716}
+{"id": "germeval-dev-583", "spans": [[66, 77, 1.0]], "seconds": 0.14345}
+{"id": "germeval-dev-584", "spans": [], "seconds": 0.13473}
+{"id": "germeval-dev-585", "spans": [], "seconds": 0.15652}
+{"id": "germeval-dev-586", "spans": [], "seconds": 0.13736}
+{"id": "germeval-dev-587", "spans": [], "seconds": 0.15275}
+{"id": "germeval-dev-588", "spans": [[38, 57, 1.0]], "seconds": 0.15225}
+{"id": "germeval-dev-589", "spans": [], "seconds": 0.1434}
+{"id": "germeval-dev-590", "spans": [], "seconds": 0.20642}
+{"id": "germeval-dev-591", "spans": [[78, 83, 1.0]], "seconds": 0.13577}
+{"id": "germeval-dev-592", "spans": [[53, 61, 1.0]], "seconds": 0.1353}
+{"id": "germeval-dev-593", "spans": [], "seconds": 0.14678}
+{"id": "germeval-dev-594", "spans": [], "seconds": 0.16209}
+{"id": "germeval-dev-595", "spans": [[93, 99, 1.0]], "seconds": 0.15094}
+{"id": "germeval-dev-596", "spans": [], "seconds": 0.15715}
+{"id": "germeval-dev-597", "spans": [], "seconds": 0.14323}
+{"id": "germeval-dev-598", "spans": [], "seconds": 0.15191}
+{"id": "germeval-dev-599", "spans": [[0, 4, 1.0]], "seconds": 0.12679}
+{"id": "germeval-dev-600", "spans": [], "seconds": 0.2053}
+{"id": "germeval-dev-601", "spans": [[0, 18, 1.0]], "seconds": 0.14099}
+{"id": "germeval-dev-602", "spans": [], "seconds": 0.14231}
+{"id": "germeval-dev-603", "spans": [], "seconds": 0.12435}
+{"id": "germeval-dev-604", "spans": [[39, 56, 1.0]], "seconds": 0.13031}
+{"id": "germeval-dev-605", "spans": [[20, 34, 1.0]], "seconds": 0.13187}
+{"id": "germeval-dev-606", "spans": [], "seconds": 0.1335}
+{"id": "germeval-dev-607", "spans": [], "seconds": 0.13999}
+{"id": "germeval-dev-608", "spans": [], "seconds": 0.13163}
+{"id": "germeval-dev-609", "spans": [], "seconds": 0.13353}
+{"id": "germeval-dev-610", "spans": [], "seconds": 0.14858}
+{"id": "germeval-dev-611", "spans": [], "seconds": 0.13692}
+{"id": "germeval-dev-612", "spans": [], "seconds": 0.12452}
+{"id": "germeval-dev-613", "spans": [[48, 54, 1.0]], "seconds": 0.14378}
+{"id": "germeval-dev-614", "spans": [], "seconds": 0.15242}
+{"id": "germeval-dev-615", "spans": [], "seconds": 0.13056}
+{"id": "germeval-dev-616", "spans": [], "seconds": 0.13624}
+{"id": "germeval-dev-617", "spans": [], "seconds": 0.19592}
+{"id": "germeval-dev-618", "spans": [], "seconds": 0.13124}
+{"id": "germeval-dev-619", "spans": [[25, 41, 1.0]], "seconds": 0.14958}
+{"id": "germeval-dev-620", "spans": [], "seconds": 0.15835}
+{"id": "germeval-dev-621", "spans": [], "seconds": 0.16149}
+{"id": "germeval-dev-622", "spans": [], "seconds": 0.13523}
+{"id": "germeval-dev-623", "spans": [], "seconds": 0.1398}
+{"id": "germeval-dev-624", "spans": [[40, 47, 1.0]], "seconds": 0.1545}
+{"id": "germeval-dev-625", "spans": [], "seconds": 0.20642}
+{"id": "germeval-dev-626", "spans": [], "seconds": 0.14654}
+{"id": "germeval-dev-627", "spans": [], "seconds": 0.20878}
+{"id": "germeval-dev-628", "spans": [], "seconds": 0.14723}
+{"id": "germeval-dev-629", "spans": [], "seconds": 0.16636}
+{"id": "germeval-dev-630", "spans": [], "seconds": 0.20298}
+{"id": "germeval-dev-631", "spans": [], "seconds": 0.20636}
+{"id": "germeval-dev-632", "spans": [], "seconds": 0.16825}
+{"id": "germeval-dev-633", "spans": [[0, 8, 1.0]], "seconds": 0.14081}
+{"id": "germeval-dev-634", "spans": [], "seconds": 0.13212}
+{"id": "germeval-dev-635", "spans": [], "seconds": 0.12494}
+{"id": "germeval-dev-636", "spans": [], "seconds": 0.14508}
+{"id": "germeval-dev-637", "spans": [], "seconds": 0.12528}
+{"id": "germeval-dev-638", "spans": [[104, 109, 1.0]], "seconds": 0.20403}
+{"id": "germeval-dev-639", "spans": [], "seconds": 0.14013}
+{"id": "germeval-dev-640", "spans": [], "seconds": 0.13386}
+{"id": "germeval-dev-641", "spans": [[88, 93, 1.0], [109, 115, 1.0]], "seconds": 0.19886}
+{"id": "germeval-dev-642", "spans": [], "seconds": 0.1385}
+{"id": "germeval-dev-643", "spans": [], "seconds": 0.16524}
+{"id": "germeval-dev-644", "spans": [], "seconds": 0.15388}
+{"id": "germeval-dev-645", "spans": [], "seconds": 0.13939}
+{"id": "germeval-dev-646", "spans": [], "seconds": 0.1823}
+{"id": "germeval-dev-647", "spans": [], "seconds": 0.1624}
+{"id": "germeval-dev-648", "spans": [], "seconds": 0.13777}
+{"id": "germeval-dev-649", "spans": [], "seconds": 0.14012}
+{"id": "germeval-dev-650", "spans": [[111, 125, 1.0]], "seconds": 0.16501}
+{"id": "germeval-dev-651", "spans": [[48, 55, 0.9999]], "seconds": 0.22182}
+{"id": "germeval-dev-652", "spans": [], "seconds": 0.13607}
+{"id": "germeval-dev-653", "spans": [], "seconds": 0.13432}
+{"id": "germeval-dev-654", "spans": [], "seconds": 0.13231}
+{"id": "germeval-dev-655", "spans": [], "seconds": 0.12375}
+{"id": "germeval-dev-656", "spans": [], "seconds": 0.14061}
+{"id": "germeval-dev-657", "spans": [], "seconds": 0.13552}
+{"id": "germeval-dev-658", "spans": [], "seconds": 0.14754}
+{"id": "germeval-dev-659", "spans": [], "seconds": 0.12831}
+{"id": "germeval-dev-660", "spans": [], "seconds": 0.13048}
+{"id": "germeval-dev-661", "spans": [], "seconds": 0.12661}
+{"id": "germeval-dev-662", "spans": [], "seconds": 0.27723}
+{"id": "germeval-dev-663", "spans": [], "seconds": 0.15027}
+{"id": "germeval-dev-664", "spans": [[0, 17, 1.0]], "seconds": 0.13704}
+{"id": "germeval-dev-665", "spans": [[36, 39, 0.9998]], "seconds": 0.16008}
+{"id": "germeval-dev-666", "spans": [[15, 32, 1.0]], "seconds": 0.15262}
+{"id": "germeval-dev-667", "spans": [], "seconds": 0.16301}
+{"id": "germeval-dev-668", "spans": [], "seconds": 0.20333}
+{"id": "germeval-dev-669", "spans": [], "seconds": 0.12074}
+{"id": "germeval-dev-670", "spans": [], "seconds": 0.16954}
+{"id": "germeval-dev-671", "spans": [[66, 81, 1.0]], "seconds": 0.22351}
+{"id": "germeval-dev-672", "spans": [], "seconds": 0.15525}
+{"id": "germeval-dev-673", "spans": [], "seconds": 0.15539}
+{"id": "germeval-dev-674", "spans": [], "seconds": 0.12924}
+{"id": "germeval-dev-675", "spans": [], "seconds": 0.12114}
+{"id": "germeval-dev-676", "spans": [[35, 43, 0.9998]], "seconds": 0.15103}
+{"id": "germeval-dev-677", "spans": [[170, 194, 1.0]], "seconds": 0.2094}
+{"id": "germeval-dev-678", "spans": [], "seconds": 0.14277}
+{"id": "germeval-dev-679", "spans": [], "seconds": 0.13161}
+{"id": "germeval-dev-680", "spans": [[46, 63, 1.0], [149, 162, 1.0]], "seconds": 0.16335}
+{"id": "germeval-dev-681", "spans": [], "seconds": 0.14522}
+{"id": "germeval-dev-682", "spans": [], "seconds": 0.13714}
+{"id": "germeval-dev-683", "spans": [[5, 13, 1.0]], "seconds": 0.12277}
+{"id": "germeval-dev-684", "spans": [], "seconds": 0.141}
+{"id": "germeval-dev-685", "spans": [[0, 5, 1.0], [32, 40, 1.0]], "seconds": 0.14628}
+{"id": "germeval-dev-686", "spans": [], "seconds": 0.1563}
+{"id": "germeval-dev-687", "spans": [[13, 27, 1.0]], "seconds": 0.13491}
+{"id": "germeval-dev-688", "spans": [], "seconds": 0.16165}
+{"id": "germeval-dev-689", "spans": [], "seconds": 0.15689}
+{"id": "germeval-dev-690", "spans": [[111, 123, 1.0]], "seconds": 0.15223}
+{"id": "germeval-dev-691", "spans": [], "seconds": 0.13982}
+{"id": "germeval-dev-692", "spans": [], "seconds": 0.14872}
+{"id": "germeval-dev-693", "spans": [], "seconds": 0.13329}
+{"id": "germeval-dev-694", "spans": [], "seconds": 0.14485}
+{"id": "germeval-dev-695", "spans": [], "seconds": 0.14287}
+{"id": "germeval-dev-696", "spans": [], "seconds": 0.16048}
+{"id": "germeval-dev-697", "spans": [], "seconds": 0.15055}
+{"id": "germeval-dev-698", "spans": [], "seconds": 0.17212}
+{"id": "germeval-dev-699", "spans": [], "seconds": 0.15179}
+{"id": "germeval-dev-700", "spans": [[4, 18, 1.0]], "seconds": 0.14559}
+{"id": "germeval-dev-701", "spans": [], "seconds": 0.12679}
+{"id": "germeval-dev-702", "spans": [[36, 52, 1.0], [93, 106, 1.0]], "seconds": 0.1769}
+{"id": "germeval-dev-703", "spans": [], "seconds": 0.17613}
+{"id": "germeval-dev-704", "spans": [], "seconds": 0.13018}
+{"id": "germeval-dev-705", "spans": [], "seconds": 0.13108}
+{"id": "germeval-dev-706", "spans": [[41, 45, 0.9664], [46, 52, 0.6712]], "seconds": 0.13514}
+{"id": "germeval-dev-707", "spans": [[119, 129, 0.977], [134, 145, 0.8744]], "seconds": 0.18171}
+{"id": "germeval-dev-708", "spans": [], "seconds": 0.15319}
+{"id": "germeval-dev-709", "spans": [], "seconds": 0.17892}
+{"id": "germeval-dev-710", "spans": [], "seconds": 0.15727}
+{"id": "germeval-dev-711", "spans": [], "seconds": 0.13545}
+{"id": "germeval-dev-712", "spans": [[57, 66, 1.0]], "seconds": 0.16347}
+{"id": "germeval-dev-713", "spans": [[23, 30, 1.0]], "seconds": 0.25296}
+{"id": "germeval-dev-714", "spans": [], "seconds": 0.17404}
+{"id": "germeval-dev-715", "spans": [[13, 21, 0.9997]], "seconds": 0.18299}
+{"id": "germeval-dev-716", "spans": [], "seconds": 0.1343}
+{"id": "germeval-dev-717", "spans": [], "seconds": 0.12787}
+{"id": "germeval-dev-718", "spans": [[34, 45, 1.0]], "seconds": 0.14252}
+{"id": "germeval-dev-719", "spans": [[57, 65, 1.0]], "seconds": 0.1423}
+{"id": "germeval-dev-720", "spans": [], "seconds": 0.16136}
+{"id": "germeval-dev-721", "spans": [[33, 47, 1.0]], "seconds": 0.13512}
+{"id": "germeval-dev-722", "spans": [], "seconds": 0.23845}
+{"id": "germeval-dev-723", "spans": [], "seconds": 0.16987}
+{"id": "germeval-dev-724", "spans": [], "seconds": 0.16471}
+{"id": "germeval-dev-725", "spans": [[114, 129, 1.0]], "seconds": 0.16755}
+{"id": "germeval-dev-726", "spans": [[0, 17, 1.0]], "seconds": 0.18244}
+{"id": "germeval-dev-727", "spans": [], "seconds": 0.17109}
+{"id": "germeval-dev-728", "spans": [[0, 14, 1.0]], "seconds": 0.24423}
+{"id": "germeval-dev-729", "spans": [], "seconds": 0.13565}
+{"id": "germeval-dev-730", "spans": [], "seconds": 0.14191}
+{"id": "germeval-dev-731", "spans": [[26, 32, 1.0]], "seconds": 0.15832}
+{"id": "germeval-dev-732", "spans": [], "seconds": 0.25326}
+{"id": "germeval-dev-733", "spans": [[13, 27, 1.0]], "seconds": 0.14602}
+{"id": "germeval-dev-734", "spans": [[88, 102, 1.0]], "seconds": 0.15757}
+{"id": "germeval-dev-735", "spans": [[56, 65, 1.0], [70, 83, 1.0], [119, 131, 1.0], [149, 163, 1.0]], "seconds": 0.18979}
+{"id": "germeval-dev-736", "spans": [], "seconds": 0.1489}
+{"id": "germeval-dev-737", "spans": [], "seconds": 0.16583}
+{"id": "germeval-dev-738", "spans": [], "seconds": 0.27681}
+{"id": "germeval-dev-739", "spans": [], "seconds": 0.14757}
+{"id": "germeval-dev-740", "spans": [[64, 77, 1.0]], "seconds": 0.14294}
+{"id": "germeval-dev-741", "spans": [], "seconds": 0.26039}
+{"id": "germeval-dev-742", "spans": [], "seconds": 0.15032}
+{"id": "germeval-dev-743", "spans": [], "seconds": 0.18258}
+{"id": "germeval-dev-744", "spans": [], "seconds": 0.15724}
+{"id": "germeval-dev-745", "spans": [], "seconds": 0.1624}
+{"id": "germeval-dev-746", "spans": [], "seconds": 0.13885}
+{"id": "germeval-dev-747", "spans": [], "seconds": 0.16528}
+{"id": "germeval-dev-748", "spans": [], "seconds": 0.17609}
+{"id": "germeval-dev-749", "spans": [[53, 70, 1.0]], "seconds": 0.15078}
+{"id": "germeval-dev-750", "spans": [[92, 108, 1.0], [136, 148, 1.0]], "seconds": 0.18428}
+{"id": "germeval-dev-751", "spans": [], "seconds": 0.25731}
+{"id": "germeval-dev-752", "spans": [], "seconds": 0.12749}
+{"id": "germeval-dev-753", "spans": [], "seconds": 0.1538}
+{"id": "germeval-dev-754", "spans": [], "seconds": 0.12571}
+{"id": "germeval-dev-755", "spans": [], "seconds": 0.12245}
+{"id": "germeval-dev-756", "spans": [], "seconds": 0.14203}
+{"id": "germeval-dev-757", "spans": [], "seconds": 0.15881}
+{"id": "germeval-dev-758", "spans": [], "seconds": 0.24088}
+{"id": "germeval-dev-759", "spans": [], "seconds": 0.13073}
+{"id": "germeval-dev-760", "spans": [[23, 27, 1.0], [43, 74, 1.0]], "seconds": 0.14537}
+{"id": "germeval-dev-761", "spans": [[110, 118, 1.0]], "seconds": 0.14254}
+{"id": "germeval-dev-762", "spans": [], "seconds": 0.12878}
+{"id": "germeval-dev-763", "spans": [], "seconds": 0.12695}
+{"id": "germeval-dev-764", "spans": [], "seconds": 0.16492}
+{"id": "germeval-dev-765", "spans": [], "seconds": 0.15914}
+{"id": "germeval-dev-766", "spans": [], "seconds": 0.15383}
+{"id": "germeval-dev-767", "spans": [], "seconds": 0.16289}
+{"id": "germeval-dev-768", "spans": [], "seconds": 0.13607}
+{"id": "germeval-dev-769", "spans": [], "seconds": 0.27563}
+{"id": "germeval-dev-770", "spans": [], "seconds": 0.15219}
+{"id": "germeval-dev-771", "spans": [], "seconds": 0.15047}
+{"id": "germeval-dev-772", "spans": [], "seconds": 0.24363}
+{"id": "germeval-dev-773", "spans": [[15, 23, 1.0]], "seconds": 0.14516}
+{"id": "germeval-dev-774", "spans": [[4, 11, 0.9883]], "seconds": 0.13497}
+{"id": "germeval-dev-775", "spans": [], "seconds": 0.27533}
+{"id": "germeval-dev-776", "spans": [[0, 7, 1.0]], "seconds": 0.25476}
+{"id": "germeval-dev-777", "spans": [], "seconds": 0.12823}
+{"id": "germeval-dev-778", "spans": [[28, 34, 1.0], [64, 74, 1.0], [127, 133, 1.0], [187, 193, 1.0]], "seconds": 0.27447}
+{"id": "germeval-dev-779", "spans": [], "seconds": 0.15847}
+{"id": "germeval-dev-780", "spans": [], "seconds": 0.15472}
+{"id": "germeval-dev-781", "spans": [], "seconds": 0.17647}
+{"id": "germeval-dev-782", "spans": [], "seconds": 0.23673}
+{"id": "germeval-dev-783", "spans": [], "seconds": 0.15339}
+{"id": "germeval-dev-784", "spans": [], "seconds": 0.1419}
+{"id": "germeval-dev-785", "spans": [], "seconds": 0.16875}
+{"id": "germeval-dev-786", "spans": [], "seconds": 0.15403}
+{"id": "germeval-dev-787", "spans": [], "seconds": 0.13554}
+{"id": "germeval-dev-788", "spans": [], "seconds": 0.13233}
+{"id": "germeval-dev-789", "spans": [], "seconds": 0.13193}
+{"id": "germeval-dev-790", "spans": [], "seconds": 0.16287}
+{"id": "germeval-dev-791", "spans": [[105, 119, 1.0]], "seconds": 0.16821}
+{"id": "germeval-dev-792", "spans": [], "seconds": 0.15248}
+{"id": "germeval-dev-793", "spans": [], "seconds": 0.13734}
+{"id": "germeval-dev-794", "spans": [], "seconds": 0.1302}
+{"id": "germeval-dev-795", "spans": [[108, 124, 1.0], [159, 169, 1.0]], "seconds": 0.16818}
+{"id": "germeval-dev-796", "spans": [[0, 18, 1.0], [33, 43, 1.0], [55, 59, 1.0]], "seconds": 0.14281}
+{"id": "germeval-dev-797", "spans": [], "seconds": 0.1365}
+{"id": "germeval-dev-798", "spans": [], "seconds": 0.17361}
+{"id": "germeval-dev-799", "spans": [], "seconds": 0.15852}
+{"id": "germeval-dev-800", "spans": [], "seconds": 0.13181}
+{"id": "germeval-dev-801", "spans": [], "seconds": 0.18486}
+{"id": "germeval-dev-802", "spans": [[16, 29, 1.0]], "seconds": 0.16996}
+{"id": "germeval-dev-803", "spans": [[12, 28, 1.0], [89, 97, 1.0], [158, 166, 0.9966]], "seconds": 0.24724}
+{"id": "germeval-dev-804", "spans": [], "seconds": 0.142}
+{"id": "germeval-dev-805", "spans": [], "seconds": 0.13793}
+{"id": "germeval-dev-806", "spans": [], "seconds": 0.18379}
+{"id": "germeval-dev-807", "spans": [[0, 7, 1.0]], "seconds": 0.15273}
+{"id": "germeval-dev-808", "spans": [[30, 41, 1.0]], "seconds": 0.13189}
+{"id": "germeval-dev-809", "spans": [], "seconds": 0.25185}
+{"id": "germeval-dev-810", "spans": [[67, 77, 1.0]], "seconds": 0.14948}
+{"id": "germeval-dev-811", "spans": [], "seconds": 0.13094}
+{"id": "germeval-dev-812", "spans": [], "seconds": 0.13786}
+{"id": "germeval-dev-813", "spans": [], "seconds": 0.13857}
+{"id": "germeval-dev-814", "spans": [], "seconds": 0.14209}
+{"id": "germeval-dev-815", "spans": [], "seconds": 0.13944}
+{"id": "germeval-dev-816", "spans": [], "seconds": 0.15421}
+{"id": "germeval-dev-817", "spans": [], "seconds": 0.13378}
+{"id": "germeval-dev-818", "spans": [[0, 6, 1.0]], "seconds": 0.15066}
+{"id": "germeval-dev-819", "spans": [[0, 9, 1.0]], "seconds": 0.16981}
+{"id": "germeval-dev-820", "spans": [], "seconds": 0.14128}
+{"id": "germeval-dev-821", "spans": [[0, 16, 1.0]], "seconds": 0.17842}
+{"id": "germeval-dev-822", "spans": [], "seconds": 0.2705}
+{"id": "germeval-dev-823", "spans": [], "seconds": 0.15183}
+{"id": "germeval-dev-824", "spans": [[29, 37, 0.999]], "seconds": 0.12868}
+{"id": "germeval-dev-825", "spans": [], "seconds": 0.15551}
+{"id": "germeval-dev-826", "spans": [], "seconds": 0.17785}
+{"id": "germeval-dev-827", "spans": [], "seconds": 0.1284}
+{"id": "germeval-dev-828", "spans": [], "seconds": 0.17542}
+{"id": "germeval-dev-829", "spans": [], "seconds": 0.16978}
+{"id": "germeval-dev-830", "spans": [], "seconds": 0.12963}
+{"id": "germeval-dev-831", "spans": [], "seconds": 0.13966}
+{"id": "germeval-dev-832", "spans": [], "seconds": 0.18663}
+{"id": "germeval-dev-833", "spans": [[16, 20, 1.0]], "seconds": 0.14561}
+{"id": "germeval-dev-834", "spans": [], "seconds": 0.16999}
+{"id": "germeval-dev-835", "spans": [], "seconds": 0.1439}
+{"id": "germeval-dev-836", "spans": [], "seconds": 0.13516}
+{"id": "germeval-dev-837", "spans": [[43, 60, 1.0]], "seconds": 0.24585}
+{"id": "germeval-dev-838", "spans": [], "seconds": 0.23195}
+{"id": "germeval-dev-839", "spans": [], "seconds": 0.1597}
+{"id": "germeval-dev-840", "spans": [], "seconds": 0.12327}
+{"id": "germeval-dev-841", "spans": [], "seconds": 0.13913}
+{"id": "germeval-dev-842", "spans": [], "seconds": 0.1363}
+{"id": "germeval-dev-843", "spans": [[48, 53, 1.0]], "seconds": 0.14147}
+{"id": "germeval-dev-844", "spans": [], "seconds": 0.13253}
+{"id": "germeval-dev-845", "spans": [], "seconds": 0.14298}
+{"id": "germeval-dev-846", "spans": [], "seconds": 0.14993}
+{"id": "germeval-dev-847", "spans": [[9, 19, 0.9994]], "seconds": 0.15427}
+{"id": "germeval-dev-848", "spans": [[76, 82, 1.0], [136, 150, 1.0]], "seconds": 0.18757}
+{"id": "germeval-dev-849", "spans": [], "seconds": 0.15574}
+{"id": "germeval-dev-850", "spans": [], "seconds": 0.14647}
+{"id": "germeval-dev-851", "spans": [], "seconds": 0.1406}
+{"id": "germeval-dev-852", "spans": [], "seconds": 0.17245}
+{"id": "germeval-dev-853", "spans": [[0, 15, 1.0]], "seconds": 0.17416}
+{"id": "germeval-dev-854", "spans": [], "seconds": 0.16073}
+{"id": "germeval-dev-855", "spans": [], "seconds": 0.16817}
+{"id": "germeval-dev-856", "spans": [], "seconds": 0.14078}
+{"id": "germeval-dev-857", "spans": [], "seconds": 0.19754}
+{"id": "germeval-dev-858", "spans": [[59, 65, 1.0], [144, 150, 1.0]], "seconds": 0.20272}
+{"id": "germeval-dev-859", "spans": [], "seconds": 0.13775}
+{"id": "germeval-dev-860", "spans": [[18, 29, 1.0]], "seconds": 0.13145}
+{"id": "germeval-dev-861", "spans": [[47, 53, 1.0]], "seconds": 0.1343}
+{"id": "germeval-dev-862", "spans": [], "seconds": 0.16441}
+{"id": "germeval-dev-863", "spans": [[180, 186, 1.0]], "seconds": 0.22926}
+{"id": "germeval-dev-864", "spans": [[43, 60, 1.0]], "seconds": 0.1304}
+{"id": "germeval-dev-865", "spans": [[34, 41, 1.0]], "seconds": 0.14977}
+{"id": "germeval-dev-866", "spans": [], "seconds": 0.14847}
+{"id": "germeval-dev-867", "spans": [], "seconds": 0.13695}
+{"id": "germeval-dev-868", "spans": [], "seconds": 0.14925}
+{"id": "germeval-dev-869", "spans": [[45, 56, 1.0]], "seconds": 0.22574}
+{"id": "germeval-dev-870", "spans": [], "seconds": 0.22353}
+{"id": "germeval-dev-871", "spans": [], "seconds": 0.1529}
+{"id": "germeval-dev-872", "spans": [], "seconds": 0.13587}
+{"id": "germeval-dev-873", "spans": [], "seconds": 0.15208}
+{"id": "germeval-dev-874", "spans": [[21, 26, 1.0]], "seconds": 0.13343}
+{"id": "germeval-dev-875", "spans": [[93, 98, 0.999]], "seconds": 0.13138}
+{"id": "germeval-dev-876", "spans": [], "seconds": 0.14058}
+{"id": "germeval-dev-877", "spans": [[12, 27, 1.0]], "seconds": 0.19972}
+{"id": "germeval-dev-878", "spans": [], "seconds": 0.12777}
+{"id": "germeval-dev-879", "spans": [], "seconds": 0.17286}
+{"id": "germeval-dev-880", "spans": [], "seconds": 0.15647}
+{"id": "germeval-dev-881", "spans": [], "seconds": 0.16311}
+{"id": "germeval-dev-882", "spans": [], "seconds": 0.16536}
+{"id": "germeval-dev-883", "spans": [], "seconds": 0.1513}
+{"id": "germeval-dev-884", "spans": [[0, 11, 1.0]], "seconds": 0.15615}
+{"id": "germeval-dev-885", "spans": [[26, 39, 1.0]], "seconds": 0.1439}
+{"id": "germeval-dev-886", "spans": [], "seconds": 0.21215}
+{"id": "germeval-dev-887", "spans": [], "seconds": 0.15108}
+{"id": "germeval-dev-888", "spans": [], "seconds": 0.12739}
+{"id": "germeval-dev-889", "spans": [], "seconds": 0.14169}
+{"id": "germeval-dev-890", "spans": [], "seconds": 0.13674}
+{"id": "germeval-dev-891", "spans": [], "seconds": 0.14767}
+{"id": "germeval-dev-892", "spans": [], "seconds": 0.16724}
+{"id": "germeval-dev-893", "spans": [], "seconds": 0.20612}
+{"id": "germeval-dev-894", "spans": [[0, 8, 1.0], [76, 91, 1.0]], "seconds": 0.15109}
+{"id": "germeval-dev-895", "spans": [], "seconds": 0.15469}
+{"id": "germeval-dev-896", "spans": [], "seconds": 0.12496}
+{"id": "germeval-dev-897", "spans": [[37, 44, 1.0], [49, 60, 1.0], [123, 129, 1.0]], "seconds": 0.14975}
+{"id": "germeval-dev-898", "spans": [], "seconds": 0.21738}
+{"id": "germeval-dev-899", "spans": [], "seconds": 0.12622}
+{"id": "germeval-dev-900", "spans": [], "seconds": 0.15529}
+{"id": "germeval-dev-901", "spans": [], "seconds": 0.13012}
+{"id": "germeval-dev-902", "spans": [], "seconds": 0.14413}
+{"id": "germeval-dev-903", "spans": [[42, 51, 1.0]], "seconds": 0.20522}
+{"id": "germeval-dev-904", "spans": [], "seconds": 0.14216}
+{"id": "germeval-dev-905", "spans": [], "seconds": 0.13245}
+{"id": "germeval-dev-906", "spans": [[53, 68, 1.0]], "seconds": 0.15364}
+{"id": "germeval-dev-907", "spans": [], "seconds": 0.13194}
+{"id": "germeval-dev-908", "spans": [], "seconds": 0.13362}
+{"id": "germeval-dev-909", "spans": [], "seconds": 0.12127}
+{"id": "germeval-dev-910", "spans": [], "seconds": 0.12721}
+{"id": "germeval-dev-911", "spans": [], "seconds": 0.22331}
+{"id": "germeval-dev-912", "spans": [], "seconds": 0.17865}
+{"id": "germeval-dev-913", "spans": [], "seconds": 0.16132}
+{"id": "germeval-dev-914", "spans": [], "seconds": 0.14489}
+{"id": "germeval-dev-915", "spans": [[38, 64, 1.0]], "seconds": 0.13943}
+{"id": "germeval-dev-916", "spans": [], "seconds": 0.13266}
+{"id": "germeval-dev-917", "spans": [[12, 18, 0.9999], [59, 70, 1.0]], "seconds": 0.13074}
+{"id": "germeval-dev-918", "spans": [], "seconds": 0.12987}
+{"id": "germeval-dev-919", "spans": [], "seconds": 0.13173}
+{"id": "germeval-dev-920", "spans": [], "seconds": 0.1252}
+{"id": "germeval-dev-921", "spans": [[77, 85, 0.9999]], "seconds": 0.13823}
+{"id": "germeval-dev-922", "spans": [[50, 58, 1.0]], "seconds": 0.13417}
+{"id": "germeval-dev-923", "spans": [], "seconds": 0.13632}
+{"id": "germeval-dev-924", "spans": [], "seconds": 0.15461}
+{"id": "germeval-dev-925", "spans": [], "seconds": 0.15589}
+{"id": "germeval-dev-926", "spans": [[15, 23, 1.0]], "seconds": 0.12935}
+{"id": "germeval-dev-927", "spans": [], "seconds": 0.14923}
+{"id": "germeval-dev-928", "spans": [[157, 170, 1.0]], "seconds": 0.16421}
+{"id": "germeval-dev-929", "spans": [], "seconds": 0.14589}
+{"id": "germeval-dev-930", "spans": [], "seconds": 0.1308}
+{"id": "germeval-dev-931", "spans": [], "seconds": 0.13087}
+{"id": "germeval-dev-932", "spans": [[27, 38, 1.0]], "seconds": 0.21791}
+{"id": "germeval-dev-933", "spans": [], "seconds": 0.15127}
+{"id": "germeval-dev-934", "spans": [[0, 11, 1.0]], "seconds": 0.15871}
+{"id": "germeval-dev-935", "spans": [[42, 50, 1.0]], "seconds": 0.16002}
+{"id": "germeval-dev-936", "spans": [[97, 109, 1.0]], "seconds": 0.14689}
+{"id": "germeval-dev-937", "spans": [], "seconds": 0.21871}
+{"id": "germeval-dev-938", "spans": [], "seconds": 0.16296}
+{"id": "germeval-dev-939", "spans": [[10, 27, 1.0]], "seconds": 0.14258}
+{"id": "germeval-dev-940", "spans": [], "seconds": 0.12425}
+{"id": "germeval-dev-941", "spans": [], "seconds": 0.13494}
+{"id": "germeval-dev-942", "spans": [], "seconds": 0.20709}
+{"id": "germeval-dev-943", "spans": [], "seconds": 0.20361}
+{"id": "germeval-dev-944", "spans": [], "seconds": 0.1308}
+{"id": "germeval-dev-945", "spans": [], "seconds": 0.12691}
+{"id": "germeval-dev-946", "spans": [[42, 48, 1.0], [79, 93, 1.0]], "seconds": 0.13577}
+{"id": "germeval-dev-947", "spans": [], "seconds": 0.14092}
+{"id": "germeval-dev-948", "spans": [], "seconds": 0.13291}
+{"id": "germeval-dev-949", "spans": [[56, 76, 1.0]], "seconds": 0.17615}
+{"id": "germeval-dev-950", "spans": [], "seconds": 0.13825}
+{"id": "germeval-dev-951", "spans": [[18, 26, 1.0]], "seconds": 0.15331}
+{"id": "germeval-dev-952", "spans": [], "seconds": 0.13178}
+{"id": "germeval-dev-953", "spans": [], "seconds": 0.13676}
+{"id": "germeval-dev-954", "spans": [], "seconds": 0.12064}
+{"id": "germeval-dev-955", "spans": [], "seconds": 0.12233}
+{"id": "germeval-dev-956", "spans": [], "seconds": 0.15292}
+{"id": "germeval-dev-957", "spans": [], "seconds": 0.14469}
+{"id": "germeval-dev-958", "spans": [], "seconds": 0.12824}
+{"id": "germeval-dev-959", "spans": [], "seconds": 0.16665}
+{"id": "germeval-dev-960", "spans": [[76, 81, 1.0]], "seconds": 0.13506}
+{"id": "germeval-dev-961", "spans": [[46, 53, 1.0]], "seconds": 0.13146}
+{"id": "germeval-dev-962", "spans": [], "seconds": 0.13474}
+{"id": "germeval-dev-963", "spans": [[39, 49, 1.0], [66, 78, 1.0]], "seconds": 0.22885}
+{"id": "germeval-dev-964", "spans": [], "seconds": 0.15994}
+{"id": "germeval-dev-965", "spans": [[0, 9, 1.0]], "seconds": 0.14128}
+{"id": "germeval-dev-966", "spans": [], "seconds": 0.16587}
+{"id": "germeval-dev-967", "spans": [[24, 39, 1.0]], "seconds": 0.13501}
+{"id": "germeval-dev-968", "spans": [], "seconds": 0.17201}
+{"id": "germeval-dev-969", "spans": [], "seconds": 0.13016}
+{"id": "germeval-dev-970", "spans": [], "seconds": 0.23045}
+{"id": "germeval-dev-971", "spans": [], "seconds": 0.1412}
+{"id": "germeval-dev-972", "spans": [], "seconds": 0.15084}
+{"id": "germeval-dev-973", "spans": [], "seconds": 0.13653}
+{"id": "germeval-dev-974", "spans": [[60, 84, 1.0]], "seconds": 0.15466}
+{"id": "germeval-dev-975", "spans": [[0, 4, 1.0]], "seconds": 0.1376}
+{"id": "germeval-dev-976", "spans": [], "seconds": 0.21875}
+{"id": "germeval-dev-977", "spans": [[21, 27, 1.0]], "seconds": 0.21286}
+{"id": "germeval-dev-978", "spans": [], "seconds": 0.15035}
+{"id": "germeval-dev-979", "spans": [[58, 62, 1.0]], "seconds": 0.15838}
+{"id": "germeval-dev-980", "spans": [], "seconds": 0.1537}
+{"id": "germeval-dev-981", "spans": [], "seconds": 0.13549}
+{"id": "germeval-dev-982", "spans": [], "seconds": 0.14736}
+{"id": "germeval-dev-983", "spans": [[97, 107, 1.0]], "seconds": 0.1682}
+{"id": "germeval-dev-984", "spans": [], "seconds": 0.20739}
+{"id": "germeval-dev-985", "spans": [], "seconds": 0.13388}
+{"id": "germeval-dev-986", "spans": [], "seconds": 0.12797}
+{"id": "germeval-dev-987", "spans": [], "seconds": 0.15461}
+{"id": "germeval-dev-988", "spans": [], "seconds": 0.16796}
+{"id": "germeval-dev-989", "spans": [[40, 52, 1.0], [60, 66, 1.0]], "seconds": 0.14386}
+{"id": "germeval-dev-990", "spans": [], "seconds": 0.13967}
+{"id": "germeval-dev-991", "spans": [], "seconds": 0.21673}
+{"id": "germeval-dev-992", "spans": [], "seconds": 0.24752}
+{"id": "germeval-dev-993", "spans": [], "seconds": 0.14772}
+{"id": "germeval-dev-994", "spans": [], "seconds": 0.14055}
+{"id": "germeval-dev-995", "spans": [], "seconds": 0.13811}
+{"id": "germeval-dev-996", "spans": [[21, 26, 1.0]], "seconds": 0.1352}
+{"id": "germeval-dev-997", "spans": [], "seconds": 0.14716}
+{"id": "germeval-dev-998", "spans": [], "seconds": 0.12858}
+{"id": "germeval-dev-999", "spans": [], "seconds": 0.15409}
+{"id": "germeval-dev-1000", "spans": [], "seconds": 0.15129}
+{"id": "germeval-dev-1001", "spans": [], "seconds": 0.15414}
+{"id": "germeval-dev-1002", "spans": [], "seconds": 0.17171}
+{"id": "germeval-dev-1003", "spans": [], "seconds": 0.26712}
+{"id": "germeval-dev-1004", "spans": [], "seconds": 0.13765}
+{"id": "germeval-dev-1005", "spans": [], "seconds": 0.13319}
+{"id": "germeval-dev-1006", "spans": [], "seconds": 0.13927}
+{"id": "germeval-dev-1007", "spans": [], "seconds": 0.1534}
+{"id": "germeval-dev-1008", "spans": [], "seconds": 0.13386}
+{"id": "germeval-dev-1009", "spans": [], "seconds": 0.15383}
+{"id": "germeval-dev-1010", "spans": [], "seconds": 0.1461}
+{"id": "germeval-dev-1011", "spans": [], "seconds": 0.13015}
+{"id": "germeval-dev-1012", "spans": [], "seconds": 0.12845}
+{"id": "germeval-dev-1013", "spans": [], "seconds": 0.14463}
+{"id": "germeval-dev-1014", "spans": [], "seconds": 0.1406}
+{"id": "germeval-dev-1015", "spans": [], "seconds": 0.15604}
+{"id": "germeval-dev-1016", "spans": [], "seconds": 0.13117}
+{"id": "germeval-dev-1017", "spans": [], "seconds": 0.20563}
+{"id": "germeval-dev-1018", "spans": [[33, 40, 1.0]], "seconds": 0.13141}
+{"id": "germeval-dev-1019", "spans": [], "seconds": 0.15461}
+{"id": "germeval-dev-1020", "spans": [], "seconds": 0.1332}
+{"id": "germeval-dev-1021", "spans": [[28, 43, 1.0]], "seconds": 0.20833}
+{"id": "germeval-dev-1022", "spans": [], "seconds": 0.13313}
+{"id": "germeval-dev-1023", "spans": [], "seconds": 0.17697}
+{"id": "germeval-dev-1024", "spans": [], "seconds": 0.13492}
+{"id": "germeval-dev-1025", "spans": [], "seconds": 0.161}
+{"id": "germeval-dev-1026", "spans": [], "seconds": 0.12646}
+{"id": "germeval-dev-1027", "spans": [], "seconds": 0.14684}
+{"id": "germeval-dev-1028", "spans": [], "seconds": 0.13525}
+{"id": "germeval-dev-1029", "spans": [[0, 6, 1.0], [25, 36, 1.0], [114, 119, 1.0]], "seconds": 0.15785}
+{"id": "germeval-dev-1030", "spans": [], "seconds": 0.12984}
+{"id": "germeval-dev-1031", "spans": [[7, 18, 1.0]], "seconds": 0.14899}
+{"id": "germeval-dev-1032", "spans": [[84, 98, 1.0]], "seconds": 0.14163}
+{"id": "germeval-dev-1033", "spans": [], "seconds": 0.1479}
+{"id": "germeval-dev-1034", "spans": [], "seconds": 0.13427}
+{"id": "germeval-dev-1035", "spans": [], "seconds": 0.14769}
+{"id": "germeval-dev-1036", "spans": [[34, 45, 1.0]], "seconds": 0.14285}
+{"id": "germeval-dev-1037", "spans": [], "seconds": 0.16172}
+{"id": "germeval-dev-1038", "spans": [], "seconds": 0.13461}
+{"id": "germeval-dev-1039", "spans": [], "seconds": 0.13807}
+{"id": "germeval-dev-1040", "spans": [[3, 11, 1.0]], "seconds": 0.14529}
+{"id": "germeval-dev-1041", "spans": [], "seconds": 0.19953}
+{"id": "germeval-dev-1042", "spans": [[14, 27, 1.0]], "seconds": 0.15208}
+{"id": "germeval-dev-1043", "spans": [[10, 15, 1.0]], "seconds": 0.14892}
+{"id": "germeval-dev-1044", "spans": [[117, 122, 0.9989]], "seconds": 0.16095}
+{"id": "germeval-dev-1045", "spans": [], "seconds": 0.14878}
+{"id": "germeval-dev-1046", "spans": [], "seconds": 0.1511}
+{"id": "germeval-dev-1047", "spans": [], "seconds": 0.14724}
+{"id": "germeval-dev-1048", "spans": [], "seconds": 0.14282}
+{"id": "germeval-dev-1049", "spans": [], "seconds": 0.15653}
+{"id": "germeval-dev-1050", "spans": [], "seconds": 0.15259}
+{"id": "germeval-dev-1051", "spans": [], "seconds": 0.1512}
+{"id": "germeval-dev-1052", "spans": [], "seconds": 0.20606}
+{"id": "germeval-dev-1053", "spans": [], "seconds": 0.16574}
+{"id": "germeval-dev-1054", "spans": [], "seconds": 0.12483}
+{"id": "germeval-dev-1055", "spans": [[0, 14, 1.0], [39, 51, 1.0]], "seconds": 0.15067}
+{"id": "germeval-dev-1056", "spans": [], "seconds": 0.13881}
+{"id": "germeval-dev-1057", "spans": [], "seconds": 0.13036}
+{"id": "germeval-dev-1058", "spans": [[7, 21, 1.0], [24, 33, 1.0]], "seconds": 0.15557}
+{"id": "germeval-dev-1059", "spans": [], "seconds": 0.14321}
+{"id": "germeval-dev-1060", "spans": [], "seconds": 0.12507}
+{"id": "germeval-dev-1061", "spans": [], "seconds": 0.20839}
+{"id": "germeval-dev-1062", "spans": [], "seconds": 0.2327}
+{"id": "germeval-dev-1063", "spans": [], "seconds": 0.16625}
+{"id": "germeval-dev-1064", "spans": [], "seconds": 0.13032}
+{"id": "germeval-dev-1065", "spans": [], "seconds": 0.12596}
+{"id": "germeval-dev-1066", "spans": [], "seconds": 0.12281}
+{"id": "germeval-dev-1067", "spans": [], "seconds": 0.22335}
+{"id": "germeval-dev-1068", "spans": [], "seconds": 0.1424}
+{"id": "germeval-dev-1069", "spans": [], "seconds": 0.12607}
+{"id": "germeval-dev-1070", "spans": [], "seconds": 0.1334}
+{"id": "germeval-dev-1071", "spans": [[0, 15, 1.0]], "seconds": 0.13191}
+{"id": "germeval-dev-1072", "spans": [], "seconds": 0.13441}
+{"id": "germeval-dev-1073", "spans": [], "seconds": 0.1246}
+{"id": "germeval-dev-1074", "spans": [[59, 63, 1.0], [113, 118, 1.0], [128, 131, 0.9999], [140, 144, 1.0], [154, 157, 0.9998]], "seconds": 0.21268}
+{"id": "germeval-dev-1075", "spans": [], "seconds": 0.13704}
+{"id": "germeval-dev-1076", "spans": [[30, 40, 1.0]], "seconds": 0.20387}
+{"id": "germeval-dev-1077", "spans": [], "seconds": 0.15467}
+{"id": "germeval-dev-1078", "spans": [], "seconds": 0.1393}
+{"id": "germeval-dev-1079", "spans": [], "seconds": 0.14949}
+{"id": "germeval-dev-1080", "spans": [[8, 15, 1.0]], "seconds": 0.15512}
+{"id": "germeval-dev-1081", "spans": [], "seconds": 0.1413}
+{"id": "germeval-dev-1082", "spans": [[0, 12, 1.0]], "seconds": 0.17727}
+{"id": "germeval-dev-1083", "spans": [], "seconds": 0.15193}
+{"id": "germeval-dev-1084", "spans": [], "seconds": 0.13338}
+{"id": "germeval-dev-1085", "spans": [], "seconds": 0.12744}
+{"id": "germeval-dev-1086", "spans": [], "seconds": 0.14406}
+{"id": "germeval-dev-1087", "spans": [[28, 35, 1.0], [40, 46, 1.0]], "seconds": 0.14353}
+{"id": "germeval-dev-1088", "spans": [], "seconds": 0.12953}
+{"id": "germeval-dev-1089", "spans": [], "seconds": 0.12252}
+{"id": "germeval-dev-1090", "spans": [], "seconds": 0.14071}
+{"id": "germeval-dev-1091", "spans": [], "seconds": 0.15756}
+{"id": "germeval-dev-1092", "spans": [], "seconds": 0.14058}
+{"id": "germeval-dev-1093", "spans": [], "seconds": 0.22315}
+{"id": "germeval-dev-1094", "spans": [], "seconds": 0.15104}
+{"id": "germeval-dev-1095", "spans": [[0, 10, 0.9998], [22, 27, 0.9999], [30, 36, 1.0], [41, 51, 1.0], [72, 79, 1.0], [105, 110, 1.0]], "seconds": 0.15131}
+{"id": "germeval-dev-1096", "spans": [], "seconds": 0.12805}
+{"id": "germeval-dev-1097", "spans": [], "seconds": 0.13799}
+{"id": "germeval-dev-1098", "spans": [], "seconds": 0.14122}
+{"id": "germeval-dev-1099", "spans": [[60, 64, 1.0]], "seconds": 0.13321}
+{"id": "germeval-dev-1100", "spans": [], "seconds": 0.13863}
+{"id": "germeval-dev-1101", "spans": [], "seconds": 0.20418}
+{"id": "germeval-dev-1102", "spans": [], "seconds": 0.13903}
+{"id": "germeval-dev-1103", "spans": [[10, 25, 1.0]], "seconds": 0.13025}
+{"id": "germeval-dev-1104", "spans": [], "seconds": 0.14868}
+{"id": "germeval-dev-1105", "spans": [], "seconds": 0.14224}
+{"id": "germeval-dev-1106", "spans": [[14, 27, 1.0]], "seconds": 0.12511}
+{"id": "germeval-dev-1107", "spans": [[0, 7, 1.0]], "seconds": 0.15383}
+{"id": "germeval-dev-1108", "spans": [], "seconds": 0.13479}
+{"id": "germeval-dev-1109", "spans": [], "seconds": 0.14304}
+{"id": "germeval-dev-1110", "spans": [[42, 48, 0.9999]], "seconds": 0.14748}
+{"id": "germeval-dev-1111", "spans": [], "seconds": 0.16313}
+{"id": "germeval-dev-1112", "spans": [[16, 29, 1.0]], "seconds": 0.13901}
+{"id": "germeval-dev-1113", "spans": [], "seconds": 0.13747}
+{"id": "germeval-dev-1114", "spans": [], "seconds": 0.13787}
+{"id": "germeval-dev-1115", "spans": [[44, 51, 1.0], [120, 127, 0.9998]], "seconds": 0.16201}
+{"id": "germeval-dev-1116", "spans": [], "seconds": 0.13199}
+{"id": "germeval-dev-1117", "spans": [], "seconds": 0.14281}
+{"id": "germeval-dev-1118", "spans": [], "seconds": 0.2117}
+{"id": "germeval-dev-1119", "spans": [], "seconds": 0.1308}
+{"id": "germeval-dev-1120", "spans": [], "seconds": 0.14762}
+{"id": "germeval-dev-1121", "spans": [], "seconds": 0.20901}
+{"id": "germeval-dev-1122", "spans": [], "seconds": 0.13093}
+{"id": "germeval-dev-1123", "spans": [], "seconds": 0.1365}
+{"id": "germeval-dev-1124", "spans": [], "seconds": 0.20897}
+{"id": "germeval-dev-1125", "spans": [], "seconds": 0.13483}
+{"id": "germeval-dev-1126", "spans": [], "seconds": 0.15275}
+{"id": "germeval-dev-1127", "spans": [[0, 6, 1.0]], "seconds": 0.16446}
+{"id": "germeval-dev-1128", "spans": [], "seconds": 0.15969}
+{"id": "germeval-dev-1129", "spans": [], "seconds": 0.14268}
+{"id": "germeval-dev-1130", "spans": [], "seconds": 0.15662}
+{"id": "germeval-dev-1131", "spans": [], "seconds": 0.16722}
+{"id": "germeval-dev-1132", "spans": [[63, 78, 1.0]], "seconds": 0.13172}
+{"id": "germeval-dev-1133", "spans": [[19, 32, 1.0]], "seconds": 0.17069}
+{"id": "germeval-dev-1134", "spans": [], "seconds": 0.1492}
+{"id": "germeval-dev-1135", "spans": [], "seconds": 0.16443}
+{"id": "germeval-dev-1136", "spans": [], "seconds": 0.15934}
+{"id": "germeval-dev-1137", "spans": [], "seconds": 0.16166}
+{"id": "germeval-dev-1138", "spans": [], "seconds": 0.14199}
+{"id": "germeval-dev-1139", "spans": [], "seconds": 0.15505}
+{"id": "germeval-dev-1140", "spans": [], "seconds": 0.12902}
+{"id": "germeval-dev-1141", "spans": [], "seconds": 0.14685}
+{"id": "germeval-dev-1142", "spans": [], "seconds": 0.15252}
+{"id": "germeval-dev-1143", "spans": [], "seconds": 0.13066}
+{"id": "germeval-dev-1144", "spans": [], "seconds": 0.13579}
+{"id": "germeval-dev-1145", "spans": [], "seconds": 0.13153}
+{"id": "germeval-dev-1146", "spans": [[19, 23, 1.0]], "seconds": 0.15608}
+{"id": "germeval-dev-1147", "spans": [], "seconds": 0.15741}
+{"id": "germeval-dev-1148", "spans": [], "seconds": 0.14061}
+{"id": "germeval-dev-1149", "spans": [], "seconds": 0.2001}
+{"id": "germeval-dev-1150", "spans": [], "seconds": 0.26181}
+{"id": "germeval-dev-1151", "spans": [], "seconds": 0.1526}
+{"id": "germeval-dev-1152", "spans": [], "seconds": 0.1929}
+{"id": "germeval-dev-1153", "spans": [[12, 22, 1.0], [76, 92, 1.0]], "seconds": 0.25196}
+{"id": "germeval-dev-1154", "spans": [], "seconds": 0.16069}
+{"id": "germeval-dev-1155", "spans": [], "seconds": 0.17668}
+{"id": "germeval-dev-1156", "spans": [[80, 97, 1.0]], "seconds": 0.17391}
+{"id": "germeval-dev-1157", "spans": [[79, 87, 1.0]], "seconds": 0.21417}
+{"id": "germeval-dev-1158", "spans": [], "seconds": 0.1489}
+{"id": "germeval-dev-1159", "spans": [], "seconds": 0.17002}
+{"id": "germeval-dev-1160", "spans": [], "seconds": 0.13156}
+{"id": "germeval-dev-1161", "spans": [], "seconds": 0.1384}
+{"id": "germeval-dev-1162", "spans": [[90, 100, 1.0], [110, 120, 1.0], [132, 152, 1.0]], "seconds": 0.2408}
+{"id": "germeval-dev-1163", "spans": [], "seconds": 0.14306}
+{"id": "germeval-dev-1164", "spans": [[0, 8, 1.0]], "seconds": 0.2281}
+{"id": "germeval-dev-1165", "spans": [], "seconds": 0.16109}
+{"id": "germeval-dev-1166", "spans": [], "seconds": 0.15631}
+{"id": "germeval-dev-1167", "spans": [[15, 26, 1.0]], "seconds": 0.13536}
+{"id": "germeval-dev-1168", "spans": [], "seconds": 0.15598}
+{"id": "germeval-dev-1169", "spans": [], "seconds": 0.13626}
+{"id": "germeval-dev-1170", "spans": [], "seconds": 0.13515}
+{"id": "germeval-dev-1171", "spans": [], "seconds": 0.14222}
+{"id": "germeval-dev-1172", "spans": [], "seconds": 0.13169}
+{"id": "germeval-dev-1173", "spans": [[107, 112, 1.0]], "seconds": 0.19177}
+{"id": "germeval-dev-1174", "spans": [], "seconds": 0.16761}
+{"id": "germeval-dev-1175", "spans": [], "seconds": 0.14414}
+{"id": "germeval-dev-1176", "spans": [], "seconds": 0.12659}
+{"id": "germeval-dev-1177", "spans": [], "seconds": 0.12842}
+{"id": "germeval-dev-1178", "spans": [[25, 35, 1.0], [63, 78, 1.0]], "seconds": 0.19495}
+{"id": "germeval-dev-1179", "spans": [], "seconds": 0.15099}
+{"id": "germeval-dev-1180", "spans": [], "seconds": 0.17443}
+{"id": "germeval-dev-1181", "spans": [], "seconds": 0.15966}
+{"id": "germeval-dev-1182", "spans": [], "seconds": 0.19147}
+{"id": "germeval-dev-1183", "spans": [[40, 53, 1.0]], "seconds": 0.17746}
+{"id": "germeval-dev-1184", "spans": [], "seconds": 0.1584}
+{"id": "germeval-dev-1185", "spans": [[7, 15, 0.9678], [42, 58, 1.0]], "seconds": 0.14289}
+{"id": "germeval-dev-1186", "spans": [], "seconds": 0.14053}
+{"id": "germeval-dev-1187", "spans": [], "seconds": 0.14738}
+{"id": "germeval-dev-1188", "spans": [], "seconds": 0.1733}
+{"id": "germeval-dev-1189", "spans": [[45, 50, 1.0]], "seconds": 0.15221}
+{"id": "germeval-dev-1190", "spans": [], "seconds": 0.14238}
+{"id": "germeval-dev-1191", "spans": [], "seconds": 0.23436}
+{"id": "germeval-dev-1192", "spans": [[31, 48, 1.0]], "seconds": 0.19944}
+{"id": "germeval-dev-1193", "spans": [], "seconds": 0.15906}
+{"id": "germeval-dev-1194", "spans": [], "seconds": 0.13762}
+{"id": "germeval-dev-1195", "spans": [], "seconds": 0.15372}
+{"id": "germeval-dev-1196", "spans": [], "seconds": 0.14916}
+{"id": "germeval-dev-1197", "spans": [[27, 43, 1.0], [107, 127, 1.0], [132, 141, 1.0]], "seconds": 0.2626}
+{"id": "germeval-dev-1198", "spans": [], "seconds": 0.16204}
+{"id": "germeval-dev-1199", "spans": [], "seconds": 0.15249}
+{"id": "germeval-dev-1200", "spans": [], "seconds": 0.14089}
+{"id": "germeval-dev-1201", "spans": [[49, 59, 1.0]], "seconds": 0.17514}
+{"id": "germeval-dev-1202", "spans": [[0, 12, 1.0]], "seconds": 0.17664}
+{"id": "germeval-dev-1203", "spans": [], "seconds": 0.15585}
+{"id": "germeval-dev-1204", "spans": [], "seconds": 0.19764}
+{"id": "germeval-dev-1205", "spans": [], "seconds": 0.19968}
+{"id": "germeval-dev-1206", "spans": [[48, 54, 1.0]], "seconds": 0.18176}
+{"id": "germeval-dev-1207", "spans": [[104, 122, 1.0]], "seconds": 0.17776}
+{"id": "germeval-dev-1208", "spans": [[47, 58, 1.0]], "seconds": 0.19308}
+{"id": "germeval-dev-1209", "spans": [], "seconds": 0.14617}
+{"id": "germeval-dev-1210", "spans": [], "seconds": 0.16806}
+{"id": "germeval-dev-1211", "spans": [], "seconds": 0.29521}
+{"id": "germeval-dev-1212", "spans": [], "seconds": 0.15543}
+{"id": "germeval-dev-1213", "spans": [], "seconds": 0.16324}
+{"id": "germeval-dev-1214", "spans": [[0, 9, 0.9999], [22, 43, 0.9995]], "seconds": 0.2334}
+{"id": "germeval-dev-1215", "spans": [[22, 33, 1.0]], "seconds": 0.14203}
+{"id": "germeval-dev-1216", "spans": [[0, 7, 1.0]], "seconds": 0.13926}
+{"id": "germeval-dev-1217", "spans": [[0, 6, 1.0]], "seconds": 0.16152}
+{"id": "germeval-dev-1218", "spans": [], "seconds": 0.14329}
+{"id": "germeval-dev-1219", "spans": [], "seconds": 0.12809}
+{"id": "germeval-dev-1220", "spans": [[56, 62, 1.0]], "seconds": 0.18074}
+{"id": "germeval-dev-1221", "spans": [], "seconds": 0.17935}
+{"id": "germeval-dev-1222", "spans": [], "seconds": 0.16446}
+{"id": "germeval-dev-1223", "spans": [[79, 91, 1.0]], "seconds": 0.15729}
+{"id": "germeval-dev-1224", "spans": [[29, 37, 1.0]], "seconds": 0.17291}
+{"id": "germeval-dev-1225", "spans": [], "seconds": 0.16379}
+{"id": "germeval-dev-1226", "spans": [[36, 45, 1.0]], "seconds": 0.15601}
+{"id": "germeval-dev-1227", "spans": [], "seconds": 0.14359}
+{"id": "germeval-dev-1228", "spans": [], "seconds": 0.26456}
+{"id": "germeval-dev-1229", "spans": [], "seconds": 0.24803}
+{"id": "germeval-dev-1230", "spans": [], "seconds": 0.14275}
+{"id": "germeval-dev-1231", "spans": [], "seconds": 0.15996}
+{"id": "germeval-dev-1232", "spans": [[45, 52, 1.0]], "seconds": 0.13365}
+{"id": "germeval-dev-1233", "spans": [], "seconds": 0.15825}
+{"id": "germeval-dev-1234", "spans": [], "seconds": 0.18361}
+{"id": "germeval-dev-1235", "spans": [], "seconds": 0.13846}
+{"id": "germeval-dev-1236", "spans": [], "seconds": 0.1433}
+{"id": "germeval-dev-1237", "spans": [[43, 49, 1.0]], "seconds": 0.26885}
+{"id": "germeval-dev-1238", "spans": [], "seconds": 0.14139}
+{"id": "germeval-dev-1239", "spans": [], "seconds": 0.16971}
+{"id": "germeval-dev-1240", "spans": [[96, 141, 0.9999]], "seconds": 0.19241}
+{"id": "germeval-dev-1241", "spans": [[0, 5, 1.0]], "seconds": 0.13464}
+{"id": "germeval-dev-1242", "spans": [], "seconds": 0.13023}
+{"id": "germeval-dev-1243", "spans": [], "seconds": 0.15797}
+{"id": "germeval-dev-1244", "spans": [], "seconds": 0.15578}
+{"id": "germeval-dev-1245", "spans": [], "seconds": 0.13386}
+{"id": "germeval-dev-1246", "spans": [[31, 47, 1.0]], "seconds": 0.19835}
+{"id": "germeval-dev-1247", "spans": [[41, 52, 1.0]], "seconds": 0.14042}
+{"id": "germeval-dev-1248", "spans": [[95, 107, 1.0]], "seconds": 0.15568}
+{"id": "germeval-dev-1249", "spans": [], "seconds": 0.14398}
+{"id": "germeval-dev-1250", "spans": [], "seconds": 0.14632}
+{"id": "germeval-dev-1251", "spans": [[38, 52, 1.0]], "seconds": 0.15858}
+{"id": "germeval-dev-1252", "spans": [[3, 9, 1.0], [36, 41, 1.0]], "seconds": 0.13337}
+{"id": "germeval-dev-1253", "spans": [], "seconds": 0.18442}
+{"id": "germeval-dev-1254", "spans": [], "seconds": 0.15735}
+{"id": "germeval-dev-1255", "spans": [], "seconds": 0.16273}
+{"id": "germeval-dev-1256", "spans": [], "seconds": 0.13167}
+{"id": "germeval-dev-1257", "spans": [], "seconds": 0.13553}
+{"id": "germeval-dev-1258", "spans": [], "seconds": 0.17551}
+{"id": "germeval-dev-1259", "spans": [], "seconds": 0.14038}
+{"id": "germeval-dev-1260", "spans": [], "seconds": 0.15}
+{"id": "germeval-dev-1261", "spans": [], "seconds": 0.14282}
+{"id": "germeval-dev-1262", "spans": [], "seconds": 0.18355}
+{"id": "germeval-dev-1263", "spans": [], "seconds": 0.18489}
+{"id": "germeval-dev-1264", "spans": [], "seconds": 0.14065}
+{"id": "germeval-dev-1265", "spans": [], "seconds": 0.16977}
+{"id": "germeval-dev-1266", "spans": [[42, 66, 1.0]], "seconds": 0.14657}
+{"id": "germeval-dev-1267", "spans": [], "seconds": 0.18403}
+{"id": "germeval-dev-1268", "spans": [], "seconds": 0.19849}
+{"id": "germeval-dev-1269", "spans": [], "seconds": 0.16407}
+{"id": "germeval-dev-1270", "spans": [], "seconds": 0.17258}
+{"id": "germeval-dev-1271", "spans": [], "seconds": 0.13039}
+{"id": "germeval-dev-1272", "spans": [], "seconds": 0.19978}
+{"id": "germeval-dev-1273", "spans": [], "seconds": 0.17361}
+{"id": "germeval-dev-1274", "spans": [], "seconds": 0.14189}
+{"id": "germeval-dev-1275", "spans": [[12, 18, 1.0]], "seconds": 0.13578}
+{"id": "germeval-dev-1276", "spans": [], "seconds": 0.17325}
+{"id": "germeval-dev-1277", "spans": [], "seconds": 0.15186}
+{"id": "germeval-dev-1278", "spans": [[60, 69, 0.9999]], "seconds": 0.19211}
+{"id": "germeval-dev-1279", "spans": [], "seconds": 0.16415}
+{"id": "germeval-dev-1280", "spans": [], "seconds": 0.16466}
+{"id": "germeval-dev-1281", "spans": [[90, 103, 1.0], [131, 141, 1.0]], "seconds": 0.2032}
+{"id": "germeval-dev-1282", "spans": [], "seconds": 0.25921}
+{"id": "germeval-dev-1283", "spans": [], "seconds": 0.23735}
+{"id": "germeval-dev-1284", "spans": [], "seconds": 0.15296}
+{"id": "germeval-dev-1285", "spans": [[4, 10, 1.0], [13, 17, 1.0], [22, 25, 1.0]], "seconds": 0.13711}
+{"id": "germeval-dev-1286", "spans": [], "seconds": 0.13509}
+{"id": "germeval-dev-1287", "spans": [], "seconds": 0.17377}
+{"id": "germeval-dev-1288", "spans": [], "seconds": 0.19254}
+{"id": "germeval-dev-1289", "spans": [], "seconds": 0.14756}
+{"id": "germeval-dev-1290", "spans": [], "seconds": 0.15804}
+{"id": "germeval-dev-1291", "spans": [], "seconds": 0.16169}
+{"id": "germeval-dev-1292", "spans": [[22, 34, 1.0], [76, 90, 1.0]], "seconds": 0.2663}
+{"id": "germeval-dev-1293", "spans": [], "seconds": 0.15263}
+{"id": "germeval-dev-1294", "spans": [], "seconds": 0.1235}
+{"id": "germeval-dev-1295", "spans": [], "seconds": 0.20479}
+{"id": "germeval-dev-1296", "spans": [[21, 38, 1.0]], "seconds": 0.17051}
+{"id": "germeval-dev-1297", "spans": [], "seconds": 0.17166}
+{"id": "germeval-dev-1298", "spans": [], "seconds": 0.19581}
+{"id": "germeval-dev-1299", "spans": [[67, 71, 1.0], [129, 143, 1.0]], "seconds": 0.26892}
+{"id": "germeval-dev-1300", "spans": [], "seconds": 0.14617}
+{"id": "germeval-dev-1301", "spans": [], "seconds": 0.13334}
+{"id": "germeval-dev-1302", "spans": [], "seconds": 0.15034}
+{"id": "germeval-dev-1303", "spans": [[37, 44, 1.0]], "seconds": 0.14349}
+{"id": "germeval-dev-1304", "spans": [], "seconds": 0.26217}
+{"id": "germeval-dev-1305", "spans": [], "seconds": 0.15682}
+{"id": "germeval-dev-1306", "spans": [], "seconds": 0.15164}
+{"id": "germeval-dev-1307", "spans": [], "seconds": 0.24072}
+{"id": "germeval-dev-1308", "spans": [], "seconds": 0.16158}
+{"id": "germeval-dev-1309", "spans": [[79, 84, 1.0]], "seconds": 0.15415}
+{"id": "germeval-dev-1310", "spans": [[20, 30, 1.0], [33, 46, 1.0], [49, 62, 1.0], [86, 101, 1.0]], "seconds": 0.15696}
+{"id": "germeval-dev-1311", "spans": [], "seconds": 0.15284}
+{"id": "germeval-dev-1312", "spans": [], "seconds": 0.13893}
+{"id": "germeval-dev-1313", "spans": [], "seconds": 0.15646}
+{"id": "germeval-dev-1314", "spans": [], "seconds": 0.14496}
+{"id": "germeval-dev-1315", "spans": [], "seconds": 0.26602}
+{"id": "germeval-dev-1316", "spans": [], "seconds": 0.25872}
+{"id": "germeval-dev-1317", "spans": [], "seconds": 0.13849}
+{"id": "germeval-dev-1318", "spans": [], "seconds": 0.14612}
+{"id": "germeval-dev-1319", "spans": [[51, 55, 1.0]], "seconds": 0.16712}
+{"id": "germeval-dev-1320", "spans": [], "seconds": 0.14593}
+{"id": "germeval-dev-1321", "spans": [[39, 44, 1.0], [94, 111, 1.0]], "seconds": 0.16473}
+{"id": "germeval-dev-1322", "spans": [], "seconds": 0.16071}
+{"id": "germeval-dev-1323", "spans": [[57, 72, 1.0]], "seconds": 0.20522}
+{"id": "germeval-dev-1324", "spans": [], "seconds": 0.17234}
+{"id": "germeval-dev-1325", "spans": [[0, 5, 1.0]], "seconds": 0.16264}
+{"id": "germeval-dev-1326", "spans": [[32, 39, 1.0]], "seconds": 0.14917}
+{"id": "germeval-dev-1327", "spans": [[23, 29, 0.9989]], "seconds": 0.13919}
+{"id": "germeval-dev-1328", "spans": [[53, 64, 1.0]], "seconds": 0.21374}
+{"id": "germeval-dev-1329", "spans": [], "seconds": 0.15762}
+{"id": "germeval-dev-1330", "spans": [], "seconds": 0.14106}
+{"id": "germeval-dev-1331", "spans": [], "seconds": 0.167}
+{"id": "germeval-dev-1332", "spans": [], "seconds": 0.15449}
+{"id": "germeval-dev-1333", "spans": [[77, 88, 0.9942], [120, 127, 0.9238]], "seconds": 0.27178}
+{"id": "germeval-dev-1334", "spans": [[165, 175, 0.9999]], "seconds": 0.28641}
+{"id": "germeval-dev-1335", "spans": [], "seconds": 0.17868}
+{"id": "germeval-dev-1336", "spans": [], "seconds": 0.17042}
+{"id": "germeval-dev-1337", "spans": [], "seconds": 0.16118}
+{"id": "germeval-dev-1338", "spans": [], "seconds": 0.15809}
+{"id": "germeval-dev-1339", "spans": [], "seconds": 0.16133}
+{"id": "germeval-dev-1340", "spans": [], "seconds": 0.27821}
+{"id": "germeval-dev-1341", "spans": [], "seconds": 0.1627}
+{"id": "germeval-dev-1342", "spans": [], "seconds": 0.13084}
+{"id": "germeval-dev-1343", "spans": [], "seconds": 0.12704}
+{"id": "germeval-dev-1344", "spans": [], "seconds": 0.25515}
+{"id": "germeval-dev-1345", "spans": [], "seconds": 0.13025}
+{"id": "germeval-dev-1346", "spans": [[129, 140, 1.0]], "seconds": 0.30635}
+{"id": "germeval-dev-1347", "spans": [], "seconds": 0.14618}
+{"id": "germeval-dev-1348", "spans": [], "seconds": 0.14007}
+{"id": "germeval-dev-1349", "spans": [[126, 130, 0.8123]], "seconds": 0.25321}
+{"id": "germeval-dev-1350", "spans": [], "seconds": 0.18949}
+{"id": "germeval-dev-1351", "spans": [], "seconds": 0.13076}
+{"id": "germeval-dev-1352", "spans": [], "seconds": 0.24208}
+{"id": "germeval-dev-1353", "spans": [[0, 7, 1.0]], "seconds": 0.14518}
+{"id": "germeval-dev-1354", "spans": [[154, 160, 0.9998], [163, 170, 0.9999]], "seconds": 0.3495}
+{"id": "germeval-dev-1355", "spans": [[30, 37, 1.0], [40, 45, 1.0], [50, 57, 1.0]], "seconds": 0.18259}
+{"id": "germeval-dev-1356", "spans": [], "seconds": 0.16979}
+{"id": "germeval-dev-1357", "spans": [[38, 54, 1.0]], "seconds": 0.19645}
+{"id": "germeval-dev-1358", "spans": [[18, 33, 1.0]], "seconds": 0.14547}
+{"id": "germeval-dev-1359", "spans": [[112, 127, 1.0]], "seconds": 0.16572}
+{"id": "germeval-dev-1360", "spans": [], "seconds": 0.13532}
+{"id": "germeval-dev-1361", "spans": [[0, 8, 1.0]], "seconds": 0.18623}
+{"id": "germeval-dev-1362", "spans": [], "seconds": 0.16413}
+{"id": "germeval-dev-1363", "spans": [], "seconds": 0.16604}
+{"id": "germeval-dev-1364", "spans": [], "seconds": 0.26217}
+{"id": "germeval-dev-1365", "spans": [], "seconds": 0.14099}
+{"id": "germeval-dev-1366", "spans": [[74, 88, 1.0]], "seconds": 0.16325}
+{"id": "germeval-dev-1367", "spans": [], "seconds": 0.17966}
+{"id": "germeval-dev-1368", "spans": [], "seconds": 0.18743}
+{"id": "germeval-dev-1369", "spans": [], "seconds": 0.14637}
+{"id": "germeval-dev-1370", "spans": [[0, 9, 0.6031], [10, 13, 0.9439]], "seconds": 0.14003}
+{"id": "germeval-dev-1371", "spans": [[88, 99, 1.0], [128, 134, 1.0]], "seconds": 0.18257}
+{"id": "germeval-dev-1372", "spans": [[44, 56, 1.0], [128, 133, 1.0]], "seconds": 0.25174}
+{"id": "germeval-dev-1373", "spans": [[28, 40, 1.0]], "seconds": 0.15617}
+{"id": "germeval-dev-1374", "spans": [], "seconds": 0.16187}
+{"id": "germeval-dev-1375", "spans": [], "seconds": 0.13368}
+{"id": "germeval-dev-1376", "spans": [], "seconds": 0.15003}
+{"id": "germeval-dev-1377", "spans": [], "seconds": 0.1289}
+{"id": "germeval-dev-1378", "spans": [], "seconds": 0.1522}
+{"id": "germeval-dev-1379", "spans": [[32, 41, 1.0], [67, 72, 1.0]], "seconds": 0.27525}
+{"id": "germeval-dev-1380", "spans": [], "seconds": 0.14623}
+{"id": "germeval-dev-1381", "spans": [], "seconds": 0.17197}
+{"id": "germeval-dev-1382", "spans": [], "seconds": 0.25091}
+{"id": "germeval-dev-1383", "spans": [[16, 32, 1.0]], "seconds": 0.19003}
+{"id": "germeval-dev-1384", "spans": [], "seconds": 0.14796}
+{"id": "germeval-dev-1385", "spans": [[0, 7, 1.0], [38, 43, 0.9999]], "seconds": 0.15189}
+{"id": "germeval-dev-1386", "spans": [], "seconds": 0.20665}
+{"id": "germeval-dev-1387", "spans": [], "seconds": 0.2786}
+{"id": "germeval-dev-1388", "spans": [], "seconds": 0.16905}
+{"id": "germeval-dev-1389", "spans": [[28, 42, 1.0]], "seconds": 0.16314}
+{"id": "germeval-dev-1390", "spans": [], "seconds": 0.15853}
+{"id": "germeval-dev-1391", "spans": [], "seconds": 0.20743}
+{"id": "germeval-dev-1392", "spans": [], "seconds": 0.18337}
+{"id": "germeval-dev-1393", "spans": [[131, 142, 1.0]], "seconds": 0.17361}
+{"id": "germeval-dev-1394", "spans": [[0, 8, 1.0], [72, 79, 1.0], [108, 123, 1.0], [214, 224, 1.0], [228, 234, 1.0]], "seconds": 0.27727}
+{"id": "germeval-dev-1395", "spans": [], "seconds": 0.15764}
+{"id": "germeval-dev-1396", "spans": [[172, 179, 1.0]], "seconds": 0.22612}
+{"id": "germeval-dev-1397", "spans": [], "seconds": 0.14749}
+{"id": "germeval-dev-1398", "spans": [[14, 35, 1.0], [70, 75, 1.0]], "seconds": 0.16064}
+{"id": "germeval-dev-1399", "spans": [], "seconds": 0.17722}
+{"id": "germeval-dev-1400", "spans": [], "seconds": 0.15739}
+{"id": "germeval-dev-1401", "spans": [[30, 44, 1.0]], "seconds": 0.18928}
+{"id": "germeval-dev-1402", "spans": [], "seconds": 0.1958}
+{"id": "germeval-dev-1403", "spans": [[98, 108, 1.0]], "seconds": 0.19868}
+{"id": "germeval-dev-1404", "spans": [], "seconds": 0.16177}
+{"id": "germeval-dev-1405", "spans": [], "seconds": 0.1932}
+{"id": "germeval-dev-1406", "spans": [[26, 32, 1.0], [37, 50, 1.0]], "seconds": 0.16989}
+{"id": "germeval-dev-1407", "spans": [], "seconds": 0.16193}
+{"id": "germeval-dev-1408", "spans": [], "seconds": 0.15117}
+{"id": "germeval-dev-1409", "spans": [], "seconds": 0.14653}
+{"id": "germeval-dev-1410", "spans": [], "seconds": 0.13993}
+{"id": "germeval-dev-1411", "spans": [], "seconds": 0.16518}
+{"id": "germeval-dev-1412", "spans": [], "seconds": 0.23072}
+{"id": "germeval-dev-1413", "spans": [], "seconds": 0.17702}
+{"id": "germeval-dev-1414", "spans": [], "seconds": 0.15242}
+{"id": "germeval-dev-1415", "spans": [], "seconds": 0.18133}
+{"id": "germeval-dev-1416", "spans": [], "seconds": 0.14105}
+{"id": "germeval-dev-1417", "spans": [], "seconds": 0.14347}
+{"id": "germeval-dev-1418", "spans": [], "seconds": 0.17858}
+{"id": "germeval-dev-1419", "spans": [], "seconds": 0.12992}
+{"id": "germeval-dev-1420", "spans": [[62, 66, 1.0]], "seconds": 0.19491}
+{"id": "germeval-dev-1421", "spans": [[70, 75, 1.0]], "seconds": 0.19675}
+{"id": "germeval-dev-1422", "spans": [], "seconds": 0.16679}
+{"id": "germeval-dev-1423", "spans": [], "seconds": 0.28618}
+{"id": "germeval-dev-1424", "spans": [], "seconds": 0.16805}
+{"id": "germeval-dev-1425", "spans": [], "seconds": 0.19841}
+{"id": "germeval-dev-1426", "spans": [], "seconds": 0.14074}
+{"id": "germeval-dev-1427", "spans": [], "seconds": 0.13235}
+{"id": "germeval-dev-1428", "spans": [], "seconds": 0.15228}
+{"id": "germeval-dev-1429", "spans": [[32, 36, 1.0]], "seconds": 0.14851}
+{"id": "germeval-dev-1430", "spans": [[61, 78, 1.0]], "seconds": 0.16624}
+{"id": "germeval-dev-1431", "spans": [], "seconds": 0.21997}
+{"id": "germeval-dev-1432", "spans": [], "seconds": 0.20211}
+{"id": "germeval-dev-1433", "spans": [], "seconds": 0.14813}
+{"id": "germeval-dev-1434", "spans": [], "seconds": 0.12186}
+{"id": "germeval-dev-1435", "spans": [[11, 16, 1.0]], "seconds": 0.17539}
+{"id": "germeval-dev-1436", "spans": [], "seconds": 0.24484}
+{"id": "germeval-dev-1437", "spans": [], "seconds": 0.13301}
+{"id": "germeval-dev-1438", "spans": [], "seconds": 0.22704}
+{"id": "germeval-dev-1439", "spans": [[109, 117, 1.0]], "seconds": 0.15704}
+{"id": "germeval-dev-1440", "spans": [], "seconds": 0.15719}
+{"id": "germeval-dev-1441", "spans": [], "seconds": 0.15442}
+{"id": "germeval-dev-1442", "spans": [], "seconds": 0.16557}
+{"id": "germeval-dev-1443", "spans": [], "seconds": 0.18566}
+{"id": "germeval-dev-1444", "spans": [], "seconds": 0.15481}
+{"id": "germeval-dev-1445", "spans": [], "seconds": 0.15594}
+{"id": "germeval-dev-1446", "spans": [], "seconds": 0.14346}
+{"id": "germeval-dev-1447", "spans": [], "seconds": 0.12963}
+{"id": "germeval-dev-1448", "spans": [[22, 24, 1.0]], "seconds": 0.18041}
+{"id": "germeval-dev-1449", "spans": [[59, 68, 1.0]], "seconds": 0.16862}
+{"id": "germeval-dev-1450", "spans": [[49, 60, 1.0]], "seconds": 0.17349}
+{"id": "germeval-dev-1451", "spans": [], "seconds": 0.1398}
+{"id": "germeval-dev-1452", "spans": [], "seconds": 0.12635}
+{"id": "germeval-dev-1453", "spans": [[62, 67, 1.0]], "seconds": 0.14443}
+{"id": "germeval-dev-1454", "spans": [], "seconds": 0.14009}
+{"id": "germeval-dev-1455", "spans": [], "seconds": 0.13226}
+{"id": "germeval-dev-1456", "spans": [], "seconds": 0.13003}
+{"id": "germeval-dev-1457", "spans": [], "seconds": 0.15911}
+{"id": "germeval-dev-1458", "spans": [], "seconds": 0.13284}
+{"id": "germeval-dev-1459", "spans": [[106, 119, 1.0]], "seconds": 0.29729}
+{"id": "germeval-dev-1460", "spans": [], "seconds": 0.13338}
+{"id": "germeval-dev-1461", "spans": [], "seconds": 0.1328}
+{"id": "germeval-dev-1462", "spans": [[0, 6, 1.0]], "seconds": 0.13418}
+{"id": "germeval-dev-1463", "spans": [], "seconds": 0.12818}
+{"id": "germeval-dev-1464", "spans": [], "seconds": 0.12957}
+{"id": "germeval-dev-1465", "spans": [], "seconds": 0.16282}
+{"id": "germeval-dev-1466", "spans": [[48, 62, 1.0]], "seconds": 0.13703}
+{"id": "germeval-dev-1467", "spans": [], "seconds": 0.15736}
+{"id": "germeval-dev-1468", "spans": [], "seconds": 0.15895}
+{"id": "germeval-dev-1469", "spans": [], "seconds": 0.17373}
+{"id": "germeval-dev-1470", "spans": [[169, 179, 1.0]], "seconds": 0.24591}
+{"id": "germeval-dev-1471", "spans": [], "seconds": 0.16227}
+{"id": "germeval-dev-1472", "spans": [[12, 26, 1.0]], "seconds": 0.18976}
+{"id": "germeval-dev-1473", "spans": [], "seconds": 0.14559}
+{"id": "germeval-dev-1474", "spans": [], "seconds": 0.17337}
+{"id": "germeval-dev-1475", "spans": [], "seconds": 0.1769}
+{"id": "germeval-dev-1476", "spans": [], "seconds": 0.18911}
+{"id": "germeval-dev-1477", "spans": [], "seconds": 0.18684}
+{"id": "germeval-dev-1478", "spans": [], "seconds": 0.17472}
+{"id": "germeval-dev-1479", "spans": [[55, 71, 1.0]], "seconds": 0.17556}
+{"id": "germeval-dev-1480", "spans": [], "seconds": 0.17754}
+{"id": "germeval-dev-1481", "spans": [], "seconds": 0.14499}
+{"id": "germeval-dev-1482", "spans": [], "seconds": 0.1539}
+{"id": "germeval-dev-1483", "spans": [], "seconds": 0.20053}
+{"id": "germeval-dev-1484", "spans": [], "seconds": 0.15944}
+{"id": "germeval-dev-1485", "spans": [], "seconds": 0.27095}
+{"id": "germeval-dev-1486", "spans": [], "seconds": 0.19997}
+{"id": "germeval-dev-1487", "spans": [], "seconds": 0.14557}
+{"id": "germeval-dev-1488", "spans": [], "seconds": 0.22714}
+{"id": "germeval-dev-1489", "spans": [], "seconds": 0.17435}
+{"id": "germeval-dev-1490", "spans": [[32, 45, 1.0]], "seconds": 0.16422}
+{"id": "germeval-dev-1491", "spans": [], "seconds": 0.12494}
+{"id": "germeval-dev-1492", "spans": [], "seconds": 0.14409}
+{"id": "germeval-dev-1493", "spans": [], "seconds": 0.2792}
+{"id": "germeval-dev-1494", "spans": [], "seconds": 0.1804}
+{"id": "germeval-dev-1495", "spans": [], "seconds": 0.13113}
+{"id": "germeval-dev-1496", "spans": [], "seconds": 0.23957}
+{"id": "germeval-dev-1497", "spans": [], "seconds": 0.13546}
+{"id": "germeval-dev-1498", "spans": [[18, 25, 1.0]], "seconds": 0.13532}
+{"id": "germeval-dev-1499", "spans": [], "seconds": 0.18176}
+{"id": "germeval-dev-1500", "spans": [], "seconds": 0.19065}
+{"id": "germeval-dev-1501", "spans": [], "seconds": 0.12873}
+{"id": "germeval-dev-1502", "spans": [], "seconds": 0.15209}
+{"id": "germeval-dev-1503", "spans": [[10, 15, 1.0]], "seconds": 0.14988}
+{"id": "germeval-dev-1504", "spans": [], "seconds": 0.17205}
+{"id": "germeval-dev-1505", "spans": [], "seconds": 0.13194}
+{"id": "germeval-dev-1506", "spans": [[0, 7, 1.0]], "seconds": 0.17718}
+{"id": "germeval-dev-1507", "spans": [], "seconds": 0.17493}
+{"id": "germeval-dev-1508", "spans": [], "seconds": 0.15173}
+{"id": "germeval-dev-1509", "spans": [], "seconds": 0.14459}
+{"id": "germeval-dev-1510", "spans": [[15, 22, 1.0]], "seconds": 0.16835}
+{"id": "germeval-dev-1511", "spans": [[0, 9, 1.0]], "seconds": 0.15554}
+{"id": "germeval-dev-1512", "spans": [], "seconds": 0.1801}
+{"id": "germeval-dev-1513", "spans": [], "seconds": 0.14237}
+{"id": "germeval-dev-1514", "spans": [], "seconds": 0.19275}
+{"id": "germeval-dev-1515", "spans": [], "seconds": 0.12994}
+{"id": "germeval-dev-1516", "spans": [], "seconds": 0.13844}
+{"id": "germeval-dev-1517", "spans": [], "seconds": 0.19302}
+{"id": "germeval-dev-1518", "spans": [[118, 121, 1.0]], "seconds": 0.25083}
+{"id": "germeval-dev-1519", "spans": [], "seconds": 0.14976}
+{"id": "germeval-dev-1520", "spans": [], "seconds": 0.12756}
+{"id": "germeval-dev-1521", "spans": [], "seconds": 0.14213}
+{"id": "germeval-dev-1522", "spans": [[16, 22, 1.0]], "seconds": 0.16635}
+{"id": "germeval-dev-1523", "spans": [], "seconds": 0.15993}
+{"id": "germeval-dev-1524", "spans": [[171, 187, 1.0]], "seconds": 0.27387}
+{"id": "germeval-dev-1525", "spans": [], "seconds": 0.13907}
+{"id": "germeval-dev-1526", "spans": [], "seconds": 0.14007}
+{"id": "germeval-dev-1527", "spans": [], "seconds": 0.1484}
+{"id": "germeval-dev-1528", "spans": [], "seconds": 0.17514}
+{"id": "germeval-dev-1529", "spans": [], "seconds": 0.14266}
+{"id": "germeval-dev-1530", "spans": [], "seconds": 0.24549}
+{"id": "germeval-dev-1531", "spans": [], "seconds": 0.14268}
+{"id": "germeval-dev-1532", "spans": [], "seconds": 0.13713}
+{"id": "germeval-dev-1533", "spans": [], "seconds": 0.1769}
+{"id": "germeval-dev-1534", "spans": [], "seconds": 0.16199}
+{"id": "germeval-dev-1535", "spans": [], "seconds": 0.13613}
+{"id": "germeval-dev-1536", "spans": [], "seconds": 0.17023}
+{"id": "germeval-dev-1537", "spans": [[5, 14, 1.0]], "seconds": 0.13967}
+{"id": "germeval-dev-1538", "spans": [], "seconds": 0.12319}
+{"id": "germeval-dev-1539", "spans": [], "seconds": 0.17796}
+{"id": "germeval-dev-1540", "spans": [], "seconds": 0.13207}
+{"id": "germeval-dev-1541", "spans": [], "seconds": 0.13757}
+{"id": "germeval-dev-1542", "spans": [], "seconds": 0.16579}
+{"id": "germeval-dev-1543", "spans": [[23, 29, 1.0]], "seconds": 0.12858}
+{"id": "germeval-dev-1544", "spans": [[27, 35, 1.0]], "seconds": 0.17075}
+{"id": "germeval-dev-1545", "spans": [], "seconds": 0.12278}
+{"id": "germeval-dev-1546", "spans": [[55, 68, 1.0]], "seconds": 0.13532}
+{"id": "germeval-dev-1547", "spans": [], "seconds": 0.13644}
+{"id": "germeval-dev-1548", "spans": [], "seconds": 0.16255}
+{"id": "germeval-dev-1549", "spans": [[105, 120, 1.0]], "seconds": 0.15338}
+{"id": "germeval-dev-1550", "spans": [[48, 54, 1.0]], "seconds": 0.15682}
+{"id": "germeval-dev-1551", "spans": [[25, 32, 1.0], [64, 71, 1.0]], "seconds": 0.15257}
+{"id": "germeval-dev-1552", "spans": [], "seconds": 0.1283}
+{"id": "germeval-dev-1553", "spans": [], "seconds": 0.14098}
+{"id": "germeval-dev-1554", "spans": [], "seconds": 0.17476}
+{"id": "germeval-dev-1555", "spans": [], "seconds": 0.14698}
+{"id": "germeval-dev-1556", "spans": [], "seconds": 0.17539}
+{"id": "germeval-dev-1557", "spans": [], "seconds": 0.15332}
+{"id": "germeval-dev-1558", "spans": [], "seconds": 0.14887}
+{"id": "germeval-dev-1559", "spans": [[0, 7, 1.0]], "seconds": 0.24151}
+{"id": "germeval-dev-1560", "spans": [], "seconds": 0.15203}
+{"id": "germeval-dev-1561", "spans": [], "seconds": 0.1402}
+{"id": "germeval-dev-1562", "spans": [], "seconds": 0.17521}
+{"id": "germeval-dev-1563", "spans": [], "seconds": 0.14151}
+{"id": "germeval-dev-1564", "spans": [], "seconds": 0.26146}
+{"id": "germeval-dev-1565", "spans": [], "seconds": 0.14881}
+{"id": "germeval-dev-1566", "spans": [], "seconds": 0.16409}
+{"id": "germeval-dev-1567", "spans": [], "seconds": 0.18976}
+{"id": "germeval-dev-1568", "spans": [[63, 70, 1.0]], "seconds": 0.18258}
+{"id": "germeval-dev-1569", "spans": [], "seconds": 0.13626}
+{"id": "germeval-dev-1570", "spans": [], "seconds": 0.14628}
+{"id": "germeval-dev-1571", "spans": [[26, 34, 1.0]], "seconds": 0.13681}
+{"id": "germeval-dev-1572", "spans": [], "seconds": 0.15645}
+{"id": "germeval-dev-1573", "spans": [[58, 62, 1.0]], "seconds": 0.19355}
+{"id": "germeval-dev-1574", "spans": [[0, 10, 1.0]], "seconds": 0.17533}
+{"id": "germeval-dev-1575", "spans": [], "seconds": 0.13325}
+{"id": "germeval-dev-1576", "spans": [], "seconds": 0.16056}
+{"id": "germeval-dev-1577", "spans": [], "seconds": 0.16438}
+{"id": "germeval-dev-1578", "spans": [], "seconds": 0.26318}
+{"id": "germeval-dev-1579", "spans": [[38, 55, 1.0]], "seconds": 0.14067}
+{"id": "germeval-dev-1580", "spans": [], "seconds": 0.15374}
+{"id": "germeval-dev-1581", "spans": [[0, 5, 1.0]], "seconds": 0.18131}
+{"id": "germeval-dev-1582", "spans": [[0, 7, 1.0]], "seconds": 0.24142}
+{"id": "germeval-dev-1583", "spans": [], "seconds": 0.16335}
+{"id": "germeval-dev-1584", "spans": [], "seconds": 0.15048}
+{"id": "germeval-dev-1585", "spans": [], "seconds": 0.19697}
+{"id": "germeval-dev-1586", "spans": [], "seconds": 0.17508}
+{"id": "germeval-dev-1587", "spans": [], "seconds": 0.12227}
+{"id": "germeval-dev-1588", "spans": [[60, 79, 0.9999], [115, 133, 1.0], [136, 162, 0.9999], [167, 183, 1.0]], "seconds": 0.2555}
+{"id": "germeval-dev-1589", "spans": [], "seconds": 0.19511}
+{"id": "germeval-dev-1590", "spans": [[52, 66, 1.0]], "seconds": 0.24436}
+{"id": "germeval-dev-1591", "spans": [[0, 5, 1.0]], "seconds": 0.14896}
+{"id": "germeval-dev-1592", "spans": [], "seconds": 0.16691}
+{"id": "germeval-dev-1593", "spans": [], "seconds": 0.25813}
+{"id": "germeval-dev-1594", "spans": [], "seconds": 0.26373}
+{"id": "germeval-dev-1595", "spans": [], "seconds": 0.26601}
+{"id": "germeval-dev-1596", "spans": [], "seconds": 0.16301}
+{"id": "germeval-dev-1597", "spans": [], "seconds": 0.1721}
+{"id": "germeval-dev-1598", "spans": [], "seconds": 0.14008}
+{"id": "germeval-dev-1599", "spans": [], "seconds": 0.16612}
+{"id": "germeval-dev-1600", "spans": [], "seconds": 0.1597}
+{"id": "germeval-dev-1601", "spans": [], "seconds": 0.15667}
+{"id": "germeval-dev-1602", "spans": [], "seconds": 0.14109}
+{"id": "germeval-dev-1603", "spans": [], "seconds": 0.1391}
+{"id": "germeval-dev-1604", "spans": [], "seconds": 0.13713}
+{"id": "germeval-dev-1605", "spans": [[0, 10, 1.0]], "seconds": 0.16467}
+{"id": "germeval-dev-1606", "spans": [], "seconds": 0.16215}
+{"id": "germeval-dev-1607", "spans": [], "seconds": 0.13408}
+{"id": "germeval-dev-1608", "spans": [], "seconds": 0.15308}
+{"id": "germeval-dev-1609", "spans": [], "seconds": 0.14147}
+{"id": "germeval-dev-1610", "spans": [], "seconds": 0.26067}
+{"id": "germeval-dev-1611", "spans": [], "seconds": 0.17538}
+{"id": "germeval-dev-1612", "spans": [], "seconds": 0.14456}
+{"id": "germeval-dev-1613", "spans": [], "seconds": 0.19134}
+{"id": "germeval-dev-1614", "spans": [[100, 110, 1.0]], "seconds": 0.16002}
+{"id": "germeval-dev-1615", "spans": [[109, 123, 1.0]], "seconds": 0.19298}
+{"id": "germeval-dev-1616", "spans": [], "seconds": 0.1314}
+{"id": "germeval-dev-1617", "spans": [], "seconds": 0.12961}
+{"id": "germeval-dev-1618", "spans": [], "seconds": 0.14983}
+{"id": "germeval-dev-1619", "spans": [], "seconds": 0.1446}
+{"id": "germeval-dev-1620", "spans": [], "seconds": 0.1282}
+{"id": "germeval-dev-1621", "spans": [], "seconds": 0.19263}
+{"id": "germeval-dev-1622", "spans": [], "seconds": 0.20303}
+{"id": "germeval-dev-1623", "spans": [], "seconds": 0.14842}
+{"id": "germeval-dev-1624", "spans": [], "seconds": 0.13272}
+{"id": "germeval-dev-1625", "spans": [], "seconds": 0.14131}
+{"id": "germeval-dev-1626", "spans": [], "seconds": 0.13362}
+{"id": "germeval-dev-1627", "spans": [], "seconds": 0.14972}
+{"id": "germeval-dev-1628", "spans": [], "seconds": 0.21002}
+{"id": "germeval-dev-1629", "spans": [], "seconds": 0.13331}
+{"id": "germeval-dev-1630", "spans": [], "seconds": 0.16847}
+{"id": "germeval-dev-1631", "spans": [], "seconds": 0.16251}
+{"id": "germeval-dev-1632", "spans": [], "seconds": 0.16936}
+{"id": "germeval-dev-1633", "spans": [], "seconds": 0.14926}
+{"id": "germeval-dev-1634", "spans": [], "seconds": 0.13155}
+{"id": "germeval-dev-1635", "spans": [], "seconds": 0.25614}
+{"id": "germeval-dev-1636", "spans": [], "seconds": 0.2537}
+{"id": "germeval-dev-1637", "spans": [], "seconds": 0.26403}
+{"id": "germeval-dev-1638", "spans": [[24, 30, 1.0]], "seconds": 0.13094}
+{"id": "germeval-dev-1639", "spans": [[36, 55, 1.0]], "seconds": 0.14026}
+{"id": "germeval-dev-1640", "spans": [], "seconds": 0.15599}
+{"id": "germeval-dev-1641", "spans": [], "seconds": 0.15036}
+{"id": "germeval-dev-1642", "spans": [], "seconds": 0.14012}
+{"id": "germeval-dev-1643", "spans": [], "seconds": 0.16999}
+{"id": "germeval-dev-1644", "spans": [], "seconds": 0.16684}
+{"id": "germeval-dev-1645", "spans": [], "seconds": 0.1663}
+{"id": "germeval-dev-1646", "spans": [], "seconds": 0.25383}
+{"id": "germeval-dev-1647", "spans": [], "seconds": 0.17343}
+{"id": "germeval-dev-1648", "spans": [], "seconds": 0.17553}
+{"id": "germeval-dev-1649", "spans": [[81, 89, 0.9993], [94, 100, 0.9997]], "seconds": 0.17504}
+{"id": "germeval-dev-1650", "spans": [], "seconds": 0.18185}
+{"id": "germeval-dev-1651", "spans": [], "seconds": 0.14281}
+{"id": "germeval-dev-1652", "spans": [], "seconds": 0.17703}
+{"id": "germeval-dev-1653", "spans": [], "seconds": 0.16161}
+{"id": "germeval-dev-1654", "spans": [], "seconds": 0.16349}
+{"id": "germeval-dev-1655", "spans": [], "seconds": 0.26233}
+{"id": "germeval-dev-1656", "spans": [], "seconds": 0.15243}
+{"id": "germeval-dev-1657", "spans": [], "seconds": 0.16746}
+{"id": "germeval-dev-1658", "spans": [], "seconds": 0.15722}
+{"id": "germeval-dev-1659", "spans": [[45, 49, 0.9999]], "seconds": 0.16649}
+{"id": "germeval-dev-1660", "spans": [[61, 66, 1.0], [73, 78, 1.0]], "seconds": 0.25864}
+{"id": "germeval-dev-1661", "spans": [], "seconds": 0.15356}
+{"id": "germeval-dev-1662", "spans": [], "seconds": 0.1941}
+{"id": "germeval-dev-1663", "spans": [], "seconds": 0.15031}
+{"id": "germeval-dev-1664", "spans": [], "seconds": 0.13424}
+{"id": "germeval-dev-1665", "spans": [], "seconds": 0.12953}
+{"id": "germeval-dev-1666", "spans": [[0, 7, 1.0], [109, 118, 1.0]], "seconds": 0.25355}
+{"id": "germeval-dev-1667", "spans": [], "seconds": 0.14229}
+{"id": "germeval-dev-1668", "spans": [], "seconds": 0.16069}
+{"id": "germeval-dev-1669", "spans": [], "seconds": 0.16349}
+{"id": "germeval-dev-1670", "spans": [[39, 56, 1.0]], "seconds": 0.17675}
+{"id": "germeval-dev-1671", "spans": [], "seconds": 0.17792}
+{"id": "germeval-dev-1672", "spans": [], "seconds": 0.15049}
+{"id": "germeval-dev-1673", "spans": [], "seconds": 0.12557}
+{"id": "germeval-dev-1674", "spans": [], "seconds": 0.18267}
+{"id": "germeval-dev-1675", "spans": [], "seconds": 0.1649}
+{"id": "germeval-dev-1676", "spans": [], "seconds": 0.17233}
+{"id": "germeval-dev-1677", "spans": [], "seconds": 0.16321}
+{"id": "germeval-dev-1678", "spans": [], "seconds": 0.13304}
+{"id": "germeval-dev-1679", "spans": [[4, 12, 1.0]], "seconds": 0.18281}
+{"id": "germeval-dev-1680", "spans": [], "seconds": 0.14684}
+{"id": "germeval-dev-1681", "spans": [[0, 11, 1.0]], "seconds": 0.25072}
+{"id": "germeval-dev-1682", "spans": [], "seconds": 0.15005}
+{"id": "germeval-dev-1683", "spans": [[37, 41, 1.0]], "seconds": 0.1683}
+{"id": "germeval-dev-1684", "spans": [[0, 16, 1.0]], "seconds": 0.20626}
+{"id": "germeval-dev-1685", "spans": [], "seconds": 0.16765}
+{"id": "germeval-dev-1686", "spans": [[22, 32, 1.0]], "seconds": 0.19014}
+{"id": "germeval-dev-1687", "spans": [], "seconds": 0.15635}
+{"id": "germeval-dev-1688", "spans": [], "seconds": 0.28151}
+{"id": "germeval-dev-1689", "spans": [[0, 8, 1.0], [81, 86, 1.0]], "seconds": 0.16372}
+{"id": "germeval-dev-1690", "spans": [], "seconds": 0.18211}
+{"id": "germeval-dev-1691", "spans": [], "seconds": 0.13494}
+{"id": "germeval-dev-1692", "spans": [[46, 54, 1.0]], "seconds": 0.15245}
+{"id": "germeval-dev-1693", "spans": [], "seconds": 0.19481}
+{"id": "germeval-dev-1694", "spans": [], "seconds": 0.14305}
+{"id": "germeval-dev-1695", "spans": [], "seconds": 0.15473}
+{"id": "germeval-dev-1696", "spans": [[0, 14, 1.0]], "seconds": 0.13311}
+{"id": "germeval-dev-1697", "spans": [], "seconds": 0.15957}
+{"id": "germeval-dev-1698", "spans": [], "seconds": 0.17925}
+{"id": "germeval-dev-1699", "spans": [], "seconds": 0.14937}
+{"id": "germeval-dev-1700", "spans": [[24, 38, 1.0]], "seconds": 0.13428}
+{"id": "germeval-dev-1701", "spans": [], "seconds": 0.19826}
+{"id": "germeval-dev-1702", "spans": [], "seconds": 0.13849}
+{"id": "germeval-dev-1703", "spans": [], "seconds": 0.16376}
+{"id": "germeval-dev-1704", "spans": [], "seconds": 0.13437}
+{"id": "germeval-dev-1705", "spans": [], "seconds": 0.19672}
+{"id": "germeval-dev-1706", "spans": [[54, 66, 1.0]], "seconds": 0.17751}
+{"id": "germeval-dev-1707", "spans": [], "seconds": 0.14076}
+{"id": "germeval-dev-1708", "spans": [], "seconds": 0.25358}
+{"id": "germeval-dev-1709", "spans": [[44, 54, 1.0], [72, 87, 1.0]], "seconds": 0.15399}
+{"id": "germeval-dev-1710", "spans": [[22, 36, 1.0]], "seconds": 0.16835}
+{"id": "germeval-dev-1711", "spans": [], "seconds": 0.19728}
+{"id": "germeval-dev-1712", "spans": [], "seconds": 0.15003}
+{"id": "germeval-dev-1713", "spans": [], "seconds": 0.14054}
+{"id": "germeval-dev-1714", "spans": [], "seconds": 0.12512}
+{"id": "germeval-dev-1715", "spans": [], "seconds": 0.15151}
+{"id": "germeval-dev-1716", "spans": [], "seconds": 0.12877}
+{"id": "germeval-dev-1717", "spans": [], "seconds": 0.18416}
+{"id": "germeval-dev-1718", "spans": [[0, 6, 1.0]], "seconds": 0.2011}
+{"id": "germeval-dev-1719", "spans": [], "seconds": 0.26406}
+{"id": "germeval-dev-1720", "spans": [], "seconds": 0.14422}
+{"id": "germeval-dev-1721", "spans": [], "seconds": 0.14546}
+{"id": "germeval-dev-1722", "spans": [], "seconds": 0.16655}
+{"id": "germeval-dev-1723", "spans": [], "seconds": 0.15334}
+{"id": "germeval-dev-1724", "spans": [], "seconds": 0.15346}
+{"id": "germeval-dev-1725", "spans": [[22, 41, 1.0]], "seconds": 0.1657}
+{"id": "germeval-dev-1726", "spans": [], "seconds": 0.26148}
+{"id": "germeval-dev-1727", "spans": [], "seconds": 0.23002}
+{"id": "germeval-dev-1728", "spans": [], "seconds": 0.25012}
+{"id": "germeval-dev-1729", "spans": [[87, 98, 1.0]], "seconds": 0.14996}
+{"id": "germeval-dev-1730", "spans": [], "seconds": 0.14334}
+{"id": "germeval-dev-1731", "spans": [], "seconds": 0.14059}
+{"id": "germeval-dev-1732", "spans": [[73, 97, 1.0]], "seconds": 0.258}
+{"id": "germeval-dev-1733", "spans": [], "seconds": 0.16664}
+{"id": "germeval-dev-1734", "spans": [], "seconds": 0.15208}
+{"id": "germeval-dev-1735", "spans": [[96, 108, 1.0]], "seconds": 0.197}
+{"id": "germeval-dev-1736", "spans": [], "seconds": 0.25562}
+{"id": "germeval-dev-1737", "spans": [[26, 39, 1.0], [48, 62, 1.0]], "seconds": 0.17157}
+{"id": "germeval-dev-1738", "spans": [[36, 52, 1.0], [55, 64, 0.9999]], "seconds": 0.17047}
+{"id": "germeval-dev-1739", "spans": [], "seconds": 0.14273}
+{"id": "germeval-dev-1740", "spans": [], "seconds": 0.15615}
+{"id": "germeval-dev-1741", "spans": [], "seconds": 0.12635}
+{"id": "germeval-dev-1742", "spans": [[4, 10, 1.0], [15, 20, 1.0]], "seconds": 0.15254}
+{"id": "germeval-dev-1743", "spans": [[61, 67, 0.5681]], "seconds": 0.18997}
+{"id": "germeval-dev-1744", "spans": [[2, 7, 0.9978], [43, 47, 0.9999], [74, 78, 1.0], [117, 124, 1.0]], "seconds": 0.18337}
+{"id": "germeval-dev-1745", "spans": [[8, 19, 0.9995], [106, 131, 1.0]], "seconds": 0.26109}
+{"id": "germeval-dev-1746", "spans": [], "seconds": 0.13876}
+{"id": "germeval-dev-1747", "spans": [], "seconds": 0.11961}
+{"id": "germeval-dev-1748", "spans": [[57, 69, 1.0]], "seconds": 0.18705}
+{"id": "germeval-dev-1749", "spans": [], "seconds": 0.19981}
+{"id": "germeval-dev-1750", "spans": [[63, 75, 1.0]], "seconds": 0.16305}
+{"id": "germeval-dev-1751", "spans": [], "seconds": 0.17783}
+{"id": "germeval-dev-1752", "spans": [], "seconds": 0.1963}
+{"id": "germeval-dev-1753", "spans": [], "seconds": 0.19166}
+{"id": "germeval-dev-1754", "spans": [], "seconds": 0.18492}
+{"id": "germeval-dev-1755", "spans": [], "seconds": 0.25219}
+{"id": "germeval-dev-1756", "spans": [], "seconds": 0.12794}
+{"id": "germeval-dev-1757", "spans": [], "seconds": 0.18295}
+{"id": "germeval-dev-1758", "spans": [], "seconds": 0.14096}
+{"id": "germeval-dev-1759", "spans": [], "seconds": 0.17715}
+{"id": "germeval-dev-1760", "spans": [], "seconds": 0.18043}
+{"id": "germeval-dev-1761", "spans": [], "seconds": 0.17957}
+{"id": "germeval-dev-1762", "spans": [], "seconds": 0.13808}
+{"id": "germeval-dev-1763", "spans": [], "seconds": 0.20413}
+{"id": "germeval-dev-1764", "spans": [], "seconds": 0.14116}
+{"id": "germeval-dev-1765", "spans": [[0, 11, 1.0]], "seconds": 0.15404}
+{"id": "germeval-dev-1766", "spans": [[176, 189, 1.0]], "seconds": 0.28142}
+{"id": "germeval-dev-1767", "spans": [[59, 71, 1.0]], "seconds": 0.1982}
+{"id": "germeval-dev-1768", "spans": [], "seconds": 0.14369}
+{"id": "germeval-dev-1769", "spans": [[78, 96, 1.0]], "seconds": 0.18082}
+{"id": "germeval-dev-1770", "spans": [], "seconds": 0.13827}
+{"id": "germeval-dev-1771", "spans": [[122, 132, 1.0]], "seconds": 0.19489}
+{"id": "germeval-dev-1772", "spans": [[31, 44, 1.0]], "seconds": 0.20516}
+{"id": "germeval-dev-1773", "spans": [], "seconds": 0.12772}
+{"id": "germeval-dev-1774", "spans": [], "seconds": 0.21097}
+{"id": "germeval-dev-1775", "spans": [], "seconds": 0.29777}
+{"id": "germeval-dev-1776", "spans": [], "seconds": 0.1755}
+{"id": "germeval-dev-1777", "spans": [[42, 48, 1.0]], "seconds": 0.16045}
+{"id": "germeval-dev-1778", "spans": [], "seconds": 0.14364}
+{"id": "germeval-dev-1779", "spans": [], "seconds": 0.29588}
+{"id": "germeval-dev-1780", "spans": [], "seconds": 0.30575}
+{"id": "germeval-dev-1781", "spans": [], "seconds": 0.15336}
+{"id": "germeval-dev-1782", "spans": [], "seconds": 0.25757}
+{"id": "germeval-dev-1783", "spans": [[0, 5, 1.0], [28, 44, 1.0]], "seconds": 0.26791}
+{"id": "germeval-dev-1784", "spans": [], "seconds": 0.18347}
+{"id": "germeval-dev-1785", "spans": [], "seconds": 0.29939}
+{"id": "germeval-dev-1786", "spans": [], "seconds": 0.15148}
+{"id": "germeval-dev-1787", "spans": [], "seconds": 0.17501}
+{"id": "germeval-dev-1788", "spans": [[0, 12, 1.0]], "seconds": 0.13493}
+{"id": "germeval-dev-1789", "spans": [], "seconds": 0.13972}
+{"id": "germeval-dev-1790", "spans": [], "seconds": 0.14926}
+{"id": "germeval-dev-1791", "spans": [[0, 36, 1.0]], "seconds": 0.17239}
+{"id": "germeval-dev-1792", "spans": [], "seconds": 0.31216}
+{"id": "germeval-dev-1793", "spans": [], "seconds": 0.12824}
+{"id": "germeval-dev-1794", "spans": [], "seconds": 0.16267}
+{"id": "germeval-dev-1795", "spans": [], "seconds": 0.22729}
+{"id": "germeval-dev-1796", "spans": [[90, 103, 1.0], [123, 137, 1.0]], "seconds": 0.22647}
+{"id": "germeval-dev-1797", "spans": [], "seconds": 0.17047}
+{"id": "germeval-dev-1798", "spans": [], "seconds": 0.16312}
+{"id": "germeval-dev-1799", "spans": [[41, 47, 1.0], [48, 55, 0.9999]], "seconds": 0.14902}
+{"id": "germeval-dev-1800", "spans": [[52, 65, 1.0], [106, 117, 1.0]], "seconds": 0.28757}
+{"id": "germeval-dev-1801", "spans": [], "seconds": 0.20162}
+{"id": "germeval-dev-1802", "spans": [], "seconds": 0.17181}
+{"id": "germeval-dev-1803", "spans": [], "seconds": 0.15007}
+{"id": "germeval-dev-1804", "spans": [[48, 55, 1.0], [121, 128, 1.0]], "seconds": 0.28171}
+{"id": "germeval-dev-1805", "spans": [[85, 100, 1.0]], "seconds": 0.20165}
+{"id": "germeval-dev-1806", "spans": [], "seconds": 0.27989}
+{"id": "germeval-dev-1807", "spans": [], "seconds": 0.13067}
+{"id": "germeval-dev-1808", "spans": [], "seconds": 0.13569}
+{"id": "germeval-dev-1809", "spans": [], "seconds": 0.12693}
+{"id": "germeval-dev-1810", "spans": [[22, 35, 1.0]], "seconds": 0.25132}
+{"id": "germeval-dev-1811", "spans": [], "seconds": 0.28023}
+{"id": "germeval-dev-1812", "spans": [[0, 5, 1.0]], "seconds": 0.25373}
+{"id": "germeval-dev-1813", "spans": [], "seconds": 0.14698}
+{"id": "germeval-dev-1814", "spans": [], "seconds": 0.13674}
+{"id": "germeval-dev-1815", "spans": [[58, 67, 1.0]], "seconds": 0.23077}
+{"id": "germeval-dev-1816", "spans": [[11, 20, 1.0]], "seconds": 0.17839}
+{"id": "germeval-dev-1817", "spans": [[32, 44, 1.0]], "seconds": 0.19043}
+{"id": "germeval-dev-1818", "spans": [], "seconds": 0.13887}
+{"id": "germeval-dev-1819", "spans": [], "seconds": 0.16878}
+{"id": "germeval-dev-1820", "spans": [[67, 76, 1.0]], "seconds": 0.14967}
+{"id": "germeval-dev-1821", "spans": [], "seconds": 0.12401}
+{"id": "germeval-dev-1822", "spans": [[86, 101, 1.0], [112, 119, 1.0], [187, 191, 1.0]], "seconds": 0.29615}
+{"id": "germeval-dev-1823", "spans": [[48, 60, 1.0], [75, 92, 1.0]], "seconds": 0.29061}
+{"id": "germeval-dev-1824", "spans": [[137, 144, 1.0]], "seconds": 0.16688}
+{"id": "germeval-dev-1825", "spans": [], "seconds": 0.21446}
+{"id": "germeval-dev-1826", "spans": [], "seconds": 0.17463}
+{"id": "germeval-dev-1827", "spans": [], "seconds": 0.16097}
+{"id": "germeval-dev-1828", "spans": [[42, 57, 1.0]], "seconds": 0.14494}
+{"id": "germeval-dev-1829", "spans": [], "seconds": 0.25855}
+{"id": "germeval-dev-1830", "spans": [], "seconds": 0.14401}
+{"id": "germeval-dev-1831", "spans": [], "seconds": 0.13142}
+{"id": "germeval-dev-1832", "spans": [[11, 25, 1.0]], "seconds": 0.15313}
+{"id": "germeval-dev-1833", "spans": [], "seconds": 0.145}
+{"id": "germeval-dev-1834", "spans": [], "seconds": 0.17103}
+{"id": "germeval-dev-1835", "spans": [[0, 12, 1.0]], "seconds": 0.28586}
+{"id": "germeval-dev-1836", "spans": [], "seconds": 0.17871}
+{"id": "germeval-dev-1837", "spans": [], "seconds": 0.13107}
+{"id": "germeval-dev-1838", "spans": [[21, 43, 1.0], [85, 100, 1.0]], "seconds": 0.16034}
+{"id": "germeval-dev-1839", "spans": [], "seconds": 0.18911}
+{"id": "germeval-dev-1840", "spans": [[0, 14, 1.0]], "seconds": 0.24317}
+{"id": "germeval-dev-1841", "spans": [], "seconds": 0.13802}
+{"id": "germeval-dev-1842", "spans": [], "seconds": 0.1328}
+{"id": "germeval-dev-1843", "spans": [[67, 74, 1.0]], "seconds": 0.14692}
+{"id": "germeval-dev-1844", "spans": [], "seconds": 0.13781}
+{"id": "germeval-dev-1845", "spans": [], "seconds": 0.14596}
+{"id": "germeval-dev-1846", "spans": [], "seconds": 0.16515}
+{"id": "germeval-dev-1847", "spans": [], "seconds": 0.1418}
+{"id": "germeval-dev-1848", "spans": [], "seconds": 0.28095}
+{"id": "germeval-dev-1849", "spans": [], "seconds": 0.14439}
+{"id": "germeval-dev-1850", "spans": [[0, 2, 0.9992]], "seconds": 0.14433}
+{"id": "germeval-dev-1851", "spans": [], "seconds": 0.1331}
+{"id": "germeval-dev-1852", "spans": [[11, 21, 1.0]], "seconds": 0.16793}
+{"id": "germeval-dev-1853", "spans": [[0, 7, 0.9999]], "seconds": 0.16673}
+{"id": "germeval-dev-1854", "spans": [], "seconds": 0.17815}
+{"id": "germeval-dev-1855", "spans": [[73, 85, 1.0]], "seconds": 0.28738}
+{"id": "germeval-dev-1856", "spans": [], "seconds": 0.20837}
+{"id": "germeval-dev-1857", "spans": [], "seconds": 0.16936}
+{"id": "germeval-dev-1858", "spans": [], "seconds": 0.14312}
+{"id": "germeval-dev-1859", "spans": [], "seconds": 0.16907}
+{"id": "germeval-dev-1860", "spans": [], "seconds": 0.13334}
+{"id": "germeval-dev-1861", "spans": [[6, 27, 1.0], [149, 165, 1.0]], "seconds": 0.29102}
+{"id": "germeval-dev-1862", "spans": [], "seconds": 0.13037}
+{"id": "germeval-dev-1863", "spans": [], "seconds": 0.16159}
+{"id": "germeval-dev-1864", "spans": [], "seconds": 0.14975}
+{"id": "germeval-dev-1865", "spans": [], "seconds": 0.13023}
+{"id": "germeval-dev-1866", "spans": [], "seconds": 0.13001}
+{"id": "germeval-dev-1867", "spans": [], "seconds": 0.12492}
+{"id": "germeval-dev-1868", "spans": [], "seconds": 0.14656}
+{"id": "germeval-dev-1869", "spans": [[141, 154, 1.0]], "seconds": 0.26601}
+{"id": "germeval-dev-1870", "spans": [[40, 46, 1.0], [61, 65, 1.0]], "seconds": 0.14774}
+{"id": "germeval-dev-1871", "spans": [], "seconds": 0.13959}
+{"id": "germeval-dev-1872", "spans": [[18, 27, 1.0], [78, 95, 1.0], [118, 124, 1.0]], "seconds": 0.15874}
+{"id": "germeval-dev-1873", "spans": [], "seconds": 0.13213}
+{"id": "germeval-dev-1874", "spans": [], "seconds": 0.15918}
+{"id": "germeval-dev-1875", "spans": [], "seconds": 0.15814}
+{"id": "germeval-dev-1876", "spans": [[84, 89, 1.0], [100, 113, 1.0]], "seconds": 0.26366}
+{"id": "germeval-dev-1877", "spans": [], "seconds": 0.26553}
+{"id": "germeval-dev-1878", "spans": [], "seconds": 0.18241}
+{"id": "germeval-dev-1879", "spans": [], "seconds": 0.12575}
+{"id": "germeval-dev-1880", "spans": [[63, 76, 1.0], [90, 105, 1.0]], "seconds": 0.20605}
+{"id": "germeval-dev-1881", "spans": [], "seconds": 0.14293}
+{"id": "germeval-dev-1882", "spans": [], "seconds": 0.1398}
+{"id": "germeval-dev-1883", "spans": [], "seconds": 0.13048}
+{"id": "germeval-dev-1884", "spans": [[13, 16, 1.0]], "seconds": 0.1412}
+{"id": "germeval-dev-1885", "spans": [], "seconds": 0.17359}
+{"id": "germeval-dev-1886", "spans": [], "seconds": 0.15442}
+{"id": "germeval-dev-1887", "spans": [], "seconds": 0.16744}
+{"id": "germeval-dev-1888", "spans": [[38, 43, 1.0]], "seconds": 0.18552}
+{"id": "germeval-dev-1889", "spans": [], "seconds": 0.12936}
+{"id": "germeval-dev-1890", "spans": [], "seconds": 0.13214}
+{"id": "germeval-dev-1891", "spans": [], "seconds": 0.14568}
+{"id": "germeval-dev-1892", "spans": [[0, 6, 1.0]], "seconds": 0.13121}
+{"id": "germeval-dev-1893", "spans": [[66, 71, 1.0]], "seconds": 0.13854}
+{"id": "germeval-dev-1894", "spans": [], "seconds": 0.18085}
+{"id": "germeval-dev-1895", "spans": [], "seconds": 0.18665}
+{"id": "germeval-dev-1896", "spans": [], "seconds": 0.25431}
+{"id": "germeval-dev-1897", "spans": [], "seconds": 0.16678}
+{"id": "germeval-dev-1898", "spans": [], "seconds": 0.13387}
+{"id": "germeval-dev-1899", "spans": [], "seconds": 0.17117}
+{"id": "germeval-dev-1900", "spans": [[21, 30, 1.0], [45, 55, 1.0]], "seconds": 0.14132}
+{"id": "germeval-dev-1901", "spans": [], "seconds": 0.14511}
+{"id": "germeval-dev-1902", "spans": [], "seconds": 0.12899}
+{"id": "germeval-dev-1903", "spans": [[0, 14, 1.0]], "seconds": 0.13449}
+{"id": "germeval-dev-1904", "spans": [], "seconds": 0.13051}
+{"id": "germeval-dev-1905", "spans": [], "seconds": 0.1813}
+{"id": "germeval-dev-1906", "spans": [[51, 65, 1.0]], "seconds": 0.18143}
+{"id": "germeval-dev-1907", "spans": [], "seconds": 0.16647}
+{"id": "germeval-dev-1908", "spans": [], "seconds": 0.14973}
+{"id": "germeval-dev-1909", "spans": [], "seconds": 0.16868}
+{"id": "germeval-dev-1910", "spans": [], "seconds": 0.15697}
+{"id": "germeval-dev-1911", "spans": [], "seconds": 0.14633}
+{"id": "germeval-dev-1912", "spans": [], "seconds": 0.15754}
+{"id": "germeval-dev-1913", "spans": [], "seconds": 0.16456}
+{"id": "germeval-dev-1914", "spans": [[81, 102, 1.0]], "seconds": 0.25171}
+{"id": "germeval-dev-1915", "spans": [], "seconds": 0.25786}
+{"id": "germeval-dev-1916", "spans": [], "seconds": 0.26929}
+{"id": "germeval-dev-1917", "spans": [], "seconds": 0.13279}
+{"id": "germeval-dev-1918", "spans": [], "seconds": 0.1532}
+{"id": "germeval-dev-1919", "spans": [], "seconds": 0.12245}
+{"id": "germeval-dev-1920", "spans": [], "seconds": 0.18119}
+{"id": "germeval-dev-1921", "spans": [], "seconds": 0.12808}
+{"id": "germeval-dev-1922", "spans": [], "seconds": 0.13191}
+{"id": "germeval-dev-1923", "spans": [], "seconds": 0.28169}
+{"id": "germeval-dev-1924", "spans": [], "seconds": 0.16608}
+{"id": "germeval-dev-1925", "spans": [], "seconds": 0.28696}
+{"id": "germeval-dev-1926", "spans": [], "seconds": 0.16501}
+{"id": "germeval-dev-1927", "spans": [], "seconds": 0.15581}
+{"id": "germeval-dev-1928", "spans": [[22, 27, 1.0], [131, 139, 1.0]], "seconds": 0.18836}
+{"id": "germeval-dev-1929", "spans": [], "seconds": 0.15359}
+{"id": "germeval-dev-1930", "spans": [], "seconds": 0.25329}
+{"id": "germeval-dev-1931", "spans": [[98, 100, 0.8398], [103, 108, 0.9045]], "seconds": 0.14844}
+{"id": "germeval-dev-1932", "spans": [], "seconds": 0.13372}
+{"id": "germeval-dev-1933", "spans": [[74, 86, 1.0]], "seconds": 0.17579}
+{"id": "germeval-dev-1934", "spans": [], "seconds": 0.25379}
+{"id": "germeval-dev-1935", "spans": [], "seconds": 0.14251}
+{"id": "germeval-dev-1936", "spans": [], "seconds": 0.18388}
+{"id": "germeval-dev-1937", "spans": [[0, 10, 1.0], [15, 25, 1.0], [117, 127, 1.0], [148, 167, 1.0]], "seconds": 0.27462}
+{"id": "germeval-dev-1938", "spans": [], "seconds": 0.14753}
+{"id": "germeval-dev-1939", "spans": [], "seconds": 0.13472}
+{"id": "germeval-dev-1940", "spans": [[46, 61, 1.0], [155, 162, 1.0]], "seconds": 0.25123}
+{"id": "germeval-dev-1941", "spans": [], "seconds": 0.14494}
+{"id": "germeval-dev-1942", "spans": [], "seconds": 0.15377}
+{"id": "germeval-dev-1943", "spans": [], "seconds": 0.13118}
+{"id": "germeval-dev-1944", "spans": [[34, 48, 1.0]], "seconds": 0.18625}
+{"id": "germeval-dev-1945", "spans": [], "seconds": 0.16728}
+{"id": "germeval-dev-1946", "spans": [[37, 46, 1.0], [64, 68, 1.0], [155, 162, 1.0]], "seconds": 0.17041}
+{"id": "germeval-dev-1947", "spans": [[53, 63, 1.0], [68, 75, 1.0], [116, 120, 1.0]], "seconds": 0.16458}
+{"id": "germeval-dev-1948", "spans": [], "seconds": 0.1351}
+{"id": "germeval-dev-1949", "spans": [], "seconds": 0.15208}
+{"id": "germeval-dev-1950", "spans": [], "seconds": 0.12719}
+{"id": "germeval-dev-1951", "spans": [], "seconds": 0.14618}
+{"id": "germeval-dev-1952", "spans": [], "seconds": 0.17311}
+{"id": "germeval-dev-1953", "spans": [[5, 13, 1.0]], "seconds": 0.15272}
+{"id": "germeval-dev-1954", "spans": [], "seconds": 0.12546}
+{"id": "germeval-dev-1955", "spans": [], "seconds": 0.14522}
+{"id": "germeval-dev-1956", "spans": [], "seconds": 0.1359}
+{"id": "germeval-dev-1957", "spans": [[0, 12, 1.0]], "seconds": 0.16667}
+{"id": "germeval-dev-1958", "spans": [], "seconds": 0.2321}
+{"id": "germeval-dev-1959", "spans": [[129, 134, 1.0]], "seconds": 0.16131}
+{"id": "germeval-dev-1960", "spans": [], "seconds": 0.1763}
+{"id": "germeval-dev-1961", "spans": [[84, 90, 1.0]], "seconds": 0.14468}
+{"id": "germeval-dev-1962", "spans": [], "seconds": 0.16805}
+{"id": "germeval-dev-1963", "spans": [[54, 64, 1.0]], "seconds": 0.15437}
+{"id": "germeval-dev-1964", "spans": [[66, 86, 1.0]], "seconds": 0.14326}
+{"id": "germeval-dev-1965", "spans": [[21, 33, 1.0]], "seconds": 0.17604}
+{"id": "germeval-dev-1966", "spans": [], "seconds": 0.16359}
+{"id": "germeval-dev-1967", "spans": [], "seconds": 0.16883}
+{"id": "germeval-dev-1968", "spans": [], "seconds": 0.15647}
+{"id": "germeval-dev-1969", "spans": [], "seconds": 0.14505}
+{"id": "germeval-dev-1970", "spans": [[49, 62, 1.0]], "seconds": 0.14928}
+{"id": "germeval-dev-1971", "spans": [], "seconds": 0.13978}
+{"id": "germeval-dev-1972", "spans": [], "seconds": 0.13582}
+{"id": "germeval-dev-1973", "spans": [], "seconds": 0.14943}
+{"id": "germeval-dev-1974", "spans": [], "seconds": 0.25368}
+{"id": "germeval-dev-1975", "spans": [], "seconds": 0.14378}
+{"id": "germeval-dev-1976", "spans": [], "seconds": 0.1696}
+{"id": "germeval-dev-1977", "spans": [[73, 85, 1.0], [126, 131, 0.9982]], "seconds": 0.25715}
+{"id": "germeval-dev-1978", "spans": [], "seconds": 0.24202}
+{"id": "germeval-dev-1979", "spans": [[69, 87, 1.0]], "seconds": 0.17863}
+{"id": "germeval-dev-1980", "spans": [], "seconds": 0.16662}
+{"id": "germeval-dev-1981", "spans": [], "seconds": 0.14406}
+{"id": "germeval-dev-1982", "spans": [[59, 68, 1.0]], "seconds": 0.15538}
+{"id": "germeval-dev-1983", "spans": [], "seconds": 0.14023}
+{"id": "germeval-dev-1984", "spans": [], "seconds": 0.26059}
+{"id": "germeval-dev-1985", "spans": [], "seconds": 0.15892}
+{"id": "germeval-dev-1986", "spans": [], "seconds": 0.14172}
+{"id": "germeval-dev-1987", "spans": [[54, 71, 1.0]], "seconds": 0.17239}
+{"id": "germeval-dev-1988", "spans": [], "seconds": 0.15427}
+{"id": "germeval-dev-1989", "spans": [[20, 30, 1.0]], "seconds": 0.14778}
+{"id": "germeval-dev-1990", "spans": [], "seconds": 0.12689}
+{"id": "germeval-dev-1991", "spans": [[12, 22, 1.0]], "seconds": 0.27168}
+{"id": "germeval-dev-1992", "spans": [], "seconds": 0.14017}
+{"id": "germeval-dev-1993", "spans": [], "seconds": 0.23679}
+{"id": "germeval-dev-1994", "spans": [], "seconds": 0.14142}
+{"id": "germeval-dev-1995", "spans": [[26, 40, 0.9987], [41, 47, 1.0], [65, 69, 1.0], [99, 118, 1.0]], "seconds": 0.25455}
+{"id": "germeval-dev-1996", "spans": [], "seconds": 0.15727}
+{"id": "germeval-dev-1997", "spans": [], "seconds": 0.15481}
+{"id": "germeval-dev-1998", "spans": [[74, 82, 1.0]], "seconds": 0.14337}
+{"id": "germeval-dev-1999", "spans": [], "seconds": 0.15056}
+{"id": "germeval-dev-2000", "spans": [], "seconds": 0.16693}
+{"id": "germeval-dev-2001", "spans": [], "seconds": 0.29562}
+{"id": "germeval-dev-2002", "spans": [], "seconds": 0.15019}
+{"id": "germeval-dev-2003", "spans": [], "seconds": 0.14817}
+{"id": "germeval-dev-2004", "spans": [[47, 62, 1.0]], "seconds": 0.17353}
+{"id": "germeval-dev-2005", "spans": [], "seconds": 0.15695}
+{"id": "germeval-dev-2006", "spans": [[73, 86, 1.0]], "seconds": 0.15316}
+{"id": "germeval-dev-2007", "spans": [], "seconds": 0.24176}
+{"id": "germeval-dev-2008", "spans": [], "seconds": 0.18638}
+{"id": "germeval-dev-2009", "spans": [], "seconds": 0.16727}
+{"id": "germeval-dev-2010", "spans": [], "seconds": 0.14898}
+{"id": "germeval-dev-2011", "spans": [[28, 39, 0.9998]], "seconds": 0.13285}
+{"id": "germeval-dev-2012", "spans": [[31, 43, 1.0]], "seconds": 0.24885}
+{"id": "germeval-dev-2013", "spans": [], "seconds": 0.15776}
+{"id": "germeval-dev-2014", "spans": [], "seconds": 0.15344}
+{"id": "germeval-dev-2015", "spans": [], "seconds": 0.1692}
+{"id": "germeval-dev-2016", "spans": [], "seconds": 0.12654}
+{"id": "germeval-dev-2017", "spans": [[108, 122, 1.0]], "seconds": 0.18559}
+{"id": "germeval-dev-2018", "spans": [[108, 115, 1.0]], "seconds": 0.16585}
+{"id": "germeval-dev-2019", "spans": [[21, 37, 1.0], [43, 55, 1.0]], "seconds": 0.25343}
+{"id": "germeval-dev-2020", "spans": [], "seconds": 0.14557}
+{"id": "germeval-dev-2021", "spans": [[76, 81, 1.0]], "seconds": 0.16999}
+{"id": "germeval-dev-2022", "spans": [[26, 38, 1.0]], "seconds": 0.12746}
+{"id": "germeval-dev-2023", "spans": [[35, 48, 1.0], [175, 182, 0.9862]], "seconds": 0.17061}
+{"id": "germeval-dev-2024", "spans": [[53, 58, 1.0]], "seconds": 0.1482}
+{"id": "germeval-dev-2025", "spans": [], "seconds": 0.12443}
+{"id": "germeval-dev-2026", "spans": [], "seconds": 0.18103}
+{"id": "germeval-dev-2027", "spans": [], "seconds": 0.14618}
+{"id": "germeval-dev-2028", "spans": [], "seconds": 0.1256}
+{"id": "germeval-dev-2029", "spans": [], "seconds": 0.16275}
+{"id": "germeval-dev-2030", "spans": [], "seconds": 0.13812}
+{"id": "germeval-dev-2031", "spans": [], "seconds": 0.24157}
+{"id": "germeval-dev-2032", "spans": [], "seconds": 0.1476}
+{"id": "germeval-dev-2033", "spans": [], "seconds": 0.15729}
+{"id": "germeval-dev-2034", "spans": [], "seconds": 0.16037}
+{"id": "germeval-dev-2035", "spans": [], "seconds": 0.19177}
+{"id": "germeval-dev-2036", "spans": [], "seconds": 0.14696}
+{"id": "germeval-dev-2037", "spans": [], "seconds": 0.18745}
+{"id": "germeval-dev-2038", "spans": [[0, 6, 1.0], [25, 49, 0.9995]], "seconds": 0.15468}
+{"id": "germeval-dev-2039", "spans": [], "seconds": 0.14036}
+{"id": "germeval-dev-2040", "spans": [], "seconds": 0.16405}
+{"id": "germeval-dev-2041", "spans": [], "seconds": 0.16651}
+{"id": "germeval-dev-2042", "spans": [], "seconds": 0.1655}
+{"id": "germeval-dev-2043", "spans": [], "seconds": 0.14093}
+{"id": "germeval-dev-2044", "spans": [], "seconds": 0.16972}
+{"id": "germeval-dev-2045", "spans": [], "seconds": 0.23688}
+{"id": "germeval-dev-2046", "spans": [], "seconds": 0.14839}
+{"id": "germeval-dev-2047", "spans": [], "seconds": 0.13597}
+{"id": "germeval-dev-2048", "spans": [], "seconds": 0.1365}
+{"id": "germeval-dev-2049", "spans": [], "seconds": 0.13057}
+{"id": "germeval-dev-2050", "spans": [[86, 92, 1.0]], "seconds": 0.15314}
+{"id": "germeval-dev-2051", "spans": [], "seconds": 0.13055}
+{"id": "germeval-dev-2052", "spans": [], "seconds": 0.12739}
+{"id": "germeval-dev-2053", "spans": [], "seconds": 0.14875}
+{"id": "germeval-dev-2054", "spans": [[129, 137, 1.0]], "seconds": 0.16779}
+{"id": "germeval-dev-2055", "spans": [[0, 20, 1.0]], "seconds": 0.24522}
+{"id": "germeval-dev-2056", "spans": [], "seconds": 0.14221}
+{"id": "germeval-dev-2057", "spans": [], "seconds": 0.12592}
+{"id": "germeval-dev-2058", "spans": [], "seconds": 0.14289}
+{"id": "germeval-dev-2059", "spans": [], "seconds": 0.15232}
+{"id": "germeval-dev-2060", "spans": [], "seconds": 0.13205}
+{"id": "germeval-dev-2061", "spans": [[0, 10, 1.0], [33, 39, 1.0]], "seconds": 0.13661}
+{"id": "germeval-dev-2062", "spans": [], "seconds": 0.12702}
+{"id": "germeval-dev-2063", "spans": [], "seconds": 0.15556}
+{"id": "germeval-dev-2064", "spans": [], "seconds": 0.22622}
+{"id": "germeval-dev-2065", "spans": [], "seconds": 0.14484}
+{"id": "germeval-dev-2066", "spans": [[113, 130, 1.0]], "seconds": 0.17}
+{"id": "germeval-dev-2067", "spans": [], "seconds": 0.18947}
+{"id": "germeval-dev-2068", "spans": [], "seconds": 0.17792}
+{"id": "germeval-dev-2069", "spans": [], "seconds": 0.15812}
+{"id": "germeval-dev-2070", "spans": [], "seconds": 0.16366}
+{"id": "germeval-dev-2071", "spans": [], "seconds": 0.13778}
+{"id": "germeval-dev-2072", "spans": [[38, 46, 1.0]], "seconds": 0.18092}
+{"id": "germeval-dev-2073", "spans": [], "seconds": 0.13875}
+{"id": "germeval-dev-2074", "spans": [], "seconds": 0.18329}
+{"id": "germeval-dev-2075", "spans": [], "seconds": 0.15948}
+{"id": "germeval-dev-2076", "spans": [], "seconds": 0.18415}
+{"id": "germeval-dev-2077", "spans": [], "seconds": 0.17368}
+{"id": "germeval-dev-2078", "spans": [], "seconds": 0.24166}
+{"id": "germeval-dev-2079", "spans": [], "seconds": 0.16671}
+{"id": "germeval-dev-2080", "spans": [], "seconds": 0.13554}
+{"id": "germeval-dev-2081", "spans": [[64, 69, 1.0], [72, 85, 1.0]], "seconds": 0.23147}
+{"id": "germeval-dev-2082", "spans": [], "seconds": 0.15397}
+{"id": "germeval-dev-2083", "spans": [], "seconds": 0.14524}
+{"id": "germeval-dev-2084", "spans": [[13, 17, 1.0], [40, 54, 1.0]], "seconds": 0.13456}
+{"id": "germeval-dev-2085", "spans": [], "seconds": 0.18903}
+{"id": "germeval-dev-2086", "spans": [], "seconds": 0.13002}
+{"id": "germeval-dev-2087", "spans": [], "seconds": 0.24785}
+{"id": "germeval-dev-2088", "spans": [], "seconds": 0.14749}
+{"id": "germeval-dev-2089", "spans": [[0, 5, 1.0]], "seconds": 0.12983}
+{"id": "germeval-dev-2090", "spans": [[35, 41, 1.0], [42, 46, 1.0]], "seconds": 0.16429}
+{"id": "germeval-dev-2091", "spans": [], "seconds": 0.13763}
+{"id": "germeval-dev-2092", "spans": [], "seconds": 0.14332}
+{"id": "germeval-dev-2093", "spans": [], "seconds": 0.15422}
+{"id": "germeval-dev-2094", "spans": [], "seconds": 0.13747}
+{"id": "germeval-dev-2095", "spans": [], "seconds": 0.16116}
+{"id": "germeval-dev-2096", "spans": [], "seconds": 0.14661}
+{"id": "germeval-dev-2097", "spans": [], "seconds": 0.13718}
+{"id": "germeval-dev-2098", "spans": [[45, 51, 1.0]], "seconds": 0.13151}
+{"id": "germeval-dev-2099", "spans": [], "seconds": 0.15832}
+{"id": "germeval-dev-2100", "spans": [], "seconds": 0.17296}
+{"id": "germeval-dev-2101", "spans": [], "seconds": 0.16492}
+{"id": "germeval-dev-2102", "spans": [[0, 3, 0.9945]], "seconds": 0.12918}
+{"id": "germeval-dev-2103", "spans": [[0, 12, 1.0], [15, 25, 1.0]], "seconds": 0.18968}
+{"id": "germeval-dev-2104", "spans": [[50, 58, 1.0], [63, 69, 1.0]], "seconds": 0.1603}
+{"id": "germeval-dev-2105", "spans": [], "seconds": 0.2089}
+{"id": "germeval-dev-2106", "spans": [], "seconds": 0.1637}
+{"id": "germeval-dev-2107", "spans": [], "seconds": 0.13484}
+{"id": "germeval-dev-2108", "spans": [], "seconds": 0.28461}
+{"id": "germeval-dev-2109", "spans": [[0, 7, 1.0], [55, 62, 1.0]], "seconds": 0.14733}
+{"id": "germeval-dev-2110", "spans": [], "seconds": 0.16864}
+{"id": "germeval-dev-2111", "spans": [[23, 29, 1.0], [39, 45, 1.0], [105, 111, 1.0]], "seconds": 0.18361}
+{"id": "germeval-dev-2112", "spans": [], "seconds": 0.26897}
+{"id": "germeval-dev-2113", "spans": [], "seconds": 0.1776}
+{"id": "germeval-dev-2114", "spans": [[81, 93, 1.0]], "seconds": 0.28248}
+{"id": "germeval-dev-2115", "spans": [], "seconds": 0.13842}
+{"id": "germeval-dev-2116", "spans": [], "seconds": 0.13501}
+{"id": "germeval-dev-2117", "spans": [], "seconds": 0.15862}
+{"id": "germeval-dev-2118", "spans": [], "seconds": 0.18137}
+{"id": "germeval-dev-2119", "spans": [], "seconds": 0.15174}
+{"id": "germeval-dev-2120", "spans": [], "seconds": 0.16745}
+{"id": "germeval-dev-2121", "spans": [], "seconds": 0.13802}
+{"id": "germeval-dev-2122", "spans": [], "seconds": 0.17519}
+{"id": "germeval-dev-2123", "spans": [], "seconds": 0.29392}
+{"id": "germeval-dev-2124", "spans": [], "seconds": 0.14626}
+{"id": "germeval-dev-2125", "spans": [], "seconds": 0.25382}
+{"id": "germeval-dev-2126", "spans": [], "seconds": 0.13872}
+{"id": "germeval-dev-2127", "spans": [], "seconds": 0.21764}
+{"id": "germeval-dev-2128", "spans": [], "seconds": 0.14244}
+{"id": "germeval-dev-2129", "spans": [], "seconds": 0.20779}
+{"id": "germeval-dev-2130", "spans": [], "seconds": 0.15315}
+{"id": "germeval-dev-2131", "spans": [], "seconds": 0.1711}
+{"id": "germeval-dev-2132", "spans": [], "seconds": 0.15164}
+{"id": "germeval-dev-2133", "spans": [[23, 31, 1.0], [65, 69, 1.0]], "seconds": 0.17986}
+{"id": "germeval-dev-2134", "spans": [], "seconds": 0.14979}
+{"id": "germeval-dev-2135", "spans": [[0, 11, 0.9975]], "seconds": 0.13384}
+{"id": "germeval-dev-2136", "spans": [], "seconds": 0.16197}
+{"id": "germeval-dev-2137", "spans": [], "seconds": 0.1773}
+{"id": "germeval-dev-2138", "spans": [[9, 23, 1.0]], "seconds": 0.15244}
+{"id": "germeval-dev-2139", "spans": [[32, 41, 1.0], [42, 58, 1.0]], "seconds": 0.25225}
+{"id": "germeval-dev-2140", "spans": [], "seconds": 0.18272}
+{"id": "germeval-dev-2141", "spans": [], "seconds": 0.15055}
+{"id": "germeval-dev-2142", "spans": [], "seconds": 0.28122}
+{"id": "germeval-dev-2143", "spans": [], "seconds": 0.13117}
+{"id": "germeval-dev-2144", "spans": [], "seconds": 0.18259}
+{"id": "germeval-dev-2145", "spans": [], "seconds": 0.17862}
+{"id": "germeval-dev-2146", "spans": [], "seconds": 0.12878}
+{"id": "germeval-dev-2147", "spans": [], "seconds": 0.15338}
+{"id": "germeval-dev-2148", "spans": [], "seconds": 0.15323}
+{"id": "germeval-dev-2149", "spans": [], "seconds": 0.16516}
+{"id": "germeval-dev-2150", "spans": [], "seconds": 0.14423}
+{"id": "germeval-dev-2151", "spans": [], "seconds": 0.13171}
+{"id": "germeval-dev-2152", "spans": [], "seconds": 0.20065}
+{"id": "germeval-dev-2153", "spans": [], "seconds": 0.12382}
+{"id": "germeval-dev-2154", "spans": [], "seconds": 0.17585}
+{"id": "germeval-dev-2155", "spans": [], "seconds": 0.23631}
+{"id": "germeval-dev-2156", "spans": [], "seconds": 0.14025}
+{"id": "germeval-dev-2157", "spans": [], "seconds": 0.16233}
+{"id": "germeval-dev-2158", "spans": [], "seconds": 0.14947}
+{"id": "germeval-dev-2159", "spans": [], "seconds": 0.14355}
+{"id": "germeval-dev-2160", "spans": [[30, 36, 1.0]], "seconds": 0.12629}
+{"id": "germeval-dev-2161", "spans": [], "seconds": 0.13377}
+{"id": "germeval-dev-2162", "spans": [[40, 56, 1.0], [76, 94, 1.0]], "seconds": 0.25336}
+{"id": "germeval-dev-2163", "spans": [], "seconds": 0.17597}
+{"id": "germeval-dev-2164", "spans": [], "seconds": 0.19381}
+{"id": "germeval-dev-2165", "spans": [], "seconds": 0.14679}
+{"id": "germeval-dev-2166", "spans": [], "seconds": 0.16608}
+{"id": "germeval-dev-2167", "spans": [], "seconds": 0.17004}
+{"id": "germeval-dev-2168", "spans": [[0, 9, 1.0], [71, 85, 1.0]], "seconds": 0.16564}
+{"id": "germeval-dev-2169", "spans": [], "seconds": 0.172}
+{"id": "germeval-dev-2170", "spans": [], "seconds": 0.15234}
+{"id": "germeval-dev-2171", "spans": [[15, 19, 0.9832]], "seconds": 0.14217}
+{"id": "germeval-dev-2172", "spans": [], "seconds": 0.21936}
+{"id": "germeval-dev-2173", "spans": [], "seconds": 0.13945}
+{"id": "germeval-dev-2174", "spans": [], "seconds": 0.15908}
+{"id": "germeval-dev-2175", "spans": [], "seconds": 0.21385}
+{"id": "germeval-dev-2176", "spans": [], "seconds": 0.15472}
+{"id": "germeval-dev-2177", "spans": [], "seconds": 0.16537}
+{"id": "germeval-dev-2178", "spans": [], "seconds": 0.17799}
+{"id": "germeval-dev-2179", "spans": [], "seconds": 0.13979}
+{"id": "germeval-dev-2180", "spans": [], "seconds": 0.17893}
+{"id": "germeval-dev-2181", "spans": [], "seconds": 0.18108}
+{"id": "germeval-dev-2182", "spans": [], "seconds": 0.18236}
+{"id": "germeval-dev-2183", "spans": [], "seconds": 0.1336}
+{"id": "germeval-dev-2184", "spans": [[33, 44, 1.0], [135, 145, 1.0]], "seconds": 0.21388}
+{"id": "germeval-dev-2185", "spans": [[148, 157, 1.0]], "seconds": 0.17771}
+{"id": "germeval-dev-2186", "spans": [], "seconds": 0.19051}
+{"id": "germeval-dev-2187", "spans": [], "seconds": 0.14623}
+{"id": "germeval-dev-2188", "spans": [[104, 114, 1.0]], "seconds": 0.16461}
+{"id": "germeval-dev-2189", "spans": [[92, 108, 1.0], [110, 126, 1.0]], "seconds": 0.20073}
+{"id": "germeval-dev-2190", "spans": [], "seconds": 0.12489}
+{"id": "germeval-dev-2191", "spans": [[18, 36, 1.0], [86, 91, 1.0]], "seconds": 0.18205}
+{"id": "germeval-dev-2192", "spans": [[111, 120, 1.0], [125, 140, 1.0]], "seconds": 0.18065}
+{"id": "germeval-dev-2193", "spans": [], "seconds": 0.13617}
+{"id": "germeval-dev-2194", "spans": [[69, 81, 1.0]], "seconds": 0.19843}
+{"id": "germeval-dev-2195", "spans": [], "seconds": 0.14608}
+{"id": "germeval-dev-2196", "spans": [], "seconds": 0.13473}
+{"id": "germeval-dev-2197", "spans": [], "seconds": 0.15823}
+{"id": "germeval-dev-2198", "spans": [], "seconds": 0.17616}
+{"id": "germeval-dev-2199", "spans": [[9, 16, 0.9999]], "seconds": 0.17352}

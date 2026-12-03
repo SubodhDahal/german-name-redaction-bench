@@ -1,0 +1,10 @@
+{
+  "model": "piiranha-v1",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 20185.564914845887,
+  "p50_ms": 70.39786099994672,
+  "p95_ms": 201.97971774982753
+}

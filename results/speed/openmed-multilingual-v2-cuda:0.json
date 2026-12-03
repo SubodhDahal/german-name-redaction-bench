@@ -1,0 +1,10 @@
+{
+  "model": "openmed-multilingual-v2",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 4847.658718713189,
+  "p50_ms": 360.13345399987884,
+  "p95_ms": 418.7754934502663
+}

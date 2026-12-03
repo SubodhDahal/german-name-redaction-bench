@@ -1,0 +1,10 @@
+{
+  "model": "fastino-gliner2-pii-multi",
+  "device": "cpu",
+  "hardware": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 1708.756054554123,
+  "p50_ms": 865.5013570000847,
+  "p95_ms": 2274.474925999811
+}
