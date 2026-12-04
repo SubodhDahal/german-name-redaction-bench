@@ -217,6 +217,17 @@ def _is_initial(token: str) -> bool:
     return len(token) == 1 and token.isupper()
 
 
+def largest_matcher(docs: list[Document], settings: Settings | None = None) -> tuple[str, Matcher]:
+    """The matcher of the largest configured directory over `docs`, and its name.
+
+    `settings` defaults to config/directory.toml; without one, the directory holds everyone.
+    """
+    settings = settings or load()
+    coverage = max(settings.coverages) if settings else 1.0
+    seed = settings.seed if settings else 0
+    return name(coverage), Matcher(sample(entries(docs), coverage, seed))
+
+
 def run(dataset: str, docs: list[Document], coverage: float, seed: int) -> Run:
     """The directory matcher's predictions on `docs`, as a simulated run."""
     all_entries = entries(docs)

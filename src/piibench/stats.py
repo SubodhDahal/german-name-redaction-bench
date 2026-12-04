@@ -1,4 +1,4 @@
-"""Confidence intervals, threshold sweeps and speed statistics.
+"""Confidence intervals and threshold sweeps.
 
 Everything is computed from per-document `Counts` (scoring.py's `Evaluation`).
 """
@@ -121,12 +121,3 @@ def cost_at_recall(curve: list[dict[str, float]], target: float) -> dict[str, fl
     best = max(ok, key=lambda p: (p["overlap_precision"], -p["fp_chars_per_1k"]))
     keys = ("threshold", "leak_free_recall", "overlap_precision", "fp_chars_per_1k")
     return {k: best[k] for k in keys}
-
-
-def speed(seconds: list[float], chars: list[int]) -> dict[str, float]:
-    s = np.array(seconds)
-    return {
-        "chars_per_second": float(sum(chars) / s.sum()) if s.sum() else math.nan,
-        "p50_ms": float(np.percentile(s, 50) * 1000),
-        "p95_ms": float(np.percentile(s, 95) * 1000),
-    }

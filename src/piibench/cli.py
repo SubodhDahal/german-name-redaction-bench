@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import time
 
 from piibench.datasets import DATASETS, fetch
-from piibench.models import build, load_configs
-from piibench.predictions import CPU_RUNS, PREDICTIONS, RESULTS
-from piibench.run import hardware_name, resolve_device, run_model, sample
-from piibench.stats import speed
+from piibench.models import load_configs
+from piibench.predictions import CPU_RUNS, PREDICTIONS
+from piibench.run import resolve_device, run_model
 
 
 def _names(value: str, available: list[str]) -> list[str]:
@@ -86,13 +84,28 @@ def main() -> None:
         for name in _models(args.models):
             run_model(configs[name], datasets, device, args.limit, store)
     elif args.command == "speed":
-        measure_speed(args)
+        from piibench import speed
+
+        names = args.models.split(",")
+        models = [n for n in names if n != "directory"]
+        speed.measure_all(
+            _models(",".join(models)) if models else [],
+            args.dataset,
+            resolve_device(args.device),
+            args.limit,
+            with_directory="directory" in names or args.models == "all",
+        )
     elif args.command == "report":
         from piibench import report
 
         report.write(report.collect())
     elif args.command == "labels":
-        choose_labels(args)
+        from piibench import labels
+
+        configs = load_configs()
+        models = {name: configs[name] for name in _models(args.models)}
+        device = None if args.score_only else resolve_device(args.device)
+        print(labels.select(models, args.dataset, device))
     elif args.command == "review":
         review_sheets(args)
 
@@ -110,68 +123,3 @@ def review_sheets(args: argparse.Namespace) -> None:
             print(f"  {name}: {dict(counts)}")
     else:
         print(json.dumps(review.agreement(), indent=2))
-
-
-def choose_labels(args: argparse.Namespace) -> None:
-    from piibench import labels
-
-    configs = load_configs()
-    models = {name: configs[name] for name in _models(args.models)}
-    if not args.score_only:
-        device = resolve_device(args.device)
-        for name, variants in labels.load_variants().items():
-            if name not in models:
-                continue
-            for variant, settings in variants.items():
-                cfg = labels.variant_config(models[name], variant, settings)
-                run_model(cfg, [args.dataset], device, None, labels.LABEL_RUNS)
-    labels.OUT.mkdir(parents=True, exist_ok=True)
-    text = labels.report(models, args.dataset) + "\n" + labels.union_check(configs, args.dataset)
-    (labels.OUT / "report.md").write_text(text + "\n")
-    print(text)
-
-
-def measure_speed(args: argparse.Namespace) -> None:
-    device = resolve_device(args.device)
-    all_docs = DATASETS[args.dataset].load()
-    docs = sample(all_docs, args.limit)
-    configs = load_configs()
-    names = args.models.split(",")
-    with_directory = "directory" in names or args.models == "all"
-    models = [n for n in names if n != "directory"]
-    for name in _models(",".join(models)) if models else []:
-        _time(name, build(configs[name], device), docs, device, args.dataset)
-    if with_directory:
-        _time_directory(all_docs, docs, args.dataset)
-
-
-def _time_directory(all_docs: list, docs: list, dataset: str) -> None:
-    """The staff-list matcher (directory.py), on CPU, with the largest configured directory.
-
-    The directory is built from the whole dataset, so its size matches the quality runs.
-    Building it is a one-off and not timed.
-    """
-    from piibench import directory
-
-    settings = directory.load()
-    coverage = max(settings.coverages) if settings else 1.0
-    seed = settings.seed if settings else 0
-    match = directory.Matcher(directory.sample(directory.entries(all_docs), coverage, seed))
-    _time(directory.name(coverage), match, docs, "cpu", dataset)
-
-
-def _time(name: str, predict, docs: list, device: str, dataset: str) -> None:
-    for d in docs[:5]:  # warm-up
-        predict(d.text)
-    seconds = []
-    for d in docs:
-        start = time.perf_counter()
-        predict(d.text)
-        seconds.append(time.perf_counter() - start)
-    result = {"model": name, "device": device, "hardware": hardware_name(device),
-              "dataset": dataset, "documents": len(docs)} | speed(
-        seconds, [len(d.text) for d in docs])  # fmt: skip
-    out = RESULTS / "speed" / f"{name}-{device}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=2) + "\n")
-    print(f"{name} on {device}: {result['chars_per_second']:,.0f} chars/s")

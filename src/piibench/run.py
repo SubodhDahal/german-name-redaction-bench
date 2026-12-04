@@ -5,7 +5,8 @@ the model's score floor, so `piibench report` can rescore at any threshold witho
 re-running a model, and anyone can audit what a model actually returned.
 
 Runs are written through the Prediction store (predictions.py), which owns the file
-format, under results/predictions/ by default.
+format, under results/predictions/ by default. Each document is timed with the timing
+loop of speed.py, which also warms the model up.
 """
 
 from __future__ import annotations
@@ -14,8 +15,7 @@ import os
 import platform
 import random
 import subprocess
-import time
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from importlib import metadata
 from pathlib import Path
@@ -134,24 +134,23 @@ def run_model(
     limit: int | None,
     store: PredictionStore = PREDICTIONS,
 ) -> None:
+    from piibench.speed import timed  # speed.py builds on this module
+
     print(f"loading {cfg.name} on {device} ({hardware_name(device)})")
     predict = build(cfg, device)
-    predict("Sehr geehrte Frau Anna Müller, vielen Dank.")  # warm-up, not timed
     env = environment(device)
 
     for ds_name in datasets:
         ds = DATASETS[ds_name]
         docs = sample(ds.load(), limit)
-        store.save(cfg, ds_name, ds, limit, env, _predict_all(predict, docs, ds_name))
+        store.save(cfg, ds_name, ds, limit, env, _rows(timed(predict, docs), len(docs), ds_name))
         print(f"  {ds_name}: {len(docs)} documents done")
 
 
-def _predict_all(
-    predict: Callable[[str], list[Span]], docs: list[Document], ds_name: str
+def _rows(
+    timings: Iterator[tuple[Document, list[Span], float]], total: int, ds_name: str
 ) -> Iterator[Row]:
-    for i, doc in enumerate(docs, 1):
-        start = time.perf_counter()
-        spans = predict(doc.text)
-        yield doc.id, spans, time.perf_counter() - start
+    for i, (doc, spans, seconds) in enumerate(timings, 1):
+        yield doc.id, spans, seconds
         if i % 500 == 0:
-            print(f"  {ds_name}: {i}/{len(docs)}")
+            print(f"  {ds_name}: {i}/{total}")

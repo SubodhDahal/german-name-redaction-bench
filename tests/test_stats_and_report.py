@@ -43,7 +43,6 @@ def test_sweep_is_monotone_in_recall():
 
 def test_report_end_to_end_with_oracle_model(tmp_path, monkeypatch):
     """A model that returns exactly the gold spans must score 100% everywhere."""
-    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     monkeypatch.setattr(report, "RESULTS", tmp_path)
     store = PredictionStore(tmp_path / "predictions")
     _write_run(store, "oracle", "challenge", challenge.load(), lambda d: d.gold)
@@ -61,9 +60,8 @@ def test_report_end_to_end_with_oracle_model(tmp_path, monkeypatch):
     assert (tmp_path / "charts" / "challenge-slices.png").exists()
 
 
-def test_report_slices_english_challenge_set(tmp_path, monkeypatch):
+def test_report_slices_english_challenge_set(tmp_path):
     """challenge-en is reported per slice, like the German challenge set."""
-    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     store = PredictionStore(tmp_path / "predictions")
     docs = challenge.load(challenge.EN_PATH)
     _write_run(store, "oracle", "challenge-en", docs, lambda d: d.gold)
@@ -174,9 +172,8 @@ def _write_run(store, model, dataset, docs, spans_for, threshold=0.5):
     store.save(cfg, dataset, DATASETS[dataset], None, {}, rows)
 
 
-def test_report_scores_union_and_paired_comparison(tmp_path, monkeypatch):
+def test_report_scores_union_and_paired_comparison(tmp_path):
     """Two models that each miss different names: the union misses none."""
-    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     store = PredictionStore(tmp_path / "predictions")
     docs = [d for d in challenge.load() if d.gold]
 
@@ -199,9 +196,8 @@ def test_report_scores_union_and_paired_comparison(tmp_path, monkeypatch):
     assert "### Paired comparison with left" in md
 
 
-def test_report_skips_and_lists_incomplete_runs(tmp_path, monkeypatch):
+def test_report_skips_and_lists_incomplete_runs(tmp_path):
     """A crashed run is neither scored on the documents it finished nor fatal."""
-    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     store = PredictionStore(tmp_path / "predictions")
     docs = challenge.load()
     _write_run(store, "oracle", "challenge", docs, lambda d: d.gold)
@@ -221,9 +217,8 @@ def test_report_skips_and_lists_incomplete_runs(tmp_path, monkeypatch):
     )
 
 
-def test_partial_run_is_skipped_not_scored_on_fewer_documents(tmp_path, monkeypatch):
+def test_partial_run_is_skipped_not_scored_on_fewer_documents(tmp_path):
     """A complete run of fewer documents than the others is not compared with them."""
-    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     store = PredictionStore(tmp_path / "predictions")
     docs = [d for d in challenge.load() if d.gold]
     _write_run(store, "full", "challenge", docs, lambda d: d.gold)
@@ -260,9 +255,8 @@ def test_run_kind_and_underlying_models():
     assert not dataclasses.replace(a, simulated=True).is_model
 
 
-def test_device_check_times_both_passes_and_counts_differing_documents(tmp_path, monkeypatch):
+def test_device_check_times_both_passes_and_counts_differing_documents(tmp_path):
     """A CPU pass is never scored, but the report times it and compares its spans."""
-    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     store = PredictionStore(tmp_path / "predictions")
     cpu = PredictionStore(tmp_path / "predictions-cpu")  # found next to `store` by default
     docs = [d for d in challenge.load() if d.gold]

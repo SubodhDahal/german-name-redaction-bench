@@ -33,6 +33,14 @@ recall, protected mention, overlap precision, …) are defined in ANNOTATION.md.
   time a full pass on the CPU and to count documents whose spans differ from the scored
   run, which is usually on the GPU.
 
+**Speed measurement**
+: A model timed one document at a time on a fixed sample of one dataset (`piibench speed`,
+  200 syntriq documents by default), kept apart from runs in the speed store
+  (`src/piibench/speed.py`, `results/speed/<model>-<device>.json`). Measuring again
+  replaces it. Every timing in the benchmark, of a speed measurement or of a run, uses
+  the same loop, which warms the model up on the first documents first. A union's speed
+  is worked out from its members' measurements.
+
 **Union ensemble**
 : A run built from other runs (`src/piibench/ensembles.py`, config/ensembles.toml): a
   span is masked if any member flags it, each member at its own default threshold. It

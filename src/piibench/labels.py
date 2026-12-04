@@ -14,8 +14,9 @@ import tomllib
 from pathlib import Path
 
 from piibench.datasets import DATASETS
-from piibench.models import CONFIG, ModelConfig
+from piibench.models import CONFIG, ModelConfig, load_configs
 from piibench.predictions import LABEL_RUNS, PREDICTIONS, RESULTS, PredictionStore
+from piibench.run import run_model
 from piibench.scored import score_dataset
 from piibench.scoring import evaluate_run
 
@@ -49,6 +50,24 @@ def variant_config(base: ModelConfig, variant: str, settings: dict) -> ModelConf
         query_labels=tuple(settings["query_labels"]),
         label_descriptions=tuple(settings.get("descriptions", {}).items()),
     )
+
+
+def select(models: dict[str, ModelConfig], dataset: str, device: str | None) -> str:
+    """Run every label variant of `models` on `dataset`, then write and return the report.
+
+    With `device` None, nothing is run: the saved variant runs are scored again.
+    """
+    if device is not None:
+        for name, variants in load_variants().items():
+            if name not in models:
+                continue
+            for variant, settings in variants.items():
+                cfg = variant_config(models[name], variant, settings)
+                run_model(cfg, [dataset], device, None, LABEL_RUNS)
+    OUT.mkdir(parents=True, exist_ok=True)
+    text = report(models, dataset) + "\n" + union_check(load_configs(), dataset)
+    (OUT / "report.md").write_text(text + "\n")
+    return text
 
 
 def choose(results: dict[str, dict[str, float]]) -> str:

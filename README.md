@@ -236,7 +236,8 @@ src/piibench/predictions.py saves and loads runs (raw predictions + settings)
 src/piibench/ensembles.py union ensembles, built from saved runs
 src/piibench/scored.py    the runs on one dataset that can be compared, each scored once
 src/piibench/directory.py simulated company directory and its dictionary matcher
-src/piibench/stats.py     bootstrap confidence intervals, threshold sweep, speed
+src/piibench/stats.py     bootstrap confidence intervals, threshold sweep
+src/piibench/speed.py     timing loop, speed measurements and their store
 src/piibench/report.py    turns predictions into tables and charts
 src/piibench/labels.py    label-wording and union checks on the GermEval dev split
 src/piibench/review.py    challenge-set review sheets: export, apply, agreement

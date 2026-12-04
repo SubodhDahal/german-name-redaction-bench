@@ -106,12 +106,11 @@ def test_cost_at_recall_picks_the_most_precise_qualifying_threshold():
     assert stats.cost_at_recall(curve, 0.995) is None
 
 
-def test_report_adds_directory_rows_and_cost_table(tmp_path, monkeypatch):
+def test_report_adds_directory_rows_and_cost_table(tmp_path):
     from test_stats_and_report import _write_run
 
     from piibench.datasets import challenge
 
-    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
     store = PredictionStore(tmp_path / "predictions")
     docs = challenge.load()
     # A model that finds only the first name of every document.
@@ -144,15 +143,18 @@ def test_cost_table_marks_unreachable_targets():
     assert "| m | – |" in "\n".join(report._cost_table({"m": r}))
 
 
-def test_speed_times_the_directory_matcher_on_cpu(tmp_path, monkeypatch):
-    import json
+def test_speed_times_the_directory_matcher_on_cpu(tmp_path):
+    from piibench import speed
 
-    from piibench import cli
-    from piibench.datasets import challenge
-
-    monkeypatch.setattr(cli, "RESULTS", tmp_path)
-    docs = challenge.load()
-    cli._time_directory(docs, docs[:20], "challenge")
-    result = json.loads((tmp_path / "speed" / "directory-100-cpu.json").read_text())
+    store = speed.SpeedStore(tmp_path / "speed")
+    speed.measure_all([], "challenge", "cpu", 20, with_directory=True, store=store)
+    [result] = store.all()
     assert (result["model"], result["device"], result["documents"]) == ("directory-100", "cpu", 20)
     assert result["chars_per_second"] > 0
+    assert result["dataset"] == "challenge" and "python" in result["environment"]
+
+
+def test_largest_matcher_uses_the_largest_coverage():
+    settings = directory.Settings(coverages=(0.5, 0.8), seed=0, bases=())
+    name, _ = directory.largest_matcher([], settings)
+    assert name == "directory-80"
