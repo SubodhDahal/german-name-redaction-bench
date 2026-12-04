@@ -188,7 +188,7 @@ config/label_map.toml     which model labels count as a person name
 config/ensembles.toml     unions of models, scored from saved predictions
 config/directory.toml     simulated company directory: coverages, seed, bases
 config/label_variants.toml GLiNER label wordings tried on the GermEval dev split
-data/challenge/           German and English name challenge sets (this repo, Apache-2.0)
+data/challenge/           German and English name challenge sets (this repo, MIT)
 src/piibench/spans.py     the two data types everything else uses
 src/piibench/scoring.py   all metrics, scored once per run (read this first)
 src/piibench/chunking.py  shared splitting of long documents
@@ -208,5 +208,5 @@ tests/                    hand-checked cases for all of the above
 
 ## Licence
 
-Code and the challenge set are released under Apache-2.0. Models and third-party datasets
+Code and the challenge set are released under the MIT License. Models and third-party datasets
 keep their own licences and are not redistributed here.
