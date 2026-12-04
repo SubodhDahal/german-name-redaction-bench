@@ -18,6 +18,8 @@ from piibench.spans import Document, Span, merge_adjacent
 FILE = "ai4privacy/validation-de.jsonl"
 NAME_LABELS = {"GIVENNAME", "SURNAME"}
 CONTAMINATED_FOR = {"openmed-multilingual-v2", "piiranha-v1"}
+# Trained on another ai4privacy release (OpenPII-1M), not on this one.
+HOME_FOR = {"nobody-pii-de"}
 
 
 def load(root: Path) -> list[Document]:

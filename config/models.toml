@@ -102,3 +102,44 @@ licence = "MIT"
 max_chars = 0
 default_threshold = 0.0
 extra = "spacy"
+
+# Vendor models for German PII, added to test them on data their makers did not tune for.
+# Tarn is Syntriq's own family: the syntriq benchmark is its home turf (DATASETS.md).
+
+[tarn-german-pii-base]
+adapter = "hf_token_classification"
+hf_id = "syntriq/tarn-german-pii-base"
+revision = "c97b64d2b3d189c25e13de2c2437e08150cc26ea"
+licence = "Apache-2.0"
+max_chars = 1000      # 512-token encoder; the adapter checks the token count
+max_tokens = 512
+default_threshold = 0.0
+extra = "hf"
+
+[tarn-german-pii-large]
+adapter = "hf_token_classification"
+hf_id = "syntriq/tarn-german-pii-large"
+revision = "d903ed9bfc0aa305d8a1022610603fae3334bab6"
+licence = "Apache-2.0"
+max_chars = 1000
+max_tokens = 512
+default_threshold = 0.0
+extra = "hf"
+
+[tarn-german-pii-gliner-base]
+adapter = "gliner_v1"
+hf_id = "syntriq/tarn-german-pii-gliner-base"
+revision = "b5b1b217117e20cb1c701fb10e1487d97a2feff8"
+licence = "Apache-2.0"
+max_chars = 1000
+default_threshold = 0.5   # value used in the model card
+extra = "gliner"
+
+[nobody-pii-de]
+adapter = "gliner_v1"
+hf_id = "naeyn/nobody-pii-de"
+revision = "311329838bba75d974be36b042af7836f99b30fa"   # binary revision named in the card
+licence = "Apache-2.0"
+max_chars = 1000
+default_threshold = 0.5   # released person threshold
+extra = "gliner"

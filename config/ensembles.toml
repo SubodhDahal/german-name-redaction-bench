@@ -19,3 +19,14 @@ note = "Both members install with the `all` extra, so this union runs in one env
 [union-flair-de-gliner-multi]
 members = ["flair-ner-german-large", "gliner-multi-pii-v1"]
 note = "Fewest leaked names of all pairwise unions on the GermEval dev split (`piibench labels`), chosen there before its test results were seen. Flair needs transformers<5, so the members run in two environments."
+
+# Added with the vendor models. Both were picked on the GermEval dev split, from the
+# eight-model union table (`piibench labels`), before their test results were seen.
+
+[union-flair-de-nobody]
+members = ["flair-ner-german-large", "nobody-pii-de"]
+note = "Highest dev precision among pairs within 3 leaks of the dev winner (16 leaks against 13, 85% precision against 56%). Flair needs transformers<5, so the members run in two environments."
+
+[union-gliner2-nobody]
+members = ["fastino-gliner2-pii-multi", "nobody-pii-de"]
+note = "Fewest dev leaks among pairs whose licences allow commercial use (15, tied with GLiNER2 + Tarn base; nobody-pii-de masks less harmless text). Both members install with the `all` extra."

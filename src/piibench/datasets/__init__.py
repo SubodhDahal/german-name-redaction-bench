@@ -32,6 +32,9 @@ class Dataset:
     sources: tuple[Source, ...] = ()
     # Models known to have been trained on this data; their scores get a warning.
     contaminated_for: frozenset[str] = frozenset()
+    # Models whose makers built this data or its generator: not trained on it, but tuned
+    # for it. Their scores are flagged, and they stay in the paired comparison.
+    home_for: frozenset[str] = frozenset()
 
 
 DATASETS: dict[str, Dataset] = {
@@ -39,6 +42,7 @@ DATASETS: dict[str, Dataset] = {
     "challenge-en": Dataset(load=lambda: challenge.load(challenge.EN_PATH)),
     "syntriq": Dataset(
         load=lambda: syntriq.load(EXTERNAL),
+        home_for=frozenset(syntriq.HOME_FOR),
         sources=(
             Source(
                 syntriq.FILE,
@@ -81,6 +85,7 @@ DATASETS: dict[str, Dataset] = {
             ),
         ),
         contaminated_for=frozenset(ai4privacy.CONTAMINATED_FOR),
+        home_for=frozenset(ai4privacy.HOME_FOR),
     ),
 }
 

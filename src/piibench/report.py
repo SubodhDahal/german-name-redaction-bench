@@ -53,6 +53,12 @@ def contaminated(run: Run) -> bool:
     return any(m in trained_on for m in run.members or (run.model,))
 
 
+def home(run: Run) -> bool:
+    """Was the model (or any member of a union) built by the makers of the run's dataset?"""
+    built_for = DATASETS[run.dataset].home_for
+    return any(m in built_for for m in run.members or (run.model,))
+
+
 def paired(runs: dict[str, Run], evals: dict[str, Evaluation]) -> dict | None:
     """Compare every model with the best single model, on the same documents.
 
@@ -179,6 +185,7 @@ def collect(
                 "documents": len(ev.docs),
                 "licence": run.licence,
                 "contaminated": contaminated(run),
+                "home": home(run),
                 "environment": run.environment,
             }
             if run.members:
@@ -252,6 +259,7 @@ def markdown(summary: dict) -> str:
         for model, r in ranked:
             m, ci = r["metrics"], r["ci95"]
             flag = " ⚠️ trained on this data" if r["contaminated"] else ""
+            flag += " 🏠 home data" if r.get("home") else ""
             kind = " (union)" if "members" in r else ""
             threshold = "members'" if "members" in r else r["threshold"]
             out.append(

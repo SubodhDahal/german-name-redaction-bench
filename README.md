@@ -49,6 +49,10 @@ tests, and `piibench run` followed by `piibench report` regenerates every number
 | spaCy `de_core_news_lg` | spaCy model | MIT | Classic German NER baseline |
 | Flair NER English large | `flair/ner-english-large` | None stated; non-commercial (see note) | English NER baseline (`challenge-en`) |
 | spaCy `en_core_web_lg` | spaCy model | MIT | English NER baseline (`challenge-en`) |
+| Tarn German PII base | `syntriq/tarn-german-pii-base` | Apache-2.0 | Syntriq's own model; tops its own benchmark |
+| Tarn German PII large | `syntriq/tarn-german-pii-large` | Apache-2.0 | Syntriq's own model, larger encoder |
+| Tarn German PII GLiNER | `syntriq/tarn-german-pii-gliner-base` | Apache-2.0 | Syntriq's German fine-tune of GLiNER multi PII v1 |
+| nobody-pii-de | `naeyn/nobody-pii-de` | Apache-2.0 | German-first fine-tune of GLiNER multi PII v1 |
 
 Exact revisions are pinned in `config/models.toml`.
 
@@ -67,11 +71,20 @@ reported alongside per-person recall, overlap precision, F2, F5, strict F1, over
 and speed, with bootstrap confidence intervals and a paired bootstrap test against the
 best model on each dataset.
 
-Three **union ensembles** (mask a span if either model flags it) are scored from the
-members' saved predictions; see `config/ensembles.toml`. Flair + GLiNER multi was chosen
-on the GermEval dev split by the fewest leaked names (13 against 14 for GLiNER2 + Flair,
-in effect a tie; it also masks far less harmless text). The other two were picked after
-seeing test results, so their numbers are a little optimistic.
+Five **union ensembles** (mask a span if either model flags it) are scored from the
+members' saved predictions; see `config/ensembles.toml`. Three were chosen on the
+GermEval dev split before their test numbers were seen (`piibench labels` scores every
+pair of eight candidates there):
+
+- Flair + GLiNER multi: fewest leaked names, the rule fixed in advance (13 of 711).
+- Flair + nobody-pii-de: most precise pair within 3 leaks of that (16 leaks, 85% against
+  56% precision). This rule was written after seeing the dev table.
+- GLiNER2 + nobody-pii-de: fewest leaks among pairs whose licences allow commercial use
+  (15, tied with GLiNER2 + Tarn base and broken on over-redaction). Also written after
+  seeing the dev table.
+
+The other two (GLiNER2 + Flair, GLiNER2 + nvidia-gliner) were picked after seeing test
+results, so their numbers are a little optimistic.
 
 Two more tables per dataset look at redaction as part of a product:
 
@@ -89,10 +102,10 @@ Read these before quoting any number.
 
 - **No outside review.** Claude Opus 5.5 wrote the code under my direction, and nobody
   has peer-reviewed the method or the results (see "How this was built").
-- **Choices made after seeing results.** Two of the three unions (GLiNER2 + Flair and
+- **Choices made after seeing results.** Two of the five unions (GLiNER2 + Flair and
   GLiNER2 + nvidia-gliner) came from the single-model ranking, so their numbers are a
-  little optimistic; Flair + GLiNER multi was chosen on the GermEval dev split before its
-  test numbers were seen. Two staff-list matcher gaps (the comma in "Surname, Firstname"
+  little optimistic. The other three were chosen on the GermEval dev split before their
+  test numbers were seen, two of them by rules written after seeing the dev results. Two staff-list matcher gaps (the comma in "Surname, Firstname"
   and lone particles like "van Gaal") were fixed after seeing what a full directory
   missed. Recall-target thresholds are picked on the same data they are scored on, so
   they are a best case.
@@ -114,6 +127,19 @@ Read these before quoting any number.
 - **Piiranha on natural German text.** It finds almost no names outside ai4privacy-style
   text. This was checked against the reference `transformers` pipeline, so it is model
   behaviour, not an adapter bug.
+- **Vendor models and home data.** Syntriq trained Tarn on data from the generators that
+  produced its own benchmark, so Tarn's `syntriq` scores carry a 🏠 flag; its fair test is
+  GermEval and the two challenge sets. nobody-pii-de was trained on another ai4privacy
+  release, so it is flagged the same way on `ai4privacy`. nobody-pii-de is scored as the
+  bare GLiNER model, without the rules and boundary fixes of its `nobody` pipeline.
+  Tarn's token classifiers are decoded with the same argmax as the other token
+  classifiers, not the `aggregation_strategy="simple"` of their model card.
+- **InnoGE deckname is not included.** It is a licensed container with no public
+  weights, so it can't be pinned or rerun here. Its own published results are on GermEval
+  and German legal text (LER), so GermEval would be home data for it too.
+- **GermEval is not untouched by this benchmark either.** GLiNER labels and three of the
+  unions were chosen on the GermEval *dev* split; the test split was not used for any
+  choice.
 - **Per-person recall** groups mentions into people by name (ANNOTATION.md). No dataset
   marks this, so it is an approximation.
 - **The directory is simulated from gold names.** It knows each person by their longest

@@ -1,0 +1,10 @@
+{
+  "model": "tarn-german-pii-gliner-base",
+  "device": "cpu",
+  "hardware": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 1531.312835453947,
+  "p50_ms": 981.5963675027888,
+  "p95_ms": 2616.362697250588
+}

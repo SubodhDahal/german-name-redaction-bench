@@ -1,0 +1,10 @@
+{
+  "model": "tarn-german-pii-gliner-base",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 24303.74709386501,
+  "p50_ms": 59.604834499623394,
+  "p95_ms": 163.10331250060688
+}

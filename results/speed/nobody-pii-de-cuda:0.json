@@ -1,0 +1,10 @@
+{
+  "model": "nobody-pii-de",
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 3060 Ti",
+  "dataset": "syntriq",
+  "documents": 200,
+  "chars_per_second": 26008.031295368746,
+  "p50_ms": 55.31548649742035,
+  "p95_ms": 158.98940699989905
+}

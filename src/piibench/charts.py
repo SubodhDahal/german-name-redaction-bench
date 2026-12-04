@@ -23,9 +23,15 @@ SEQUENTIAL = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", 
 
 
 def _colours(models: dict) -> dict[str, str]:
-    """Configured models first, in config order, then any others (e.g. test models)."""
-    order = list(load_configs()) + sorted(set(models) - set(load_configs()))
-    return {name: PALETTE[i % len(PALETTE)] for i, name in enumerate(order)}
+    """Configured models first, in config order, then any others (e.g. test models).
+
+    Callers pass at most len(PALETTE) models; colours are never cycled.
+    """
+    configured = [n for n in load_configs() if n in models]
+    order = configured + sorted(set(models) - set(configured))
+    if len(order) > len(PALETTE):
+        raise ValueError(f"{len(order)} series but only {len(PALETTE)} colours")
+    return {name: PALETTE[i] for i, name in enumerate(order)}
 
 
 def _style(ax) -> None:
@@ -59,10 +65,17 @@ def recall_with_ci(models: dict, dataset: str, path: Path) -> None:
 
 
 def threshold_curves(models: dict, dataset: str, path: Path) -> None:
-    """Precision vs leak-free recall across thresholds; dot = default threshold."""
-    colours = _colours({n: r for n, r in models.items() if "members" not in r})
+    """Precision vs leak-free recall across thresholds; dot = default threshold.
+
+    The palette has eight colours and is never cycled: the eight single models with the
+    highest leak-free recall get colours (in config order), the rest are drawn as thin
+    grey "other models".
+    """
+    singles = {n: r for n, r in models.items() if "members" not in r}
+    top = sorted(singles, key=lambda n: -singles[n]["metrics"]["leak_free_recall"])
+    colours = _colours({n: singles[n] for n in top[: len(PALETTE)]})
     fig, ax = plt.subplots(figsize=(7, 6))
-    unions = []
+    unions, other_labelled = [], False
     for name, r in models.items():
         m = r["metrics"]
         if "members" in r:
@@ -75,6 +88,13 @@ def threshold_curves(models: dict, dataset: str, path: Path) -> None:
         pts = [p for p in r["curve"] if not math.isnan(p["overlap_precision"])]
         xs = [100 * p["overlap_precision"] for p in pts]
         ys = [100 * p["leak_free_recall"] for p in pts]
+        if name not in colours:
+            label = None if other_labelled else "other models"
+            other_labelled = True
+            ax.plot(xs, ys, color=AXIS, linewidth=1, label=label, zorder=1)
+            ax.plot(100 * m["overlap_precision"], 100 * m["leak_free_recall"], "o",
+                    color=AXIS, markersize=5, zorder=1)  # fmt: skip
+            continue
         ax.plot(xs, ys, color=colours[name], linewidth=2, label=name)
         ax.plot(100 * m["overlap_precision"], 100 * m["leak_free_recall"], "o",
                 color=colours[name], markersize=8, markeredgecolor="white", mew=2)  # fmt: skip
@@ -149,6 +169,47 @@ def slice_heatmap(models: dict, dataset: str, path: Path, negative: set[str]) ->
     plt.close(fig)
 
 
+def home_and_away(home: dict, away: dict, path: Path, names: tuple[str, str]) -> None:
+    """Leak-free recall of each single model on two datasets, one row per model.
+
+    Shows how far a model drops from one dataset (e.g. a vendor's own benchmark) to
+    another. Two series, so a legend; only the away value is printed, beside its dot.
+    """
+    common = [m for m in away if m in home and "members" not in away[m]]
+    rows = sorted(common, key=lambda m: away[m]["metrics"]["leak_free_recall"])
+    fig, ax = plt.subplots(figsize=(7, 0.42 * len(rows) + 1.4))
+    for y, name in enumerate(rows):
+        h = 100 * home[name]["metrics"]["leak_free_recall"]
+        a = 100 * away[name]["metrics"]["leak_free_recall"]
+        ax.plot([a, h], [y, y], color=AXIS, linewidth=2, solid_capstyle="round", zorder=1)
+        for x, colour in ((h, PALETTE[0]), (a, PALETTE[1])):
+            ax.plot(x, y, "o", color=colour, markersize=8, markeredgecolor="white", mew=2,
+                    zorder=2)  # fmt: skip
+        # The value sits beside the away dot, on the side away from the home dot.
+        left = a <= h
+        ax.annotate(f"{a:.1f}", (a, y), xytext=(-8 if left else 8, 0),
+                    textcoords="offset points", ha="right" if left else "left",
+                    va="center", fontsize=8, color=INK_2)  # fmt: skip
+    labels = [f"{m} (home data)" if home[m].get("home") else m for m in rows]
+    ax.set_yticks(range(len(rows)), labels, color=INK)
+    ax.set_xlim(0, 105)
+    ax.set_ylim(-0.6, len(rows) - 0.1)
+    ax.set_xlabel("Leak-free recall of person names (%)", color=INK_2)
+    ax.set_title(f"Names fully masked: {names[0]} vs {names[1]}", loc="left", color=INK,
+                 fontsize=11, pad=28)  # fmt: skip
+    handles = [
+        plt.Line2D([], [], marker="o", linestyle="", color=c, markersize=8, label=n)
+        for c, n in ((PALETTE[0], names[0]), (PALETTE[1], names[1]))
+    ]
+    ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2,
+              frameon=False, fontsize=9)  # fmt: skip
+    _style(ax)
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
 def draw_all(summary: dict, out: Path) -> None:
     from piibench.datasets.challenge import NEGATIVE_SLICES
     from piibench.report import SLICED
@@ -159,3 +220,7 @@ def draw_all(summary: dict, out: Path) -> None:
         threshold_curves(models, dataset, out / f"{dataset}-thresholds.png")
         if dataset in SLICED:
             slice_heatmap(models, dataset, out / f"{dataset}-slices.png", NEGATIVE_SLICES)
+    data = summary["datasets"]
+    if "syntriq" in data and "germeval" in data:
+        home_and_away(data["syntriq"], data["germeval"], out / "syntriq-vs-germeval.png",
+                      ("Syntriq", "GermEval"))  # fmt: skip

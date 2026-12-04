@@ -28,6 +28,10 @@ UNION_CANDIDATES = (
     "flair-ner-german-large",
     "nvidia-gliner-pii",
     "gliner-multi-pii-v1",
+    "tarn-german-pii-base",
+    "tarn-german-pii-large",
+    "tarn-german-pii-gliner-base",
+    "nobody-pii-de",
 )
 MAX_RECALL_DROP = 0.005  # 0.5 percentage points
 

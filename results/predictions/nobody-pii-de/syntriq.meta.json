@@ -1,0 +1,45 @@
+{
+  "model": {
+    "name": "nobody-pii-de",
+    "adapter": "gliner_v1",
+    "hf_id": "naeyn/nobody-pii-de",
+    "revision": "311329838bba75d974be36b042af7836f99b30fa",
+    "licence": "Apache-2.0",
+    "max_chars": 1000,
+    "default_threshold": 0.5,
+    "extra": "gliner",
+    "person_labels": [
+      "person"
+    ],
+    "query_labels": [
+      "person",
+      "address",
+      "date of birth",
+      "organization"
+    ],
+    "max_tokens": 0,
+    "label_descriptions": {}
+  },
+  "dataset": "syntriq",
+  "documents": 687,
+  "limit": null,
+  "dataset_sha256": {
+    "syntriq/test.jsonl": "3d4aff901acc760b15dc2d28c2a0609c1555433f20879bbcf7ebe6d698b6d1f3"
+  },
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.44",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 3060 Ti",
+    "timestamp": "2026-12-03T19:11:52+00:00",
+    "piibench": "0.1.0",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "gliner": "0.2.30",
+    "gliner2": "2.2.0",
+    "spacy": "3.8.18",
+    "torch_threads": 6,
+    "git_commit": "0898c1a4f6e9f122978a4fd9672c091711f7589d"
+  }
+}

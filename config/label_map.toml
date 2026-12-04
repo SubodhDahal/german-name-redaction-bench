@@ -47,3 +47,25 @@ person_labels = ["PER"]
 
 [spacy-en-core-web-lg]
 person_labels = ["PERSON"]
+
+[tarn-german-pii-base]
+person_labels = ["PERSON"]
+
+[tarn-german-pii-large]
+person_labels = ["PERSON"]
+
+[tarn-german-pii-gliner-base]
+# The 19 prompts the model was fine-tuned on (model card); other prompts fall back to the
+# base model, so we use exactly these.
+person_labels = ["person"]
+query_labels = ["person", "email address", "phone number", "address", "date of birth",
+                "iban", "credit card number", "ip address", "customer number",
+                "tax identification number", "tax number", "social security number",
+                "health insurance number", "identity card number", "passport number",
+                "driver's license number", "license plate number", "doctor number",
+                "medical practice number"]
+
+[nobody-pii-de]
+# The four labels the model layer was trained on (model card).
+person_labels = ["person"]
+query_labels = ["person", "address", "date of birth", "organization"]

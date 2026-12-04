@@ -16,4 +16,7 @@ bases = [
     "fastino-gliner2-pii-multi",
     "union-gliner2-nvidia",
     "union-flair-de-gliner-multi",
+    # Added with the vendor models; coverages and seed unchanged.
+    "union-flair-de-nobody",
+    "union-gliner2-nobody",
 ]

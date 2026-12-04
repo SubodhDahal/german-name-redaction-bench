@@ -135,6 +135,23 @@ def test_union_is_contaminated_if_any_member_is():
     assert report.contaminated(ensembles.union("u", [clean, trained]))
 
 
+def test_home_data_is_flagged_only_on_the_vendors_own_benchmark():
+    tarn = "tarn-german-pii-base"
+    assert report.home(_run(tarn, {}, 0.0, dataset="syntriq"))
+    assert not report.home(_run(tarn, {}, 0.0, dataset="germeval"))
+    assert not report.contaminated(_run(tarn, {}, 0.0, dataset="syntriq"))
+    other = _run("gliner-multi-pii-v1", {}, 0.5, dataset="syntriq")
+    assert report.home(ensembles.union("u", [other, _run(tarn, {}, 0.0, dataset="syntriq")]))
+
+
+def test_every_home_or_contaminated_model_is_a_configured_model():
+    from piibench.models import load_configs
+
+    names = set(load_configs())
+    for ds in DATASETS.values():
+        assert ds.home_for <= names and ds.contaminated_for <= names
+
+
 def test_ensemble_speed_adds_time_per_character():
     speed = [
         {"model": "a", "device": "cpu", "hardware": "x", "chars_per_second": 100.0},

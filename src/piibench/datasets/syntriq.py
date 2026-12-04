@@ -12,6 +12,8 @@ from pathlib import Path
 from piibench.spans import Document, Span
 
 FILE = "syntriq/test.jsonl"
+# Syntriq's own models, trained on data from the same value generators (dataset card).
+HOME_FOR = {"tarn-german-pii-base", "tarn-german-pii-large", "tarn-german-pii-gliner-base"}
 
 # The dataset's writing-style prompts, shortened to slice names for the report.
 STYLES = {
