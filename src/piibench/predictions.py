@@ -57,6 +57,16 @@ class Run:
     # Seconds the model spent predicting, summed over documents (None for derived runs).
     seconds: float | None = None
 
+    @property
+    def models(self) -> tuple[str, ...]:
+        """The models behind the run: its members if it is a union, else the model itself."""
+        return self.members or (self.model,)
+
+    @property
+    def is_model(self) -> bool:
+        """One model's own run: not a union, not simulated from the gold data."""
+        return not self.members and not self.simulated
+
 
 class PredictionStore:
     def __init__(self, root: Path):

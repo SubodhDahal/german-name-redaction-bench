@@ -13,10 +13,10 @@ import math
 import tomllib
 from pathlib import Path
 
-from piibench import ensembles
 from piibench.datasets import DATASETS
 from piibench.models import CONFIG, ModelConfig
 from piibench.predictions import LABEL_RUNS, PREDICTIONS, RESULTS, PredictionStore
+from piibench.scored import score_dataset
 from piibench.scoring import evaluate_run
 
 VARIANTS = CONFIG / "label_variants.toml"
@@ -130,31 +130,27 @@ def union_check(
     from itertools import combinations
 
     docs = {d.id: d for d in DATASETS[dataset].load()}
-    runs, skipped = {}, []
+    runs = {}
     for name in UNION_CANDIDATES:
         run = store.get(name, dataset)
-        if name not in models or run is None:
-            continue
-        # Every model must cover the whole split: a crashed run or a --limit run would
-        # silently shrink the comparison to the documents it did finish.
-        if not run.complete or set(run.preds) != set(docs):
-            skipped.append(f"{name} ({len(run.preds)}/{len(docs)} documents)")
-            continue
-        runs[name] = run
+        if name in models and run is not None:
+            runs[name] = run
+    pairs = {" + ".join(combo): list(combo) for combo in combinations(runs, 2)}
+    # Every model must cover the whole split: a crashed run or a --limit run would
+    # silently shrink the comparison to the documents it did finish.
+    sd = score_dataset(dataset, runs, pairs, docs=docs, expected=docs)
+    skipped = sd.skipped
     rows = []
-    for size in (1, 2):
-        for combo in combinations(runs, size):
-            u = ensembles.union(" + ".join(combo), [runs[m] for m in combo])
-            m = evaluate_run(u, docs).metrics
-            leaks = m["gold_mentions"] - round(m["leak_free_recall"] * m["gold_mentions"])
-            rows.append((" + ".join(combo), leaks, m))
+    for name, s in sd.scored.items():
+        total = s.evaluation.total
+        rows.append((name, total.gold_mentions - total.protected_mentions, s.evaluation.metrics))
     rows.sort(key=lambda r: r[1])
     lines = [
         f"## Unions on {dataset}",
         "",
         "Single models and every pair, each member at its default threshold. Fewest leaks first.",
         "",
-        *([f"Skipped, incomplete run: {', '.join(skipped)}.", ""] if skipped else []),
+        *([f"Skipped, incomplete or partial run: {', '.join(skipped)}.", ""] if skipped else []),
         "| Models | Leaked names | Leak-free recall | Overlap precision | Over-redaction /1k |",
         "|---|---|---|---|---|",
     ]

@@ -71,6 +71,8 @@ def test_union_check_skips_incomplete_runs(tmp_path):
             f.write("\n")
 
     text = labels.union_check(configs, "challenge", store)
-    assert "Skipped, incomplete run: nvidia-gliner-pii (10/173 documents)" in text
+    assert (
+        "Skipped, incomplete or partial run: nvidia-gliner-pii (10 documents, no meta file)" in text
+    )
     assert "| fastino-gliner2-pii-multi + flair-ner-german-large | 0 |" in text
     assert "nvidia-gliner-pii |" not in text

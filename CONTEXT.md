@@ -15,6 +15,18 @@ recall, protected mention, overlap precision, …) are defined in ANNOTATION.md.
   a run is complete. Benchmark runs live under `results/predictions/`; the dev-split
   runs of the label selection live under `results/labels/predictions/`.
 
+**Partial run**
+: A complete run that lacks some of the documents its dataset's runs are expected to
+  cover. It is skipped like an incomplete run, so no table compares models on different
+  documents. A `--limit` sample is the same for every model, so a sampled dataset is not
+  partial; the label selection's union check expects the whole split.
+
+**Scored dataset**
+: The runs on one dataset that can be compared, plus their unions, each scored once
+  (`src/piibench/scored.py`). It decides which runs are skipped (incomplete or partial)
+  and answers the paired comparison; the report, the label selection's union check and
+  the review hints all start from it.
+
 **CPU pass**
 : A second run of a model on a dataset, made on the CPU with `piibench run --cpu-pass`
   and saved under `results/predictions-cpu/`. It is never scored. The report uses it to

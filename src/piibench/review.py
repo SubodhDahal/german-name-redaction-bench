@@ -18,7 +18,8 @@ from pathlib import Path
 
 from piibench.datasets import challenge
 from piibench.predictions import PREDICTIONS, PredictionStore
-from piibench.scoring import TITLE_WORDS, evaluate
+from piibench.scored import score_dataset
+from piibench.scoring import TITLE_WORDS
 
 REVIEW_DIR = challenge.DEFAULT_PATH.parent / "review"
 FIRST = REVIEW_DIR / "challenge_review.xlsx"
@@ -83,11 +84,10 @@ def rule_checks(row: dict) -> list[str]:
 def leak_hints(dataset: str, store: PredictionStore = PREDICTIONS) -> dict[str, str]:
     """{text id: 'Name: leaked by k/n'} from the complete single-model runs."""
     docs = challenge.load(SETS["German" if dataset == "challenge" else "English"])
-    evals = [
-        evaluate(docs, run.preds, run.default_threshold)
-        for run in store.runs(dataset).values()
-        if run.complete
-    ]
+    ids = [d.id for d in docs]
+    # Only runs over the whole set: a document a run never saw is not a leak.
+    sd = score_dataset(dataset, store.runs(dataset), docs={d.id: d for d in docs}, expected=ids)
+    evals = [s.evaluation.subset(ids) for s in sd.scored.values()]
     out = {}
     for k, d in enumerate(docs):
         leaked = Counter()

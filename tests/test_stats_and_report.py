@@ -1,9 +1,10 @@
+import dataclasses
 import math
 
 import pytest
 from helpers import doc, pred
 
-from piibench import ensembles, report, stats
+from piibench import ensembles, report, scored, stats
 from piibench.datasets import DATASETS, challenge
 from piibench.models import ModelConfig
 from piibench.predictions import PredictionStore, Run
@@ -131,17 +132,17 @@ def test_union_of_runs_on_different_datasets_is_refused():
 def test_union_is_contaminated_if_any_member_is():
     clean = _run("gliner-multi-pii-v1", {}, 0.5, dataset="ai4privacy")
     trained = _run("piiranha-v1", {}, 0.0, dataset="ai4privacy")
-    assert not report.contaminated(clean)
-    assert report.contaminated(ensembles.union("u", [clean, trained]))
+    assert not scored.contaminated(clean)
+    assert scored.contaminated(ensembles.union("u", [clean, trained]))
 
 
 def test_home_data_is_flagged_only_on_the_vendors_own_benchmark():
     tarn = "tarn-german-pii-base"
-    assert report.home(_run(tarn, {}, 0.0, dataset="syntriq"))
-    assert not report.home(_run(tarn, {}, 0.0, dataset="germeval"))
-    assert not report.contaminated(_run(tarn, {}, 0.0, dataset="syntriq"))
+    assert scored.home(_run(tarn, {}, 0.0, dataset="syntriq"))
+    assert not scored.home(_run(tarn, {}, 0.0, dataset="germeval"))
+    assert not scored.contaminated(_run(tarn, {}, 0.0, dataset="syntriq"))
     other = _run("gliner-multi-pii-v1", {}, 0.5, dataset="syntriq")
-    assert report.home(ensembles.union("u", [other, _run(tarn, {}, 0.0, dataset="syntriq")]))
+    assert scored.home(ensembles.union("u", [other, _run(tarn, {}, 0.0, dataset="syntriq")]))
 
 
 def test_every_home_or_contaminated_model_is_a_configured_model():
@@ -215,9 +216,48 @@ def test_report_skips_and_lists_incomplete_runs(tmp_path, monkeypatch):
     assert list(summary["datasets"]["challenge"]) == ["oracle"]
     md = report.markdown(summary)
     assert (
-        "Skipped, incomplete run: crashed (1 documents, no meta file), "
+        "Skipped, incomplete or partial run: crashed (1 documents, no meta file), "
         f"rerun (10/{len(docs)} documents)." in md
     )
+
+
+def test_partial_run_is_skipped_not_scored_on_fewer_documents(tmp_path, monkeypatch):
+    """A complete run of fewer documents than the others is not compared with them."""
+    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
+    store = PredictionStore(tmp_path / "predictions")
+    docs = [d for d in challenge.load() if d.gold]
+    _write_run(store, "full", "challenge", docs, lambda d: d.gold)
+    _write_run(store, "sampled", "challenge", docs[:20], lambda d: d.gold)
+
+    summary = report.collect(store, {"both": ["full", "sampled"]})
+    assert list(summary["datasets"]["challenge"]) == ["full"]
+    assert summary["skipped"]["challenge"] == [f"sampled (20/{len(docs)} documents)"]
+
+
+def test_runs_that_all_cover_the_same_sample_are_not_partial():
+    """A --limit sample is the same for every model, so it is compared as usual."""
+    docs = {d.id: d for d in challenge.load()}
+    sample = sorted(docs)[:30]
+    runs = {m: _run(m, {i: [] for i in sample}, 0.5) for m in ("a", "b")}
+    sd = scored.score_dataset("challenge", runs, {"a+b": ["a", "b"]}, docs=docs)
+    assert list(sd.scored) == ["a", "b", "a+b"] and not sd.skipped
+    assert sd.documents == frozenset(sample)
+    assert len(sd.scored["a+b"].evaluation.docs) == 30
+
+
+def test_expected_documents_can_demand_the_whole_split():
+    docs = {d.id: d for d in challenge.load()}
+    runs = {"a": _run("a", {i: [] for i in sorted(docs)[:30]}, 0.5)}
+    sd = scored.score_dataset("challenge", runs, docs=docs, expected=docs)
+    assert not sd.scored and sd.skipped == (f"a (30/{len(docs)} documents)",)
+
+
+def test_run_kind_and_underlying_models():
+    a, b = _run("a", {}, 0.5), _run("b", {}, 0.5)
+    u = ensembles.union("u", [a, b])
+    assert a.is_model and a.models == ("a",)
+    assert not u.is_model and u.models == ("a", "b")
+    assert not dataclasses.replace(a, simulated=True).is_model
 
 
 def test_device_check_times_both_passes_and_counts_differing_documents(tmp_path, monkeypatch):
