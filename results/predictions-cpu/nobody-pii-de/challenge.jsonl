@@ -1,0 +1,173 @@
+{"id": "full_name-01", "spans": [[18, 33, 1.0]], "seconds": 0.16253}
+{"id": "full_name-02", "spans": [[10, 21, 1.0]], "seconds": 0.16053}
+{"id": "full_name-03", "spans": [[21, 34, 1.0]], "seconds": 0.14628}
+{"id": "full_name-04", "spans": [[35, 49, 1.0]], "seconds": 0.12253}
+{"id": "full_name-05", "spans": [[18, 32, 1.0]], "seconds": 0.12588}
+{"id": "full_name-06", "spans": [[48, 63, 1.0]], "seconds": 0.1208}
+{"id": "full_name-07", "spans": [[16, 30, 1.0]], "seconds": 0.11896}
+{"id": "full_name-08", "spans": [[22, 38, 1.0], [43, 57, 1.0]], "seconds": 0.11626}
+{"id": "full_name-09", "spans": [[14, 28, 1.0]], "seconds": 0.12679}
+{"id": "full_name-10", "spans": [[5, 19, 1.0]], "seconds": 0.13364}
+{"id": "full_name-11", "spans": [[14, 26, 1.0]], "seconds": 0.13172}
+{"id": "full_name-12", "spans": [[6, 17, 1.0]], "seconds": 0.11824}
+{"id": "first_name_only-01", "spans": [[6, 10, 1.0]], "seconds": 0.14788}
+{"id": "first_name_only-02", "spans": [[3, 8, 1.0]], "seconds": 0.13369}
+{"id": "first_name_only-03", "spans": [[6, 12, 1.0]], "seconds": 0.11716}
+{"id": "first_name_only-04", "spans": [[4, 10, 0.9997]], "seconds": 0.12849}
+{"id": "first_name_only-05", "spans": [[12, 17, 0.9999], [35, 38, 1.0]], "seconds": 0.13195}
+{"id": "first_name_only-06", "spans": [[6, 10, 1.0], [19, 23, 0.9997]], "seconds": 0.13204}
+{"id": "first_name_only-07", "spans": [[5, 8, 1.0]], "seconds": 0.14631}
+{"id": "first_name_only-08", "spans": [[13, 19, 1.0]], "seconds": 0.15159}
+{"id": "first_name_only-09", "spans": [[9, 12, 1.0]], "seconds": 0.11867}
+{"id": "first_name_only-10", "spans": [[0, 14, 0.724]], "seconds": 0.12341}
+{"id": "surname_only-01", "spans": [[19, 26, 1.0]], "seconds": 0.14408}
+{"id": "surname_only-02", "spans": [[5, 11, 1.0]], "seconds": 0.14496}
+{"id": "surname_only-03", "spans": [[11, 19, 1.0]], "seconds": 0.13967}
+{"id": "surname_only-04", "spans": [[38, 46, 1.0]], "seconds": 0.12572}
+{"id": "surname_only-05", "spans": [[5, 11, 0.9998]], "seconds": 0.11821}
+{"id": "surname_only-06", "spans": [[15, 22, 1.0]], "seconds": 0.12355}
+{"id": "surname_only-07", "spans": [[50, 54, 1.0]], "seconds": 0.1293}
+{"id": "surname_only-08", "spans": [[18, 24, 1.0]], "seconds": 0.12342}
+{"id": "surname_only-09", "spans": [[26, 33, 1.0]], "seconds": 0.12564}
+{"id": "surname_only-10", "spans": [[8, 14, 1.0]], "seconds": 0.11777}
+{"id": "common_noun_surname-01", "spans": [[5, 9, 0.9999]], "seconds": 0.12619}
+{"id": "common_noun_surname-02", "spans": [[5, 9, 1.0]], "seconds": 0.1217}
+{"id": "common_noun_surname-03", "spans": [[21, 26, 1.0]], "seconds": 0.12805}
+{"id": "common_noun_surname-04", "spans": [[21, 27, 1.0]], "seconds": 0.12358}
+{"id": "common_noun_surname-05", "spans": [[0, 7, 0.9997]], "seconds": 0.11918}
+{"id": "common_noun_surname-06", "spans": [[5, 12, 0.1036]], "seconds": 0.11674}
+{"id": "common_noun_surname-07", "spans": [[5, 10, 1.0]], "seconds": 0.11473}
+{"id": "common_noun_surname-08", "spans": [[43, 48, 1.0]], "seconds": 0.12388}
+{"id": "common_noun_surname-09", "spans": [[18, 23, 1.0]], "seconds": 0.17694}
+{"id": "common_noun_surname-10", "spans": [[5, 14, 1.0], [24, 29, 0.9997]], "seconds": 0.12727}
+{"id": "common_noun_surname-11", "spans": [[10, 14, 0.9998], [38, 42, 0.1601]], "seconds": 0.14172}
+{"id": "common_noun_surname-12", "spans": [[10, 15, 0.9999]], "seconds": 0.13225}
+{"id": "common_noun_surname-13", "spans": [[5, 10, 1.0]], "seconds": 0.12377}
+{"id": "common_noun_surname-14", "spans": [[5, 11, 0.9998]], "seconds": 0.12109}
+{"id": "common_noun_negative-01", "spans": [], "seconds": 0.13244}
+{"id": "common_noun_negative-02", "spans": [], "seconds": 0.12572}
+{"id": "common_noun_negative-03", "spans": [], "seconds": 0.1273}
+{"id": "common_noun_negative-04", "spans": [], "seconds": 0.11921}
+{"id": "common_noun_negative-05", "spans": [], "seconds": 0.11814}
+{"id": "common_noun_negative-06", "spans": [], "seconds": 0.11959}
+{"id": "common_noun_negative-07", "spans": [], "seconds": 0.11933}
+{"id": "common_noun_negative-08", "spans": [], "seconds": 0.12245}
+{"id": "common_noun_negative-09", "spans": [], "seconds": 0.14453}
+{"id": "common_noun_negative-10", "spans": [], "seconds": 0.12324}
+{"id": "common_noun_negative-11", "spans": [], "seconds": 0.13743}
+{"id": "common_noun_negative-12", "spans": [], "seconds": 0.13302}
+{"id": "common_noun_negative-13", "spans": [], "seconds": 0.12794}
+{"id": "title-01", "spans": [[20, 31, 1.0]], "seconds": 0.13913}
+{"id": "title-02", "spans": [[29, 43, 1.0]], "seconds": 0.12757}
+{"id": "title-03", "spans": [[20, 35, 1.0]], "seconds": 0.12794}
+{"id": "title-04", "spans": [[22, 34, 1.0]], "seconds": 0.14608}
+{"id": "title-05", "spans": [[11, 24, 1.0]], "seconds": 0.12371}
+{"id": "title-06", "spans": [[11, 16, 0.9999]], "seconds": 0.13706}
+{"id": "title-07", "spans": [[19, 28, 0.9981]], "seconds": 0.13115}
+{"id": "title-08", "spans": [[33, 37, 1.0]], "seconds": 0.12956}
+{"id": "title-09", "spans": [[23, 30, 1.0]], "seconds": 0.13306}
+{"id": "title-10", "spans": [[26, 38, 1.0]], "seconds": 0.13776}
+{"id": "hyphen_particle-01", "spans": [[18, 37, 1.0]], "seconds": 0.12498}
+{"id": "hyphen_particle-02", "spans": [[0, 24, 1.0]], "seconds": 0.12083}
+{"id": "hyphen_particle-03", "spans": [[9, 33, 1.0]], "seconds": 0.1173}
+{"id": "hyphen_particle-04", "spans": [[9, 14, 0.9711]], "seconds": 0.11331}
+{"id": "hyphen_particle-05", "spans": [[9, 28, 1.0]], "seconds": 0.11436}
+{"id": "hyphen_particle-06", "spans": [[18, 34, 1.0]], "seconds": 0.11464}
+{"id": "hyphen_particle-07", "spans": [[0, 10, 1.0]], "seconds": 0.11183}
+{"id": "hyphen_particle-08", "spans": [[13, 33, 1.0]], "seconds": 0.13212}
+{"id": "hyphen_particle-09", "spans": [[5, 15, 1.0]], "seconds": 0.11843}
+{"id": "hyphen_particle-10", "spans": [[9, 28, 1.0]], "seconds": 0.13254}
+{"id": "umlaut_spelling-01", "spans": [[19, 26, 1.0]], "seconds": 0.12915}
+{"id": "umlaut_spelling-02", "spans": [[5, 13, 1.0]], "seconds": 0.12497}
+{"id": "umlaut_spelling-03", "spans": [[36, 49, 1.0]], "seconds": 0.12171}
+{"id": "umlaut_spelling-04", "spans": [[5, 10, 1.0]], "seconds": 0.11228}
+{"id": "umlaut_spelling-05", "spans": [[8, 25, 0.9999]], "seconds": 0.14542}
+{"id": "umlaut_spelling-06", "spans": [[5, 9, 0.9995], [19, 23, 0.9982]], "seconds": 0.13902}
+{"id": "umlaut_spelling-07", "spans": [[12, 25, 1.0]], "seconds": 0.13997}
+{"id": "umlaut_spelling-08", "spans": [[19, 33, 1.0]], "seconds": 0.1454}
+{"id": "umlaut_spelling-09", "spans": [[19, 31, 1.0]], "seconds": 0.1248}
+{"id": "umlaut_spelling-10", "spans": [[5, 10, 1.0]], "seconds": 0.12367}
+{"id": "genitive-01", "spans": [[0, 7, 0.9997]], "seconds": 0.12492}
+{"id": "genitive-02", "spans": [[5, 10, 0.9998]], "seconds": 0.12877}
+{"id": "genitive-03", "spans": [[6, 14, 0.9997]], "seconds": 0.13215}
+{"id": "genitive-04", "spans": [[0, 13, 1.0]], "seconds": 0.11883}
+{"id": "genitive-05", "spans": [[5, 12, 0.9999]], "seconds": 0.11165}
+{"id": "genitive-06", "spans": [[0, 7, 1.0]], "seconds": 0.11627}
+{"id": "genitive-07", "spans": [[16, 21, 0.8835]], "seconds": 0.13447}
+{"id": "genitive-08", "spans": [[0, 6, 0.9999]], "seconds": 0.11769}
+{"id": "initials-01", "spans": [[0, 15, 0.9999]], "seconds": 0.10556}
+{"id": "initials-02", "spans": [[20, 27, 1.0]], "seconds": 0.11724}
+{"id": "initials-03", "spans": [[12, 21, 1.0]], "seconds": 0.1279}
+{"id": "initials-04", "spans": [[0, 15, 0.1541]], "seconds": 0.10896}
+{"id": "initials-05", "spans": [[5, 19, 1.0]], "seconds": 0.12119}
+{"id": "initials-06", "spans": [[6, 14, 1.0]], "seconds": 0.11364}
+{"id": "initials-07", "spans": [[0, 11, 1.0]], "seconds": 0.11896}
+{"id": "signoff_header-01", "spans": [[25, 36, 1.0]], "seconds": 0.11716}
+{"id": "signoff_header-02", "spans": [[12, 18, 0.9999]], "seconds": 0.1044}
+{"id": "signoff_header-03", "spans": [[5, 16, 1.0], [52, 62, 1.0]], "seconds": 0.14992}
+{"id": "signoff_header-04", "spans": [[0, 8, 0.9973]], "seconds": 0.10409}
+{"id": "signoff_header-05", "spans": [[21, 31, 1.0]], "seconds": 0.11608}
+{"id": "signoff_header-06", "spans": [[39, 49, 1.0]], "seconds": 0.15304}
+{"id": "signoff_header-07", "spans": [[24, 41, 1.0]], "seconds": 0.11559}
+{"id": "signoff_header-08", "spans": [[21, 33, 0.9999]], "seconds": 0.10851}
+{"id": "signoff_header-09", "spans": [[8, 15, 0.9999]], "seconds": 0.10672}
+{"id": "signoff_header-10", "spans": [[22, 35, 1.0]], "seconds": 0.12385}
+{"id": "lowercase_ocr_form-01", "spans": [[6, 10, 0.9998], [43, 46, 1.0]], "seconds": 0.11711}
+{"id": "lowercase_ocr_form-02", "spans": [[6, 19, 1.0]], "seconds": 0.11224}
+{"id": "lowercase_ocr_form-03", "spans": [[18, 31, 1.0]], "seconds": 0.12388}
+{"id": "lowercase_ocr_form-04", "spans": [[0, 17, 0.9996]], "seconds": 0.12435}
+{"id": "lowercase_ocr_form-05", "spans": [[6, 21, 0.9989]], "seconds": 0.12165}
+{"id": "lowercase_ocr_form-06", "spans": [[19, 27, 1.0]], "seconds": 0.11589}
+{"id": "lowercase_ocr_form-07", "spans": [[17, 22, 1.0]], "seconds": 0.11661}
+{"id": "lowercase_ocr_form-08", "spans": [[6, 20, 0.9999]], "seconds": 0.12338}
+{"id": "lowercase_ocr_form-09", "spans": [[9, 12, 1.0], [23, 29, 0.9993]], "seconds": 0.13251}
+{"id": "lowercase_ocr_form-10", "spans": [[5, 9, 0.9994]], "seconds": 0.11955}
+{"id": "international-01", "spans": [[5, 15, 1.0]], "seconds": 0.12408}
+{"id": "international-02", "spans": [[5, 24, 1.0]], "seconds": 0.11949}
+{"id": "international-03", "spans": [[20, 38, 1.0]], "seconds": 0.14129}
+{"id": "international-04", "spans": [[0, 14, 1.0]], "seconds": 0.16298}
+{"id": "international-05", "spans": [[19, 41, 1.0]], "seconds": 0.15136}
+{"id": "international-06", "spans": [[5, 20, 1.0]], "seconds": 0.13077}
+{"id": "international-07", "spans": [[21, 38, 1.0]], "seconds": 0.11994}
+{"id": "international-08", "spans": [[18, 29, 1.0]], "seconds": 0.116}
+{"id": "international-09", "spans": [[16, 28, 1.0]], "seconds": 0.11274}
+{"id": "international-10", "spans": [[8, 18, 1.0], [23, 35, 1.0]], "seconds": 0.11893}
+{"id": "international-11", "spans": [[9, 21, 1.0]], "seconds": 0.11503}
+{"id": "international-12", "spans": [[5, 20, 1.0]], "seconds": 0.1167}
+{"id": "email_org_negative-01", "spans": [[23, 34, 0.999]], "seconds": 0.12305}
+{"id": "email_org_negative-02", "spans": [], "seconds": 0.12835}
+{"id": "email_org_negative-03", "spans": [], "seconds": 0.13092}
+{"id": "email_org_negative-04", "spans": [], "seconds": 0.12546}
+{"id": "email_org_negative-05", "spans": [], "seconds": 0.11447}
+{"id": "email_org_negative-06", "spans": [], "seconds": 0.11791}
+{"id": "email_org_negative-07", "spans": [[24, 31, 0.5937], [55, 60, 0.9999]], "seconds": 0.13863}
+{"id": "email_org_negative-08", "spans": [], "seconds": 0.12295}
+{"id": "email_org_negative-09", "spans": [], "seconds": 0.17231}
+{"id": "email_org_negative-10", "spans": [], "seconds": 0.16024}
+{"id": "street_place_negative-01", "spans": [], "seconds": 0.14769}
+{"id": "street_place_negative-02", "spans": [], "seconds": 0.12119}
+{"id": "street_place_negative-03", "spans": [], "seconds": 0.12743}
+{"id": "street_place_negative-04", "spans": [], "seconds": 0.12045}
+{"id": "street_place_negative-05", "spans": [], "seconds": 0.12361}
+{"id": "street_place_negative-06", "spans": [], "seconds": 0.12076}
+{"id": "street_place_negative-07", "spans": [], "seconds": 0.13068}
+{"id": "street_place_negative-08", "spans": [], "seconds": 0.13458}
+{"id": "street_place_negative-09", "spans": [], "seconds": 0.1297}
+{"id": "street_place_negative-10", "spans": [[5, 11, 1.0]], "seconds": 0.12761}
+{"id": "ambiguous_first_name-01", "spans": [[0, 5, 0.9998]], "seconds": 0.12054}
+{"id": "ambiguous_first_name-02", "spans": [], "seconds": 0.1256}
+{"id": "ambiguous_first_name-03", "spans": [[0, 5, 0.9999]], "seconds": 0.11429}
+{"id": "ambiguous_first_name-04", "spans": [], "seconds": 0.1264}
+{"id": "ambiguous_first_name-05", "spans": [], "seconds": 0.12762}
+{"id": "ambiguous_first_name-06", "spans": [[0, 4, 1.0]], "seconds": 0.12496}
+{"id": "ambiguous_first_name-07", "spans": [[0, 4, 1.0]], "seconds": 0.11871}
+{"id": "ambiguous_first_name-08", "spans": [], "seconds": 0.11731}
+{"id": "ambiguous_first_name-09", "spans": [[5, 17, 1.0]], "seconds": 0.12513}
+{"id": "ambiguous_first_name-10", "spans": [], "seconds": 0.12176}
+{"id": "ambiguous_first_name-11", "spans": [[0, 3, 0.995]], "seconds": 0.11988}
+{"id": "multiple_names-01", "spans": [[12, 23, 1.0], [25, 34, 0.9993], [36, 46, 0.9998], [51, 62, 1.0]], "seconds": 0.13495}
+{"id": "multiple_names-02", "spans": [[4, 16, 1.0], [18, 27, 0.9999], [29, 38, 0.9999]], "seconds": 0.12749}
+{"id": "multiple_names-03", "spans": [[20, 25, 0.9995], [32, 37, 0.9998], [47, 52, 0.9999]], "seconds": 0.13361}
+{"id": "multiple_names-04", "spans": [[18, 28, 1.0], [33, 41, 1.0]], "seconds": 0.12376}
+{"id": "multiple_names-05", "spans": [[0, 9, 0.9982], [14, 18, 0.9966]], "seconds": 0.12626}
+{"id": "multiple_names-06", "spans": [[11, 21, 0.9932]], "seconds": 0.13883}
