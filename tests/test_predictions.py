@@ -28,6 +28,7 @@ def test_saved_run_loads_back(tmp_path):
     assert run.default_threshold == CFG.default_threshold
     assert run.licence == CFG.licence
     assert run.environment == {"python": "3.12"}
+    assert run.seconds == pytest.approx(3 * 0.01235)
     assert run.meta["limit"] is None
     assert store.datasets() == ["challenge"]
     assert list(store.runs("challenge")) == [CFG.name]

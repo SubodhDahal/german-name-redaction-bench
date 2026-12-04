@@ -218,3 +218,30 @@ def test_report_skips_and_lists_incomplete_runs(tmp_path, monkeypatch):
         "Skipped, incomplete run: crashed (1 documents, no meta file), "
         f"rerun (10/{len(docs)} documents)." in md
     )
+
+
+def test_device_check_times_both_passes_and_counts_differing_documents(tmp_path, monkeypatch):
+    """A CPU pass is never scored, but the report times it and compares its spans."""
+    monkeypatch.setattr(report, "SPEED", tmp_path / "speed")
+    store = PredictionStore(tmp_path / "predictions")
+    cpu = PredictionStore(tmp_path / "predictions-cpu")  # found next to `store` by default
+    docs = [d for d in challenge.load() if d.gold]
+    _write_run(store, "m", "challenge", docs, lambda d: d.gold)
+    changed = docs[0].id
+    _write_run(cpu, "m", "challenge", docs, lambda d: [] if d.id == changed else d.gold)
+    _write_run(cpu, "cpu-only", "challenge", docs, lambda d: d.gold)  # no scored run: ignored
+
+    summary = report.collect(store)
+    assert list(summary["datasets"]["challenge"]) == ["m"]
+    [row] = summary["device_check"]
+    assert (row["model"], row["documents"], row["same_documents"]) == ("m", len(docs), True)
+    assert row["documents_with_different_spans"] == 1
+    assert row["seconds"] == row["cpu_seconds"] == pytest.approx(0.01 * len(docs))
+    md = report.markdown(summary)
+    assert "## Full passes on both devices" in md
+    assert f"- m on challenge: 1 of {len(docs):,} documents" in md
+
+
+def test_device_check_ignores_spans_below_the_threshold():
+    below, above = Span(0, 4, 0.4), Span(5, 9, 0.9)
+    assert report._kept([below, above], 0.5) == report._kept([above], 0.5) == [(5, 9)]

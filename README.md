@@ -180,6 +180,11 @@ unset UV_PROJECT_ENVIRONMENT
 uv run --extra all piibench speed --device auto
 uv run --extra all piibench speed --device cpu
 
+# Full CPU passes of the same runs, saved to results/predictions-cpu/ and never scored.
+# The report times each full pass on both devices and counts documents whose spans differ.
+# Repeat each `run` line above with --cpu-pass (Flair in its own environment, as above).
+uv run --extra all piibench run --datasets challenge,challenge-en,syntriq,germeval --cpu-pass
+
 uv run --extra all piibench report      # results/report.md, results/summary.json, results/charts/
 
 # Settings checks on the GermEval dev split (never part of the report): GLiNER label
@@ -206,6 +211,11 @@ On NixOS, PyTorch wheels cannot find the NVIDIA driver by themselves; export
 
 `--limit N` runs on a fixed random subset of N documents (the same subset for every
 model), for quick checks.
+
+`--cpu-pass` runs on the CPU whatever `--device` says and saves to
+`results/predictions-cpu/` instead of `results/predictions/`. The scored runs stay where
+they are, so a CPU pass never changes a score. The report's "Full passes on both devices"
+table compares the two.
 
 ## Layout
 

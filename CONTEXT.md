@@ -15,6 +15,12 @@ recall, protected mention, overlap precision, …) are defined in ANNOTATION.md.
   a run is complete. Benchmark runs live under `results/predictions/`; the dev-split
   runs of the label selection live under `results/labels/predictions/`.
 
+**CPU pass**
+: A second run of a model on a dataset, made on the CPU with `piibench run --cpu-pass`
+  and saved under `results/predictions-cpu/`. It is never scored. The report uses it to
+  time a full pass on the CPU and to count documents whose spans differ from the scored
+  run, which is usually on the GPU.
+
 **Union ensemble**
 : A run built from other runs (`src/piibench/ensembles.py`, config/ensembles.toml): a
   span is masked if any member flags it, each member at its own default threshold. It

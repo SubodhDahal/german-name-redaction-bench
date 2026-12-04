@@ -54,6 +54,8 @@ class Run:
     members: tuple[str, ...] = ()
     # Derived from the gold data, not a model (directory.py): never a paired reference.
     simulated: bool = False
+    # Seconds the model spent predicting, summed over documents (None for derived runs).
+    seconds: float | None = None
 
 
 class PredictionStore:
@@ -139,10 +141,11 @@ class PredictionStore:
 
     def _load(self, model: str, dataset: str) -> Run:
         jsonl, meta_path = self._paths(model, dataset)
-        preds = {}
+        preds, seconds = {}, 0.0
         for line in jsonl.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             preds[row["id"]] = [Span(s, e, score) for s, e, score in row["spans"]]
+            seconds += row.get("seconds", 0.0)
         meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
         documents = meta.get("documents")
         return Run(
@@ -155,6 +158,7 @@ class PredictionStore:
             documents=documents,
             complete=documents is not None and documents == len(preds),
             meta=meta,
+            seconds=seconds,
         )
 
 
@@ -163,5 +167,9 @@ def _tmp(path: Path) -> Path:
 
 
 PREDICTIONS = PredictionStore(RESULTS / "predictions")
+# CPU passes of the same models and datasets (`piibench run --cpu-pass`), kept so the
+# report can give the CPU time of a full pass and check the predictions match the device
+# the scored runs used. Never scored.
+CPU_RUNS = PredictionStore(RESULTS / "predictions-cpu")
 # Dev-split runs of the label selection (`piibench labels`), kept apart from the benchmark.
 LABEL_RUNS = PredictionStore(RESULTS / "labels" / "predictions")

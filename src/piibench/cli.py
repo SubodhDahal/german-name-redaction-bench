@@ -8,7 +8,7 @@ import time
 
 from piibench.datasets import DATASETS, fetch
 from piibench.models import build, load_configs
-from piibench.predictions import RESULTS
+from piibench.predictions import CPU_RUNS, PREDICTIONS, RESULTS
 from piibench.run import hardware_name, resolve_device, run_model, sample
 from piibench.stats import speed
 
@@ -45,6 +45,12 @@ def main() -> None:
         "--device", default="auto", help="auto (largest GPU, else CPU), cpu, cuda or cuda:N"
     )
     p.add_argument("--limit", type=int, help="fixed random subset of N documents per dataset")
+    p.add_argument(
+        "--cpu-pass",
+        action="store_true",
+        help="run on the CPU and save to results/predictions-cpu/ (timing and device check, "
+        "never scored); overrides --device",
+    )
 
     p = sub.add_parser("speed", help="measure throughput on one dataset")
     p.add_argument(
@@ -74,10 +80,11 @@ def main() -> None:
         fetch(_names(args.datasets, [n for n, d in DATASETS.items() if d.sources]))
     elif args.command == "run":
         datasets = _names(args.datasets, list(DATASETS))
-        device = resolve_device(args.device)
+        device = resolve_device("cpu" if args.cpu_pass else args.device)
+        store = CPU_RUNS if args.cpu_pass else PREDICTIONS
         configs = load_configs()
         for name in _models(args.models):
-            run_model(configs[name], datasets, device, args.limit)
+            run_model(configs[name], datasets, device, args.limit, store)
     elif args.command == "speed":
         measure_speed(args)
     elif args.command == "report":
