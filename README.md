@@ -186,6 +186,7 @@ uv run --extra all piibench speed --device cpu
 uv run --extra all piibench run --datasets challenge,challenge-en,syntriq,germeval --cpu-pass
 
 uv run --extra all piibench report      # results/report.md, results/summary.json, results/charts/
+uv run --extra all piibench report --render-only  # redraw report.md and charts from summary.json
 
 # Settings checks on the GermEval dev split (never part of the report): GLiNER label
 # wording, and unions of the strongest models. Needs dev runs of the union candidates,
@@ -238,7 +239,8 @@ src/piibench/scored.py    the runs on one dataset that can be compared, each sco
 src/piibench/directory.py simulated company directory and its dictionary matcher
 src/piibench/stats.py     bootstrap confidence intervals, threshold sweep
 src/piibench/speed.py     timing loop, speed measurements and their store
-src/piibench/report.py    turns predictions into tables and charts
+src/piibench/report.py    scores runs into the summary, draws tables and charts from it
+src/piibench/summary.py   saves and loads results/summary.json, rules renderers share
 src/piibench/labels.py    label-wording and union checks on the GermEval dev split
 src/piibench/review.py    challenge-set review sheets: export, apply, agreement
 CONTEXT.md                glossary: run, prediction store, union ensemble, challenge set

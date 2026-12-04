@@ -4,7 +4,7 @@ import math
 import pytest
 from helpers import doc, pred
 
-from piibench import ensembles, report, scored, stats
+from piibench import directory, ensembles, report, scored, stats, summary
 from piibench.datasets import DATASETS, challenge
 from piibench.models import ModelConfig
 from piibench.predictions import PredictionStore, Run
@@ -279,3 +279,26 @@ def test_device_check_times_both_passes_and_counts_differing_documents(tmp_path)
 def test_device_check_ignores_spans_below_the_threshold():
     below, above = Span(0, 4, 0.4), Span(5, 9, 0.9)
     assert report._kept([below, above], 0.5) == report._kept([above], 0.5) == [(5, 9)]
+
+
+def test_rendering_from_the_saved_summary_matches_rendering_in_memory(tmp_path):
+    """summary.json is the seam: everything drawn from it must survive a round trip."""
+    store = PredictionStore(tmp_path / "predictions")
+    docs = [d for d in challenge.load() if d.gold]
+    _write_run(store, "left", "challenge", docs, lambda d: d.gold[:1])
+    _write_run(store, "right", "challenge", docs, lambda d: d.gold[1:])
+    _write_run(store, "nothing", "challenge", docs, lambda d: [])  # NaN precision
+    settings = directory.Settings(coverages=(0.5,), seed=0, bases=("left",))
+    built = report.collect(store, {"both": ["left", "right"]}, settings)
+
+    summary.save_summary(built, tmp_path / "summary.json")
+    loaded = summary.load_summary(tmp_path / "summary.json")
+    assert report.markdown(loaded) == report.markdown(built)
+
+
+def test_ranked_puts_the_best_first_and_keeps_ties_in_order():
+    results = {n: {"metrics": {"leak_free_recall": r}} for n, r in
+               (("a", 0.5), ("b", 0.9), ("c", 0.5), ("d", 0.1))}  # fmt: skip
+    assert [n for n, _ in summary.ranked(results)] == ["b", "a", "c", "d"]
+    assert [n for n, _ in summary.ranked(results, best_first=False)] == ["d", "a", "c", "b"]
+    assert summary.is_union({"members": ["a", "b"]}) and not summary.is_union({})

@@ -33,6 +33,12 @@ recall, protected mention, overlap precision, …) are defined in ANNOTATION.md.
   time a full pass on the CPU and to count documents whose spans differ from the scored
   run, which is usually on the GPU.
 
+**Summary**
+: The scored results of every reported dataset, built by `piibench report` and saved as
+  `results/summary.json` (`src/piibench/summary.py`). The report tables and charts are
+  drawn from the summary alone, in its JSON shape, so `piibench report --render-only`
+  redraws them without scoring again.
+
 **Speed measurement**
 : A model timed one document at a time on a fixed sample of one dataset (`piibench speed`,
   200 syntriq documents by default), kept apart from runs in the speed store

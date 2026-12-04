@@ -60,7 +60,12 @@ def main() -> None:
     p.add_argument("--device", default="auto")
     p.add_argument("--limit", type=int, default=200)
 
-    sub.add_parser("report", help="score predictions and write results/report.md")
+    p = sub.add_parser("report", help="score predictions and write results/report.md")
+    p.add_argument(
+        "--render-only",
+        action="store_true",
+        help="redraw report.md and charts from results/summary.json without scoring",
+    )
 
     p = sub.add_parser("review", help="challenge-set review sheets (data/challenge/review/)")
     p.add_argument("action", choices=["export", "apply", "agreement"])
@@ -98,7 +103,12 @@ def main() -> None:
     elif args.command == "report":
         from piibench import report
 
-        report.write(report.collect())
+        if args.render_only:
+            from piibench.summary import load_summary
+
+            report.render(load_summary())
+        else:
+            report.write(report.collect())
     elif args.command == "labels":
         from piibench import labels
 

@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt
 from matplotlib import patheffects
 
 from piibench.models import load_configs
+from piibench.summary import is_union, ranked
 
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 INK, INK_2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -44,16 +45,16 @@ def _style(ax) -> None:
 
 def recall_with_ci(models: dict, dataset: str, path: Path) -> None:
     """Leak-free recall per model with 95% CI, best first. One series, so no legend."""
-    ranked = sorted(models.items(), key=lambda kv: kv[1]["metrics"]["leak_free_recall"])
-    fig, ax = plt.subplots(figsize=(7, 0.45 * len(ranked) + 1.2))
-    for y, (name, r) in enumerate(ranked):
+    rows = ranked(models, best_first=False)  # the best model ends up at the top
+    fig, ax = plt.subplots(figsize=(7, 0.45 * len(rows) + 1.2))
+    for y, (name, r) in enumerate(rows):
         value = 100 * r["metrics"]["leak_free_recall"]
         lo, hi = (100 * v for v in r["ci95"]["leak_free_recall"])
         ax.plot([lo, hi], [y, y], color=PALETTE[0], linewidth=2, solid_capstyle="round")
         ax.plot(value, y, "o", color=PALETTE[0], markersize=8, markeredgecolor="white", mew=2)
         ax.annotate(f"{value:.1f}", (hi, y), xytext=(6, 0), textcoords="offset points",
                     va="center", fontsize=9, color=INK)  # fmt: skip
-    ax.set_yticks(range(len(ranked)), [n for n, _ in ranked], color=INK)
+    ax.set_yticks(range(len(rows)), [n for n, _ in rows], color=INK)
     ax.set_xlim(0, 105)
     ax.set_xlabel("Leak-free recall of person names (%), 95% CI", color=INK_2)
     ax.set_title(f"Names fully masked: {dataset}", loc="left", color=INK, fontsize=11)
@@ -71,14 +72,14 @@ def threshold_curves(models: dict, dataset: str, path: Path) -> None:
     highest leak-free recall get colours (in config order), the rest are drawn as thin
     grey "other models".
     """
-    singles = {n: r for n, r in models.items() if "members" not in r}
-    top = sorted(singles, key=lambda n: -singles[n]["metrics"]["leak_free_recall"])
+    singles = {n: r for n, r in models.items() if not is_union(r)}
+    top = [n for n, _ in ranked(singles)]
     colours = _colours({n: singles[n] for n in top[: len(PALETTE)]})
     fig, ax = plt.subplots(figsize=(7, 6))
     unions, other_labelled = [], False
     for name, r in models.items():
         m = r["metrics"]
-        if "members" in r:
+        if is_union(r):
             # A union has no threshold of its own: one point, in ink, labelled directly
             # (below), so it never takes a categorical colour from a single model.
             x, y = 100 * m["overlap_precision"], 100 * m["leak_free_recall"]
@@ -154,7 +155,7 @@ def slice_heatmap(models: dict, dataset: str, path: Path, negative: set[str]) ->
         for j, v in enumerate(row):
             ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8,
                     color="white" if v >= 60 else INK)  # fmt: skip
-    unions = [j for j, n in enumerate(names) if "members" in models[n]]
+    unions = [j for j, n in enumerate(names) if is_union(models[n])]
     if unions:  # a white gap separates the unions from the single models
         ax.axvline(unions[0] - 0.5, color="white", linewidth=4)
     ax.set_xticks(range(len(names)), names, rotation=35, ha="right", fontsize=8, color=INK)
@@ -175,8 +176,8 @@ def home_and_away(home: dict, away: dict, path: Path, names: tuple[str, str]) ->
     Shows how far a model drops from one dataset (e.g. a vendor's own benchmark) to
     another. Two series, so a legend; only the away value is printed, beside its dot.
     """
-    common = [m for m in away if m in home and "members" not in away[m]]
-    rows = sorted(common, key=lambda m: away[m]["metrics"]["leak_free_recall"])
+    common = {m: r for m, r in away.items() if m in home and not is_union(r)}
+    rows = [m for m, _ in ranked(common, best_first=False)]
     fig, ax = plt.subplots(figsize=(7, 0.42 * len(rows) + 1.4))
     for y, name in enumerate(rows):
         h = 100 * home[name]["metrics"]["leak_free_recall"]
