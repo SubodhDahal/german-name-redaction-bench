@@ -170,6 +170,7 @@ uv run --extra all piibench run --datasets ai4privacy --limit 2000   # optional,
 # environment (.venv-flair). Predictions are saved per model, so the report picks up both.
 export UV_PROJECT_ENVIRONMENT=.venv-flair
 uv run --extra flair piibench run --models flair-ner-german-large --datasets challenge,challenge-en,syntriq,germeval
+uv run --extra flair piibench run --models flair-ner-german-large --datasets ai4privacy --limit 2000   # optional, non-commercial
 uv run --extra flair piibench run --models flair-ner-english-large --datasets challenge-en
 uv run --extra flair piibench speed --models flair-ner-german-large --device auto
 unset UV_PROJECT_ENVIRONMENT
