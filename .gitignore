@@ -15,6 +15,5 @@ results/*
 !results/predictions-cpu/
 !results/speed/
 !results/labels/
-results/labels/report.md
 .venv-flair/
 .archify/
