@@ -218,6 +218,15 @@ model), for quick checks.
 they are, so a CPU pass never changes a score. The report's "Full passes on both devices"
 table compares the two.
 
+## Architecture
+
+![piibench architecture: the CLI fetches datasets, runs models into the prediction store, and scores saved runs into results/summary.json, from which the report and charts are drawn](docs/architecture.svg)
+
+The main path is `fetch` → `run` → `report`. Runs keep every span above a low score
+floor, so the threshold is applied only at scoring. `report --render-only` redraws the
+report from `results/summary.json` without scoring again. `labels` and `review` reuse the
+runner and the Scored dataset.
+
 ## Layout
 
 ```

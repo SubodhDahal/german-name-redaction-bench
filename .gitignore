@@ -17,3 +17,4 @@ results/*
 !results/labels/
 results/labels/report.md
 .venv-flair/
+.archify/
